@@ -1,11 +1,11 @@
 # PROGRES Syarah al-Hikam
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-09 16:53 WIB · sumber: matan-saja_
+_Diperbarui build.py, 2026-12-09 21:19 WIB · sumber: syarqawi_
 
-- **Total: 0 / 305 unit** · buku.json: belum · tokoh: 0
-- Bab 0 (muqaddimah): 0 / 0 unit
-- Bab 1 (hikmah): 0 / 20 unit
+- **Total: 5 / 316 unit** · buku.json: ✓ · tokoh: 24
+- Bab 0 (muqaddimah): 1 / 1 unit · bab.json ✓
+- Bab 1 (hikmah): 4 / 21 unit · bab.json ✓
 - Bab 2 (hikmah): 0 / 20 unit
 - Bab 3 (hikmah): 0 / 20 unit
 - Bab 4 (hikmah): 0 / 20 unit
@@ -19,16 +19,17 @@ _Diperbarui build.py, 2026-12-09 16:53 WIB · sumber: matan-saja_
 - Bab 12 (hikmah): 0 / 20 unit
 - Bab 13 (hikmah): 0 / 20 unit
 - Bab 14 (hikmah): 0 / 4 unit
-- Bab 15 (mukatabat): 0 / 2 unit
-- Bab 16 (munajat): 0 / 39 unit
+- Bab 15 (mukatabat): 0 / 8 unit
+- Bab 16 (munajat): 0 / 41 unit
+- Bab 17 (penutup): 0 / 1 unit
 
 Status per agen:
 - (belum ada)
 <!-- OTOMATIS:SELESAI -->
 
 ## Posisi Terakhir
-- **2026-12-09** — Fondasi repo dibuat Claude dari pola `udox14/mughtarrin`: perkakas (`parse`, `ambil`, `cari`, `cek_mutu`, `build`, `audit`, `cek_svg`, `gabung`), template pembaca tema **Abu-abu Batu + Emas Pudar**, aturan, prompt. `data.json` sementara = **kerangka matan saja** (264 hikmah dari OpenITI IAC; al-Mukatabat & al-Munajat dari OCR kasar OpenITI JK) untuk uji alat.
-- **Berikutnya**: `PROMPT-SUMBER.md` (transkripsi Syarah asy-Syarqawi → `sumber/syarqawi.txt`), lalu `PROMPT-SAMPEL.md`.
+- **2026-12-09** — **Sumber selesai (`94c4b77`) & sampel kalibrasi siap ditinjau Udox.** Transkripsi lengkap Syarah asy-Syarqawi (cetakan Dar al-Fikr, 190 halaman isi, 51.137 kata, 0 hikmah tanpa syarah) dan rujukan Ibnu 'Abbad & Ibnu 'Ajibah rampung. Seluruh bahan sampel (`buku.json`, `Bab 0`, `Bab 1`, `tokoh.json` 24 tokoh, `m1`, `h1` + SVG `cermin`, `h12` + koreksi salah cetak, `h16a`–`h16b` multi-bagian) telah lulus `cek_mutu.py` = 0, `cek_svg.py h1 --foto` = 0, inspeksi visual pembaca terang/gelap (desktop & HP 390px), dan **audit silang independen** (seluruh 5 temuan kritis & 5 penyempurnaan sudah diperbaiki).
+- **Berikutnya**: menunggu tinjauan & persetujuan Udox atas sampel (`dist/Syarah-al-Hikam.html`). Belum mengunci `PANDUAN.md` dan belum lanjut ke hikmah lain.
 
 ## Keputusan Udox (2026-12-09)
 - Kitab: *al-Hikam al-'Atha'iyyah* (Ibnu 'Athaillah as-Sakandari).
@@ -42,7 +43,18 @@ Status per agen:
 - Jumlah jilid: ditetapkan setelah sumber diparse dan ukuran sampel diketahui (perkiraan awal 2–3 jilid; batas Kitabuna 10 MB per berkas).
 
 ## Sampel
-- (belum)
+- **Status**: **siap ditinjau Udox** (dibangun di `dist/Syarah-al-Hikam.html`, 0,83 MB, 0 galat).
+- **Bahan bersama**: `syarah/buku.json` (Pengantar, Biografi Ibnu 'Athaillah & asy-Syarqawi, Rujukan, Cara Membaca & 5 Kaidah Sikap Ilmiah, Kamus 20 Istilah Tasawuf, Peta 18 Bab), `syarah/000/bab.json`, `syarah/001/bab.json`, `syarah/tokoh.json` (24 tokoh lengkap, kunci seragam `Abu al-…`).
+- **Pilihan bahasan sampel** (semua di Bab 0 & Bab 1):
+  - `m1`: Muqaddimah asy-Syarqawi (60 kata sumber) — menguji format `muqaddimah`.
+  - `h1`: Hikmah ke-1 (272 kata sumber, 1 bagian) — wajib; memuat istilah rawan (*fana'*, *mukasyafat*, *riyadhah*, kalimat *"la farqa 'indahu bainal halain"*) serta **1 SVG `cermin`** (`h1.ex`, lolos `cek_svg.py h1 --foto` = 0 terang & gelap).
+  - `h12`: Hikmah ke-12 (233 kata sumber, 1 bagian) — ditambahkan untuk menguji **hadits dha'if/maudhu'** (*"tafakkur sesaat lebih baik dari ibadah 70 tahun"*), atsar sahabat (Abu ad-Darda'/Ummu ad-Darda'), istilah rawan (*al-abdal*, *"tidak melihat selain Allah"*), dan **koreksi salah cetak** (`sumber/koreksi/h12.json`: `وحال قلبه` → `وجال قلبه`).
+  - `h16` (`h16a` + `h16b`, total 706 kata sumber, **2 bagian**) — ditambahkan karena `h1` hanya 1 bagian; menguji **pemecahan multi-bagian** (`pm`/`ik` hanya di `h16a`, pengingat matan otomatis di `h16b`, `dl`/`nt`/`am`/`mh` hanya di `h16b`) sekaligus pelurusan ungkapan paling rawan (*wahdatul wujud* / *hulul* vs *wahdat asy-syuhud*).
+- **Audit silang independen**: dilakukan oleh agen terpisah yang tidak ikut menulis. Seluruh 5 temuan kritis (ejaan *Fath al-Mubdi*, pelurusan hadits & akidah *al-abdal* di `h12`, terjemah `دُونَ` di `h16b`, sinkronisasi sanad Khalwatiyah al-Hifni–Mahmud al-Kurdi, kelengkapan tag tokoh di `h12`) dan 5 kelompok penyempurnaan (kehalusan terjemah, harakat washal `أَيِ`, penyeragaman kunci `Abu al-Hasan an-Nuri`, penyeragaman ejaan `akidah`/`dzikir`/`ma'rifah`/`muqaddimah`/`tafakkur`/`madzhab`/`-iyah`, diksi pesantren) serta duplikasi label judul Bab 1 dari uji layar sudah dibereskan. Seluruh `cek_mutu.py` = 0 dan `cek_svg.py h1` = 0.
+- **Ukuran hasil & perkiraan seluruh kitab**:
+  - 5 unit sampel (`1.271` kata sumber) menghasilkan **`118.440` byte** payload JSON → **`93,2 byte/kata sumber`** (rata-rata `23.688 byte/unit`).
+  - Proyeksi seluruh kitab (`316` unit, `51.137` kata sumber, + ~`0,46 MB` overhead tetap template/CSS/buku/bab/tokoh/ayat): **~5,23 MB** (basis proporsi kata), **~7,38 MB** (basis campuran tetap per unit + proporsi kata), hingga **~7,95 MB** (batas atas basis rata-rata unit sampel yang relatif panjang).
+  - **Kesimpulan `jilid.json`**: semua proyeksi berada di bawah **9,5 MB** (batas Kitabuna 10 MB), sehingga kitab **dapat tetap 1 berkas tunggal** (`Syarah-al-Hikam.html`) tanpa wajib dipecah. (Bila Udox tetap menginginkan 2 jilid agar kerja & ukuran lebih lega, usulan batas bab alami: Jilid 1 Bab 0–7 Hikmah 1–140 ≈ 3,7 MB; Jilid 2 Bab 8–17 Hikmah 141–264 + Mukatabat + Munajat + Penutup ≈ 3,7 MB.)
 
 ## Acuan Emas
 - (ditetapkan setelah sampel disetujui Udox)
