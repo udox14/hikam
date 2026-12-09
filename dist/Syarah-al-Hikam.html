@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Syarah al-Hikam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Syarah al-Hikam — tema Abu-abu Batu (slate) + Emas Pudar. Layout: sidebar daftar isi tetap (fixed, scroll sendiri) + kolom baca satu bahasan per layar + dok navigasi bawah */
+:root{
+  --bg:#F4F3F0; --surface:#FFFFFF; --surface-2:#E9E7E2; --ink:#1D2227; --ink-2:#48525C; --ink-3:#77808A;
+  --line:#DAD6CE; --accent:#3D5266; --accent-soft:#E2E7EC; --gold:#8A6A33; --gold-soft:#F2E8D6;
+  --bad:#A3412F; --bad-soft:#F5E0DA; --good:#3B6B4A; --good-soft:#E2EEE4; --q:#6A5788;
+  --f-ar:"Scheherazade New","Amiri","Traditional Arabic",serif;
+  --f-body:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --nav-w:304px; --scale:1;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141619; --surface:#1B1E22; --surface-2:#24282E; --ink:#E7E6E2; --ink-2:#B2B7BD; --ink-3:#858C94;
+    --line:#30353C; --accent:#A9B9CA; --accent-soft:#26303A; --gold:#D4B27A; --gold-soft:#372D1E;
+    --bad:#E8988A; --bad-soft:#3A2420; --good:#9CCDA9; --good-soft:#1E2F24; --q:#BCAAD8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141619; --surface:#1B1E22; --surface-2:#24282E; --ink:#E7E6E2; --ink-2:#B2B7BD; --ink-3:#858C94;
+    --line:#30353C; --accent:#A9B9CA; --accent-soft:#26303A; --gold:#D4B27A; --gold-soft:#372D1E;
+    --bad:#E8988A; --bad-soft:#3A2420; --good:#9CCDA9; --good-soft:#1E2F24; --q:#BCAAD8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:calc(17px * var(--scale));line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ai{font-family:var(--f-ar);font-size:1.22em;line-height:1.4;unicode-bidi:isolate}
+
+/* ---------- sidebar ---------- */
+.nav{position:fixed;top:0;left:0;bottom:0;width:var(--nav-w);background:var(--surface);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:40;padding-top:var(--sat)}
+.nav-head{padding:18px 18px 12px;border-bottom:1px solid var(--line);flex:none}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand-ar{font-family:var(--f-ar);font-size:27px;line-height:1.3;color:var(--accent);font-weight:700;direction:rtl;flex:1;text-align:left}
+.icon-btn{width:34px;height:34px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;color:var(--ink-2);flex:none}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+.brand-lat{font-family:var(--f-ui);font-weight:700;font-size:15px;margin:2px 0 0;letter-spacing:.01em}
+.brand-sub{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:1px 0 0}
+.search{position:relative;margin-top:12px}
+.search input{width:100%;font-family:var(--f-ui);font-size:14px;padding:8px 10px 8px 32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ink-3)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--f-ui);font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-3);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.filters-label{font-family:var(--f-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);width:100%;margin-bottom:-2px}
+.toc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 8px 24px;-webkit-overflow-scrolling:touch}
+.kgroup{border-bottom:1px solid var(--line)}
+.kgroup:last-child{border-bottom:0}
+.khead{display:flex;align-items:stretch}
+.khead a{flex:1;display:block;padding:10px 8px 10px 10px;text-decoration:none;color:var(--ink);border-radius:8px}
+.khead a:hover{background:var(--surface-2)}
+.khead .kar{display:block;font-family:var(--f-ar);font-size:18px;line-height:1.5;color:var(--ink-2);direction:rtl;text-align:right}
+.khead .kid{display:block;font-family:var(--f-ui);font-size:13.5px;font-weight:600;line-height:1.35}
+.khead .kn{font-family:var(--f-ui);font-size:11px;color:var(--ink-3);font-weight:500}
+.ktog{width:34px;border:0;background:transparent;cursor:pointer;color:var(--ink-3);border-radius:8px}
+.ktog:hover{background:var(--surface-2)}
+.ktog svg{width:14px;height:14px;transition:transform .2s}
+.kgroup.open .ktog svg{transform:rotate(90deg)}
+.slist{list-style:none;margin:0 0 8px;padding:0 0 0 8px;display:none}
+.kgroup.open .slist{display:block}
+.slist a{display:flex;gap:8px;padding:6px 8px;border-radius:6px;font-family:var(--f-ui);font-size:13.5px;line-height:1.35;color:var(--ink-2);text-decoration:none}
+.slist a:hover{background:var(--surface-2);color:var(--ink)}
+.slist a .sl{flex:none;min-width:30px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.slist a.cur,.khead a.cur{background:var(--accent-soft);color:var(--accent)}
+.slist a.cur .sl{color:var(--accent)}
+.hits{display:none;padding:6px 8px 24px}
+.searching .hits{display:block}
+.searching .kgroup{display:none}
+.hit{display:block;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-family:var(--f-ui);border-bottom:1px solid var(--line)}
+.hit:hover{background:var(--surface-2)}
+.hit b{display:block;font-size:13.5px;font-weight:600}
+.hit small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin-top:2px}
+.hit mark{background:var(--gold-soft);color:var(--ink);border-radius:2px;padding:0 1px}
+.hits-n{font-family:var(--f-ui);font-size:12px;color:var(--ink-3);padding:4px 10px 8px}
+
+/* ---------- main ---------- */
+.main{margin-left:var(--nav-w);min-height:100vh;padding-bottom:calc(84px + var(--sab))}
+.topbar{position:sticky;top:var(--sat);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:820px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:10px}
+.menu-btn{display:none}
+.crumb{flex:1;min-width:0;font-family:var(--f-ui);font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink-2);font-weight:600}
+.tools{display:flex;gap:6px;flex:none}
+.progress{height:2px;background:transparent}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.wrap{max-width:820px;margin:0 auto;padding:28px 24px 40px}
+.page{animation:fade .28s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page{animation:none}.progress span,.nav{transition:none!important}}
+.eyebrow{font-family:var(--f-ui);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1.ttl{font-family:var(--f-body);font-weight:700;font-size:calc(1.75rem * var(--scale));line-height:1.25;margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+.ttl-ar{font-family:var(--f-ar);font-size:1.5rem;color:var(--ink-2);direction:rtl;text-align:right;margin:0 0 4px;line-height:1.6}
+.part{margin-top:30px}
+.part-h{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.part-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.matan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.matan p{font-family:var(--f-ar);font-size:calc(1.85rem * var(--scale));line-height:2.15;direction:rtl;text-align:justify;text-align-last:right;margin:0;color:var(--ink)}
+.matan p+p{margin-top:.5em}
+.tr p,.tr li{font-size:1.04em}
+.tr{color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose h4{font-family:var(--f-ui);font-size:1.02em;font-weight:700;color:var(--accent);margin:1.8em 0 .6em;line-height:1.35;text-wrap:balance}
+.prose h4:first-child{margin-top:0}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.4em}
+.prose li{margin:.3em 0}
+.prose li::marker{color:var(--ink-3)}
+.prose strong{font-weight:700}
+.dalil{margin:1.2em 0;padding:14px 18px;background:var(--surface-2);border-radius:10px}
+.dalil .dq{font-family:var(--f-ar);font-size:1.5em;line-height:2;margin:0 0 6px;text-align:right;color:var(--ink)}
+.dalil figcaption{font-size:.95em;color:var(--ink-2);font-style:italic}
+.dalil cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.tbl{overflow-x:auto;margin:1em 0 1.3em;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}
+.tbl th{font-family:var(--f-ui);font-size:12.5px;font-weight:700;text-align:left;background:var(--surface-2);color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:first-child td{border-top:0}
+.faidah{margin:1.3em 0;padding:14px 18px;background:var(--gold-soft);border-radius:10px}
+.faidah>b{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.faidah p{margin:0}
+.notes{display:grid;gap:14px}
+.nb{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.nb h5{font-family:var(--f-ui);font-size:14px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.nb h5::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.nb-p h5{color:var(--accent)} .nb-k h5{color:var(--bad)} .nb-m h5{color:var(--gold)} .nb-t h5{color:var(--ink-2)}
+.nb ul,.nb ol{margin:0;padding-left:1.25em}
+.nb li{margin:.35em 0}
+.nb p{margin:0 0 .6em}.nb p:last-child{margin:0}
+.kr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kr:first-of-type{margin-top:0}
+.kr>div{border-radius:8px;padding:10px 12px;min-width:0}
+.k-x{background:var(--bad-soft)} .k-b{background:var(--good-soft)}
+.kr p{margin:0;font-size:.95em;line-height:1.55}
+.tag{display:inline-block;font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.k-x .tag{color:var(--bad)} .k-b .tag{color:var(--good)}
+.hide-ar .p-ar,.hide-tr .p-tr,.hide-mf .p-mf,.hide-ex .p-ex,.hide-nt .p-nt{display:none}
+.allhidden{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-3);font-family:var(--f-ui);text-align:center;display:none}
+.hide-ar.hide-tr.hide-mf.hide-ex.hide-nt .allhidden{display:block}
+.intro-badge{display:inline-flex;gap:8px;font-family:var(--f-ui);font-size:13px;color:var(--ink-2);margin-top:8px}
+.secgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.secgrid a{display:flex;gap:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.35;height:100%}
+.secgrid a:hover{border-color:var(--accent)}
+.secgrid .sl{color:var(--ink-3);font-size:12px;min-width:26px;padding-top:2px;font-variant-numeric:tabular-nums}
+.foot{max-width:820px;margin:0 auto;padding:0 24px 24px;font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);line-height:1.6}
+
+/* ---------- dock ---------- */
+.dock{position:fixed;left:var(--nav-w);right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + var(--sab));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.dock-in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.navbtn{display:flex;align-items:center;gap:8px;min-width:0;max-width:42%;padding:8px 12px;border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;font-family:var(--f-ui);font-size:13px;color:var(--ink-2);text-align:left}
+.navbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.navbtn:disabled{opacity:.4;cursor:default}
+.navbtn svg{width:18px;height:18px;flex:none}
+.navbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navbtn.next{margin-left:auto;flex-direction:row-reverse;text-align:right;background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.navbtn.next:hover:not(:disabled){color:var(--surface);filter:brightness(1.08)}
+.pos{flex:1;text-align:center;font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrim{position:fixed;inset:0;background:rgba(8,12,22,.45);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+
+@media (max-width:960px){
+  .nav{transform:translateX(-102%);transition:transform .25s ease;width:min(86vw,340px);box-shadow:0 0 40px rgba(0,0,0,.18)}
+  body.nav-open .nav{transform:none}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  body.nav-open{overflow:hidden}
+  .main{margin-left:0}
+  .dock{left:0}
+  .menu-btn{display:inline-grid}
+  .close-nav{display:inline-grid!important}
+}
+@media (max-width:600px){
+  body{font-size:calc(16px * var(--scale))}
+  .topbar-in{padding:8px 16px}
+  .wrap{padding:20px 16px 32px}
+  .foot{padding:0 16px 24px}
+  .matan{padding:14px 16px}
+  .matan p{font-size:calc(1.6rem * var(--scale));text-align:right}
+  .kr{grid-template-columns:1fr}
+  .navbtn span{display:none}
+  .navbtn{max-width:none}
+  .nb{padding:14px 16px}
+  h1.ttl{font-size:calc(1.45rem * var(--scale))}
+}
+.close-nav{display:none!important}
+.home-btn[hidden]{display:none}
+/* ---------- tambahan Hasyiyah ash-Shawi ---------- */
+.matan.ayat{background:linear-gradient(180deg,var(--surface),var(--surface));border-color:color-mix(in srgb,var(--q) 35%,var(--line));position:relative}
+.matan.ayat p+p{margin-top:.2em}
+.matan.ayat p{font-family:"Amiri Quran","Scheherazade New",var(--f-ar);font-size:calc(1.95rem * var(--scale));line-height:2.35;text-align:center;text-align-last:center}
+.matan.ayat .an{font-family:"Amiri Quran","Scheherazade New",var(--f-ar);color:var(--q);white-space:nowrap}
+.matan.jalalain p{font-size:calc(1.6rem * var(--scale));line-height:2.05}
+.matan.hasyiyah p{font-size:calc(1.5rem * var(--scale));line-height:2}
+.matan .q{color:var(--q);font-weight:700}
+.matan .lm{color:var(--accent);font-weight:700}
+.matan .ref{color:var(--ink-2)}
+.tr .q{font-weight:700;color:var(--ink)}
+.tr .lm{font-weight:700;color:var(--accent)}
+.tr .nm{font-family:var(--f-ui);font-size:.78em;font-weight:700;color:var(--q);vertical-align:.12em;margin:0 .15em}
+.naskah{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:.93em}
+.naskah>b{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.naskah .tbl{margin:.4em 0 0;background:var(--surface)}
+.naskah .ai{font-size:1.15em}
+/* kosakata */
+details.mfd{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+details.mfd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;font-family:var(--f-ui);font-weight:700;font-size:14.5px;color:var(--accent)}
+details.mfd>summary::-webkit-details-marker{display:none}
+details.mfd>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex:none;margin-right:2px}
+details.mfd[open]>summary::before{transform:rotate(45deg)}
+details.mfd>summary small{margin-left:auto;font-weight:500;color:var(--ink-3);font-size:12px;text-align:right}
+details.mfd[open]>summary small{visibility:hidden}
+details.mfd .tbl{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.mft td:first-child{width:28%;text-align:right;white-space:nowrap}
+.mft .lf{display:block;font-family:var(--f-ar);font-size:1.55em;line-height:1.6;direction:rtl;color:var(--ink)}
+.mft .sr{display:block;font-family:var(--f-ar);font-size:1.05em;line-height:1.5;direction:rtl;color:var(--ink-3)}
+.mft td:nth-child(2){width:24%;font-weight:600}
+/* visual */
+.viz{margin:1.4em 0 1.6em;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.viz>figcaption,.viz>.vcap{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.5}
+.viz>.vt{font-family:var(--f-ui);font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;margin:0 0 12px}
+.viz svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto;cursor:zoom-in}
+.vzwrap{position:relative}
+.vzbtn{display:none;margin:8px 0 0 auto;font-family:var(--f-ui);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+dialog.vzdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--surface);color:var(--ink)}
+dialog.vzdlg::backdrop{background:rgba(0,0,0,.5)}
+.vzdlg-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface);font-family:var(--f-ui);font-size:13px;font-weight:700;color:var(--ink-2)}
+.vzdlg-body{overflow:auto;height:calc(100dvh - 52px);padding:12px}
+.vzdlg-body svg{display:block;width:max(100%,860px);height:auto;margin:0 auto;max-width:1200px}
+:where(.viz) svg text{font-family:var(--f-ui);font-size:12px;fill:var(--ink-2)}
+.sv-box{fill:var(--surface-2);stroke:var(--line);stroke-width:1.2}
+.sv-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-q{fill:color-mix(in srgb,var(--q) 14%,var(--surface));stroke:var(--q);stroke-width:1.4}
+.sv-bad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.sv-gold{fill:var(--gold-soft);stroke:var(--gold);stroke-width:1.4}
+.sv-ln{stroke:var(--ink-3);stroke-width:1.5;fill:none}
+.sv-t{fill:var(--ink);font-family:var(--f-ui);font-size:14px;font-weight:600}
+.sv-s{fill:var(--ink-2);font-family:var(--f-ui);font-size:12px}
+.sv-n{fill:var(--ink-3);font-family:var(--f-ui);font-size:11px;letter-spacing:.06em}
+.sv-ar{fill:var(--ink);font-family:var(--f-ar);font-size:22px}
+.sv-cn{font-size:10.5px}.sv-lb{font-size:12.5px}.sv-lb+.sv-cn,.sv-sub{font-size:10.5px}
+.sv-acc-t{fill:var(--accent)}.sv-bad-t{fill:var(--bad)}.sv-q-t{fill:var(--q)}.sv-gold-t{fill:var(--gold)}
+/* --- Palet SVG diperluas (Tanbih): tint bertingkat, isi solid, garis berwarna, gradasi, penanda panah --- */
+.sv-bg{fill:color-mix(in srgb,var(--accent) 5%,var(--surface));stroke:none}
+.sv-acc-2{fill:color-mix(in srgb,var(--accent) 30%,var(--surface));stroke:var(--accent);stroke-width:1.4}
+.sv-gold-2{fill:color-mix(in srgb,var(--gold) 32%,var(--surface));stroke:var(--gold);stroke-width:1.4}
+.sv-q-2{fill:color-mix(in srgb,var(--q) 30%,var(--surface));stroke:var(--q);stroke-width:1.4}
+.sv-bad-2{fill:color-mix(in srgb,var(--bad) 28%,var(--surface));stroke:var(--bad);stroke-width:1.4}
+.sv-acc-f{fill:var(--accent);stroke:none}.sv-gold-f{fill:var(--gold);stroke:none}.sv-q-f{fill:var(--q);stroke:none}.sv-bad-f{fill:var(--bad);stroke:none}.sv-ink-f{fill:var(--ink-2);stroke:none}
+.sv-on{fill:var(--surface)}
+.sv-ln-acc{stroke:var(--accent);stroke-width:2;fill:none}.sv-ln-gold{stroke:var(--gold);stroke-width:2;fill:none}
+.sv-ln-q{stroke:var(--q);stroke-width:2;fill:none}.sv-ln-bad{stroke:var(--bad);stroke-width:2;fill:none}
+.sv-tk{stroke-width:3.5}.sv-tp{stroke-width:1}.sv-dash{stroke-dasharray:5 5}.sv-dot{stroke-dasharray:1.5 5;stroke-linecap:round}.sv-rd{stroke-linecap:round;stroke-linejoin:round}
+.sv-ns{stroke:none}.sv-o3{opacity:.3}.sv-o6{opacity:.6}
+.sv-arw{fill:var(--ink-3);stroke:none}.sv-arw-acc{fill:var(--accent);stroke:none}.sv-arw-gold{fill:var(--gold);stroke:none}
+.sv-st-acc{stop-color:var(--accent)}.sv-st-gold{stop-color:var(--gold)}.sv-st-q{stop-color:var(--q)}.sv-st-bad{stop-color:var(--bad)}.sv-st-bg{stop-color:var(--surface)}.sv-st-soft{stop-color:var(--accent-soft)}
+.sv-st-0{stop-opacity:0}.sv-st-5{stop-opacity:.5}
+.sv-h{fill:var(--ink);font-family:var(--f-ui);font-size:16px;font-weight:700}
+.sv-big{fill:var(--accent);font-family:var(--f-ui);font-size:26px;font-weight:700}
+.sv-b{font-weight:700}.sv-i{font-style:italic}.sv-mid{text-anchor:middle}.sv-end{text-anchor:end}
+.sv-ar-s{font-size:18px}
+/* warna teks harus menang atas sv-h/sv-big/sv-t */
+.viz svg .sv-acc-t{fill:var(--accent)}.viz svg .sv-bad-t{fill:var(--bad)}.viz svg .sv-q-t{fill:var(--q)}.viz svg .sv-gold-t{fill:var(--gold)}.viz svg .sv-on{fill:var(--surface)}
+/* flow vertikal */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:560px;margin:0 auto}
+.flow .st{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 14px;font-family:var(--f-ui);font-size:14px;line-height:1.45}
+.flow .st>b{display:block;font-size:14.5px}
+.flow .st small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:2px}
+.flow .st.a{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.flow .st.g{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.flow .st.r{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.flow .st.y{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.flow .ar{height:26px;position:relative}
+.flow .ar::before{content:"";position:absolute;left:50%;top:3px;bottom:7px;width:2px;background:var(--ink-3);transform:translateX(-50%)}
+.flow .ar::after{content:"";position:absolute;left:50%;bottom:2px;width:9px;height:9px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:translateX(-50%) rotate(45deg)}
+.flow .ar span{position:absolute;left:calc(50% + 12px);top:4px;font-family:var(--f-ui);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.flow .fork{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* i'rab */
+.irab{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:center}
+.irab .ib{flex:1 1 120px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;background:var(--surface-2)}
+.irab .ib .w{display:block;font-family:var(--f-ar);font-size:1.45em;line-height:1.7;color:var(--ink)}
+.irab .ib .r{display:block;direction:ltr;font-family:var(--f-ui);font-size:12px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+.irab .ib.k1{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.irab .ib.k2{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));flex-grow:2.2}
+.irab .ib.k3{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-family:var(--f-ui);font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+/* tangga */
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:ld}
+.ladder li{counter-increment:ld;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:9px 12px;border-radius:10px;border:1px solid var(--line);font-family:var(--f-ui);font-size:14px;line-height:1.45}
+.ladder li::before{content:counter(ld);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.ladder li>b{display:block}
+.ladder li small{display:block;color:var(--ink-2);font-size:12.5px}
+.ladder li:nth-child(1){background:var(--surface-2)}
+.ladder li:nth-child(2){background:color-mix(in srgb,var(--bad-soft) 40%,var(--surface))}
+.ladder li:nth-child(3){background:color-mix(in srgb,var(--bad-soft) 70%,var(--surface))}
+.ladder li:nth-child(4){background:var(--bad-soft)}
+.ladder li:nth-child(5){background:color-mix(in srgb,var(--bad) 22%,var(--bad-soft))}
+/* kartu */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:1em 0 1.3em}
+.cards>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);min-width:0}
+.cards>div>b{display:block;font-family:var(--f-ui);font-size:13.5px;margin-bottom:4px;color:var(--accent)}
+.cards>div p{margin:0;font-size:.93em;line-height:1.55}
+.cards .ai{font-size:1.25em}
+.kasus{margin:1.2em 0;padding:14px 18px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.kasus>b{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.kasus p{margin:0 0 .6em}.kasus p:last-child{margin:0}
+.pill{display:inline-block;font-family:var(--f-ui);font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.p-good{background:var(--good-soft);color:var(--good)}.p-bad{background:var(--bad-soft);color:var(--bad)}.p-mid{background:var(--gold-soft);color:var(--gold)}.p-acc{background:var(--accent-soft);color:var(--accent)}
+.tbl td .ai{font-size:1.3em}
+.tbl.cmp td:first-child{font-weight:600;font-family:var(--f-ui);font-size:13px;min-width:6.5em;max-width:14em;overflow-wrap:break-word}
+.tbl td .pill{white-space:normal;border-radius:8px}
+.tbl td{-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:480px){.tbl th,.tbl td{padding:8px 8px}.tbl.cmp td:first-child{min-width:5em}.tbl.cmp table{font-size:.84em}.tbl.cmp td:first-child{font-size:12px}}
+.ksl{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:8px;counter-reset:ks}
+.ksl li{counter-increment:ks;position:relative;padding:10px 14px 10px 46px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.ksl li::before{content:counter(ks);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--f-ui);font-size:12px;font-weight:700;display:grid;place-items:center}
+.peta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 1.2em}
+.peta>div{border-radius:10px;padding:10px 12px;border:1px solid var(--line);min-width:0;font-family:var(--f-ui);font-size:13.5px;line-height:1.45}
+.peta>div>b{display:block;font-size:14px}
+.peta>div small{display:block;color:var(--ink-2);font-size:12px;margin-top:3px}
+.peta .now{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:600px){
+  .matan.ayat p{font-size:calc(1.62rem * var(--scale))}
+  .matan.jalalain p{font-size:calc(1.4rem * var(--scale))}
+  .matan.hasyiyah p{font-size:calc(1.32rem * var(--scale))}
+  .viz{padding:12px 8px}
+  .vzwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+  .vzwrap svg{min-width:600px}
+  .vzbtn{display:block}
+  .mft table,.mft tbody,.mft tr,.mft td{display:block;width:auto!important}
+  .mft tr:first-child{display:none}
+  .mft tr{border-top:1px solid var(--line);padding:8px 2px}
+  .mft tr:nth-child(2){border-top:0}
+  .mft td{border:0!important;padding:2px 12px}
+  .mft td:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-direction:row-reverse;white-space:normal}
+  .mft .sr{font-size:.95em}
+  .mft td:nth-child(2){color:var(--accent)}
+  .flow .fork{grid-template-columns:1fr}
+  .peta{grid-template-columns:1fr}
+}
+/* stacked bar */
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.stack>span{display:block;height:100%;min-width:0;border-right:1px solid var(--surface)}
+.stack>span:last-child{border-right:0}
+.stack-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin-top:10px;font-family:var(--f-ui);font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.stack-l>div{display:flex;gap:8px;align-items:flex-start}
+.stack-l i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:2px}
+.stack-l b{color:var(--ink);font-weight:600}
+.c1{background:var(--accent)}.c2{background:var(--gold)}.c3{background:var(--q)}.c4{background:var(--bad)}.c5{background:var(--good)}
+.c1s{background:var(--accent-soft)}.c2s{background:var(--gold-soft)}.c3s{background:color-mix(in srgb,var(--q) 14%,var(--surface))}.c4s{background:var(--bad-soft)}.c5s{background:var(--good-soft)}
+.matan .bait{display:flex;justify-content:center;gap:2.2em;flex-wrap:wrap;margin:.3em 0 .6em;color:var(--ink)}
+.matan .bait span{white-space:nowrap}
+@media (max-width:600px){.matan .bait{flex-direction:column;align-items:center;gap:0}}
+/* bars */
+.bars{display:grid;gap:7px}
+.bars .br{display:grid;grid-template-columns:minmax(92px,30%) 1fr 34px;gap:10px;align-items:center;font-family:var(--f-ui);font-size:13px}
+.bars .bl{color:var(--ink-2);line-height:1.3}
+.bars .bt{height:18px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.bars .bt i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.bars .bv{font-weight:700;text-align:right;color:var(--ink)}
+/* huruf grid */
+.hgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:rtl;max-width:420px;margin:0 auto}
+.hgrid span{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;border:1px solid var(--line);font-family:var(--f-ar);font-size:1.5em;color:var(--ink-3);background:var(--surface)}
+.hgrid span.on{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));color:var(--accent);font-weight:700}
+
+.viz .cards>div p{font-family:var(--f-ui);font-size:13.5px;line-height:1.5}
+.viz .cards>div>b{font-size:13.5px}
+
+/* kisah */
+.kisah{margin:1.3em 0;padding:14px 18px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-left:4px solid var(--gold);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--gold-soft) 55%,var(--surface))}
+.kisah>b{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.kisah>p{margin:0 0 .6em}
+.kisah .src{margin:.7em 0 0;padding-top:.6em;border-top:1px dashed var(--line);font-family:var(--f-ui);font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+
+.tbl.cmp td:first-child{white-space:normal;min-width:7.5em;max-width:16em}
+
+/* ---------- tambahan khusus Riyadhus Shalihin ---------- */
+.kit{border-bottom:1px solid var(--line);padding:2px 0}
+.kit-h{display:flex;align-items:stretch}
+.kit-h a{flex:1;display:block;padding:12px 8px 10px 10px;text-decoration:none;color:var(--ink);border-radius:8px}
+.kit-h a:hover{background:var(--surface-2)}
+.kit-h .kar{display:block;font-family:var(--f-ar);font-size:19px;line-height:1.5;color:var(--accent);direction:rtl;text-align:right;font-weight:700}
+.kit-h .kid{display:block;font-family:var(--f-ui);font-size:13.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+.kit-h .kn{font-family:var(--f-ui);font-size:11px;color:var(--ink-3)}
+.kit-h a.cur{background:var(--accent-soft)}
+.kit.open>.kit-h .ktog svg{transform:rotate(90deg)}
+.kit-b{display:none;padding:0 0 6px 10px;border-left:2px solid var(--line);margin-left:10px}
+.kit.open>.kit-b{display:block}
+.searching .kit{display:none}
+.kit-b .kgroup:last-child{border-bottom:0}
+.khead .kar{font-size:16.5px}
+.slist .tar{font-family:var(--f-ar);font-size:16px;line-height:1.55;direction:rtl;unicode-bidi:isolate;text-align:right;flex:1;min-width:0}
+.slist a>span:not(.sl):not(.pd){flex:1;min-width:0}
+.slist a{align-items:baseline}
+.slist .pd{flex:none;width:6px;height:6px;border-radius:50%;background:var(--line);margin-top:6px}
+.slist .pd.ok{background:var(--good)}
+
+/* matan hadits */
+.matan.hadits p{font-size:calc(1.62rem * var(--scale));line-height:2.1}
+.matan.hadits p+p{margin-top:.55em}
+.matan .hd{color:var(--q)}
+.matan .q{color:var(--accent);font-weight:700}
+.matan .ref{color:var(--ink-3);font-size:.78em}
+.matan sup.fn,.fnl sup.fn{font-family:var(--f-ui);font-size:.5em;color:var(--gold);font-weight:700;padding:0 2px;cursor:pointer;vertical-align:super;line-height:0}
+.matan p.sy{border-right:3px solid var(--gold);padding-right:14px;color:var(--ink-2);font-size:calc(1.42rem * var(--scale))}
+.matan p.sy::before{content:"تعليق";display:block;font-family:var(--f-ui);font-size:11px;letter-spacing:.06em;color:var(--gold);direction:ltr;text-align:right;line-height:1.6}
+.matan p.rw{color:var(--ink-2)}
+.matan.ayatbab p{font-size:calc(1.55rem * var(--scale));line-height:2.15}
+.matan.ayatbab .q{color:var(--q);font-family:"Amiri Quran","Scheherazade New",var(--f-ar);font-weight:400}
+
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;font-family:var(--f-ui);font-size:12.5px}
+.meta span,.meta a{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);text-decoration:none;border:1px solid transparent}
+.meta .b-attr{background:var(--good-soft);color:var(--good);font-weight:600}
+.meta .b-tk{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.meta a.b-x{background:transparent;border-color:var(--line);color:var(--accent)}
+.meta a.b-x:hover{border-color:var(--accent)}
+.meta .b-rw{font-family:var(--f-ar);font-size:15px;direction:rtl;padding:1px 12px}
+.meta .b-tier{background:var(--gold-soft);color:var(--gold);font-weight:700}
+
+.fnl{list-style:none;margin:0;padding:0;direction:rtl}
+.fnl li{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--f-ar);font-size:calc(1.22rem * var(--scale));line-height:1.95;color:var(--ink-2);scroll-margin-top:90px}
+.fnl li:last-child{border-bottom:0}
+.fnl li .n{flex:none;font-family:var(--f-ui);font-size:12px;font-weight:700;color:var(--gold);min-width:20px;padding-top:6px;direction:ltr}
+.fnl li.flash{background:var(--gold-soft)}
+.fnl .hd{color:var(--q)}
+.fnbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fnsrc{font-family:var(--f-ui);font-size:12px;color:var(--ink-3);margin:8px 2px 0}
+
+.pending{margin-top:30px;padding:16px 18px;border:1px dashed var(--line);border-radius:12px;font-family:var(--f-ui);font-size:13.5px;color:var(--ink-3);line-height:1.55;display:flex;gap:12px;align-items:flex-start}
+.pending svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--gold)}
+.pending b{color:var(--ink-2)}
+
+.babttl{font-family:var(--f-ar);font-size:calc(2rem * var(--scale));line-height:1.7;direction:rtl;text-align:right;margin:4px 0 0;color:var(--ink);font-weight:700}
+.secgrid .tar{font-family:var(--f-ar);font-size:16.5px;line-height:1.6;direction:rtl;text-align:right;flex:1;min-width:0}
+.secgrid.babs{grid-template-columns:1fr}
+.secgrid.babs a{align-items:center;gap:12px;padding:12px 14px;height:auto;min-width:0}
+.secgrid.babs .tar{font-size:18.5px}
+.secgrid .cnt{flex:none;font-family:var(--f-ui);font-size:12px;font-weight:600;color:var(--ink-3);background:var(--surface-2);padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.hide-tk .p-tk,.hide-ta .p-ta{display:none}
+.hit small.ar{font-family:var(--f-ar);font-size:15px;direction:rtl;text-align:right;line-height:1.7}
+@media (max-width:600px){
+  .matan.hadits p{font-size:calc(1.4rem * var(--scale))}
+  .matan p.sy{font-size:calc(1.26rem * var(--scale))}
+  .babttl{font-size:calc(1.6rem * var(--scale))}
+}
+
+/* ================= tambahan Ihya 'Ulumiddin ================= */
+/* rubu' di daftar isi */
+.rubu-h{font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:14px 18px 6px;display:flex;justify-content:space-between;gap:8px}
+.rubu-h .ar{font-family:var(--f-ar);font-size:16px;letter-spacing:0;text-transform:none;direction:rtl}
+.searching .rubu-h{display:none}
+/* judul bab/bayan di daftar isi kitab */
+.khead.lv2 a{padding-left:22px}
+.khead.lv3 a{padding-left:34px}
+.khead.lv4 a{padding-left:46px}
+.khead .kar{font-size:15px}
+/* mode baca */
+.modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.modes button{font-family:var(--f-ui);font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.modes button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.modes-label{font-family:var(--f-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);width:100%;margin-bottom:-2px}
+/* jalur judul di halaman unit */
+.path{font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--ink-2);margin:0 0 6px;line-height:1.7}
+.path span{display:block;font-size:1.15rem}
+.path span+span{font-size:1.02rem;color:var(--ink-3)}
+.path-id{font-family:var(--f-ui);font-size:13px;color:var(--ink-3);margin:-2px 0 8px}
+/* derajat hadits (takhrij al-'Iraqi — di-scope agar tidak bentrok dengan .deg-dot.dj / .b-deg.dj) */
+.fnl .dj,.fndlg-head .dj{display:inline-block;font-family:var(--f-ui);font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;direction:ltr;vertical-align:middle;margin-left:6px}
+.dj-sh{background:var(--good-soft);color:var(--good)}
+.dj-hs{background:var(--accent-soft);color:var(--accent)}
+.dj-df{background:var(--gold-soft);color:var(--gold)}
+.dj-mw,.dj-la{background:var(--bad-soft);color:var(--bad)}
+.dj-mq{background:var(--surface-2);color:var(--ink-2)}
+.dj-rj,.dj-tq{background:var(--surface-2);color:var(--ink-3)}
+.dj.auto::after{content:"*";opacity:.7}
+.fnl li .tkt{flex:1;min-width:0}
+.fnl li .dj{margin:6px 8px 0 0;align-self:flex-start;flex:none}
+.meta .b-dj{font-weight:700}
+.meta .b-dj.dj-sh{background:var(--good-soft);color:var(--good)}
+.meta .b-dj.dj-hs{background:var(--accent-soft);color:var(--accent)}
+.meta .b-dj.dj-df{background:var(--gold-soft);color:var(--gold)}
+.meta .b-dj.dj-la,.meta .b-dj.dj-mw{background:var(--bad-soft);color:var(--bad)}
+.meta .b-jn{background:var(--gold-soft);color:var(--gold);font-weight:600}
+.prose.tr sup.fn{font-family:var(--f-ui);font-size:.62em;color:var(--gold);font-weight:700;padding:0 2px;cursor:pointer;vertical-align:super;line-height:0}
+/* ringkasan inti */
+ol.rk{list-style:none;counter-reset:rk;margin:0;padding:0;display:grid;gap:8px}
+ol.rk li{counter-increment:rk;position:relative;padding:12px 14px 12px 48px;background:var(--surface);border:1px solid var(--line);border-radius:10px;line-height:1.6}
+ol.rk li::before{content:counter(rk);position:absolute;left:14px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--f-ui);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+/* catatan kritis */
+.p-kr .prose{border-left:3px solid var(--bad);padding-left:16px}
+.kr-box{background:var(--bad-soft);border-radius:10px;padding:12px 16px;margin:12px 0}
+.kr-box>b{display:block;font-family:var(--f-ui);font-size:13px;color:var(--bad);margin-bottom:4px}
+.kr-box p{margin:0 0 .55em}.kr-box p:last-child{margin:0}
+.hide-rk .p-rk,.hide-kr .p-kr,.hide-tkc .p-tkc,.hide-pp .p-pp,.hide-ah .p-ah{display:none}
+.hide-ar.hide-tr .p-mttr{display:none}
+.hide-ar.hide-tr.hide-rk.hide-mf.hide-ex.hide-pp.hide-ah.hide-kr.hide-nt .allhidden{display:block}
+/* pasangan paragraf Arab–Terjemah bergantian */
+.pairs{display:grid;gap:14px}
+.pair{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pair-ar.matan{border:0;border-radius:0;background:transparent;padding:18px 22px 14px}
+.pair-tr{padding:14px 22px 16px;border-top:1px dashed var(--line);background:color-mix(in srgb,var(--surface-2) 38%,var(--surface))}
+.pair-tr p:last-child{margin-bottom:0}
+.hide-tr .pairs{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.hide-tr .pair{background:transparent;border:0;border-radius:0}
+.hide-tr .pair-ar.matan{padding:0}
+.hide-tr .pair+.pair .pair-ar.matan{margin-top:.55em}
+.hide-tr .pair-tr{display:none}
+.hide-ar .pairs{display:block}
+.hide-ar .pair{background:transparent;border:0;border-radius:0}
+.hide-ar .pair-ar{display:none}
+.hide-ar .pair-tr{padding:0;border-top:0;background:transparent}
+.hide-ar .pair+.pair .pair-tr{margin-top:.9em}
+.fn-hint{font-family:var(--f-ui);font-size:12px;color:var(--ink-3);margin:10px 2px 0}
+/* tombol angka takhrij + popup dialog */
+.matan sup.fn,.prose.tr sup.fn{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;padding:0 .35em;margin:0 .12em;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-family:var(--f-ui);font-size:.54em;font-weight:700;line-height:1;vertical-align:.4em;cursor:pointer;transition:background .15s,color .15s}
+.prose.tr sup.fn{font-size:.66em;vertical-align:.32em}
+.matan sup.fn:hover,.prose.tr sup.fn:hover{background:var(--gold);color:var(--surface)}
+dialog.fndlg{max-width:min(560px,calc(100vw - 28px));width:100%;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 20px 56px rgba(0,0,0,.28)}
+dialog.fndlg:modal{overscroll-behavior:contain}
+dialog.fndlg::backdrop{background:rgba(18,12,14,.52);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);overflow:hidden;overscroll-behavior:contain}
+.fndlg-in{padding:18px 20px 20px}
+.fndlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.fndlg-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fndlg-head h1{font-family:var(--f-ui);font-size:15px;font-weight:700;margin:0;color:var(--accent)}
+.fndlg-head .dj{margin:0}
+.fndlg-ar{font-family:var(--f-ar);font-size:calc(1.38rem * var(--scale));line-height:2;direction:rtl;text-align:right;margin:14px 0 0;color:var(--ink)}
+@media (max-width:600px){
+  .pair-ar.matan{padding:14px 16px 12px}
+  .pair-tr{padding:12px 16px 14px}
+  .hide-tr .pairs{padding:14px 16px}
+}
+/* kitab: daftar bab/bayan */
+.secgrid.heads li{min-width:0}
+.secgrid.heads .htxt{flex:1;min-width:0;display:block}
+.secgrid.heads .htxt .tar{display:block;flex:none;color:var(--ink-2)}
+.secgrid.heads .htxt .tar:only-child{color:var(--ink)}
+.secgrid.heads .htxt .tid{display:block;font-size:14.5px;font-weight:600;line-height:1.45;color:var(--ink);margin-top:3px}
+.secgrid.heads .lv2 .htxt{padding-left:12px;border-left:2px solid var(--line)}
+.secgrid.heads .lv3 .htxt{padding-left:22px;border-left:2px solid var(--line)}
+.secgrid.heads .lv4 .htxt{padding-left:32px;border-left:2px solid var(--line)}
+.secgrid.heads .lv2 .tar,.secgrid.heads .lv3 .tar{font-size:17px}
+.secgrid.heads .lv2 .tid,.secgrid.heads .lv3 .tid{font-weight:500;color:var(--ink-2)}
+.secgrid.heads .un .tid{flex:1;min-width:0;font-weight:600;color:var(--ink)}
+.secgrid .uid{font-family:var(--f-ui);font-size:11.5px;color:var(--ink-3);flex:none;font-variant-numeric:tabular-nums}
+@media (max-width:600px){
+  .secgrid.babs a{padding:10px 12px;gap:10px}
+  .secgrid.babs .tar{font-size:17px}
+  .secgrid.heads .htxt .tid{font-size:13.5px}
+  .secgrid.heads .lv2 .tar,.secgrid.heads .lv3 .tar{font-size:16px}
+  .secgrid.heads .lv2 .htxt{padding-left:10px}
+  .secgrid.heads .lv3 .htxt{padding-left:18px}
+}
+.iraqi-note{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:8px 2px 0}
+
+/* ================= Komponen khusus (warisan seri) ================= */
+.matan p.sh,.pair-ar p.sh{font-weight:700;color:var(--accent);font-size:1.08em;margin-top:.2em}
+.prose p.sh,.pair-tr p.sh{font-family:var(--f-ui);font-weight:700;color:var(--accent);font-size:1em;letter-spacing:.01em}
+.matan p.syi,.pair-ar p.syi{text-align:center;color:var(--ink-2)}
+.matan .q,.pair-ar .q{font-family:"Amiri Quran",var(--f-ar);color:var(--q)}
+.ay{font-family:"Amiri Quran",var(--f-ar);font-size:1.3em;line-height:2.1;color:var(--q);direction:rtl;unicode-bidi:isolate}
+.ay[data-r]{cursor:pointer}
+p:not(.ayb) .ay[data-r],li .ay[data-r],td .ay[data-r]{border-bottom:1px dotted color-mix(in srgb,var(--q) 55%,transparent)}
+.ay[data-r]:hover{opacity:.82}
+p.ayb{direction:rtl;text-align:right;margin:.9em 0 .9em;padding:12px 16px;background:color-mix(in srgb,var(--q) 6%,var(--surface));border-right:3px solid color-mix(in srgb,var(--q) 45%,var(--line));border-radius:8px 0 0 8px}
+p.ayb .ay-tr{display:block;direction:ltr;text-align:left;font-family:var(--f-body);font-size:.93em;line-height:1.6;font-style:italic;color:var(--ink-2);margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--q) 28%,var(--line))}
+p.ayb .ay-tr cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:12px;color:var(--ink-3);margin-top:3px}
+.aydlg .ay-ar{font-family:"Amiri Quran",var(--f-ar);font-size:1.45em;line-height:2.15;color:var(--q);direction:rtl;text-align:right;margin:12px 0 10px}
+.aydlg .prose p{font-style:italic;color:var(--ink-2);margin:0}
+.khead .pd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}
+.khead .pd.ok{background:var(--good)}
+.qayd{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin:1.1em 0}
+.qayd .qd-def{font-family:var(--f-ar);font-size:1.35em;line-height:2;direction:rtl;text-align:right;margin:0 0 8px;color:var(--ink)}
+.qayd ol{margin:0;padding-left:1.3em}.qayd li{margin:.45em 0}
+.qayd li>b:first-child{font-family:var(--f-ar);font-size:1.15em;color:var(--accent);margin-right:6px}
+.tarjih{border-left:4px solid var(--good);background:var(--good-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:1em 0}
+.tarjih>b{display:block;font-family:var(--f-ui);font-size:13px;color:var(--good);margin-bottom:4px;letter-spacing:.02em}
+.tarjih p{margin:.3em 0}
+.syubhat{border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line));border-radius:14px;margin:1.2em 0;overflow:hidden;background:var(--surface)}
+.syubhat .sy-q{background:var(--bad-soft);padding:12px 16px;margin:0}
+.syubhat .sy-q::before{content:"Syubhat";display:block;font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad);margin-bottom:2px}
+.syubhat .sy-src{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);padding:6px 16px 0;margin:0}
+.syubhat .sy-a{padding:6px 16px 4px 2.2em;margin:.4em 0}
+.syubhat .sy-a::before{content:"Jawaban";display:block;margin-left:-1.2em;font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.syubhat .sy-a li{margin:.35em 0}
+.syubhat .sy-k{border-top:1px dashed var(--line);padding:10px 16px;margin:0;font-size:.95em}
+.syubhat .sy-k::before{content:"Penguatan: ";font-family:var(--f-ui);font-weight:700;color:var(--gold)}
+.syubhat .sy-ajar{background:var(--accent-soft);padding:10px 16px;margin:0;font-size:.95em}
+.syubhat .sy-ajar::before{content:"Cara menjelaskan ke siswa: ";font-family:var(--f-ui);font-weight:700;color:var(--accent)}
+.qiyas{display:grid;gap:6px;max-width:560px;margin:1.1em auto;font-family:var(--f-ui);font-size:14px}
+.qiyas>div{border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--surface-2)}
+.qiyas>div small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.qiyas .q-n{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.qiyas .q-x{text-align:center;border:0;background:none;padding:0;color:var(--ink-3)}
+.naskh{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:1em 0;background:var(--surface)}
+.naskh .nk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-ui);font-weight:700;margin-bottom:6px}
+.naskh .nk-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.naskh .nk-g>div{background:var(--surface-2);border-radius:8px;padding:8px 10px;font-size:.93em}
+.naskh .nk-g small{display:block;font-family:var(--f-ui);font-size:11px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.naskh .nk-g{grid-template-columns:1fr}}
+b.tkh{display:inline;font-family:inherit;font-size:inherit;letter-spacing:normal;text-transform:none;margin:0;font-weight:600;color:inherit;border-bottom:1px dotted var(--accent);cursor:pointer}
+b.tkh:hover{color:var(--accent)}
+.tkl{list-style:none;padding:0;margin:0}
+.tkl li{border-bottom:1px solid var(--line);padding:8px 0;display:flex;gap:8px;align-items:flex-start}
+.tkl li:last-child{border-bottom:0}
+.tkl .tk-r{flex:1}.tkl .tk-r .ai{font-size:1.15em}
+.tkl .tk-s{display:block;font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3)}
+details.tkd>summary,details.lsd>summary{cursor:pointer;font-family:var(--f-ui);font-weight:600;font-size:14px;color:var(--ink-2)}
+ol.ls{padding-left:1.3em}ol.ls>li{margin:.7em 0}
+ol.ls details{margin-top:4px;background:var(--surface-2);border-radius:8px;padding:6px 12px}
+ol.ls summary{cursor:pointer;font-family:var(--f-ui);font-size:12.5px;font-weight:700;color:var(--accent)}
+.tkdlg .tk-ar{font-family:var(--f-ar);font-size:1.4em;direction:rtl;text-align:right;margin:10px 0 2px}
+.tkdlg .tk-w{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3)}
+.fndlg .fnsrc{font-family:var(--f-ui);font-size:12px;color:var(--ink-3);margin:10px 0 0}
+
+/* ================= Komponen khusus al-Milal wan-Nihal ================= */
+.p-kr .part-h::after{content:" · nisbah, sumber, dan pelurusan";font-weight:500;color:var(--ink-3);font-size:.85em}
+.tbl.pp table{min-width:620px}
+.tbl.pp th:first-child,.tbl.pp td:first-child{font-weight:600;width:18%}
+.tbl.pp th:nth-child(3),.tbl.pp td:nth-child(3){background:color-mix(in srgb,var(--good) 7%,transparent)}
+.p-ah .ahs{border-left:3px solid var(--good);padding-left:16px}
+.hujjah{border:1px solid color-mix(in srgb,var(--good) 40%,var(--line));background:var(--good-soft);border-radius:12px;padding:12px 16px;margin:1em 0}
+.hujjah::before{content:"Hujjah";display:block;font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin-bottom:4px}
+.hujjah p{margin:.35em 0}
+.kartu-firqah{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;margin:1em 0}
+.kartu-firqah h5{margin:0;padding:12px 16px;background:var(--accent-soft);color:var(--accent);font-family:var(--f-ui);font-size:15px;letter-spacing:.01em}
+.kartu-firqah h5 .ar{font-family:var(--f-ar);font-size:1.3em;font-weight:400;margin-left:8px}
+.kartu-firqah dl{display:grid;grid-template-columns:minmax(110px,28%) 1fr;margin:0}
+.kartu-firqah dt,.kartu-firqah dd{margin:0;padding:9px 16px;border-top:1px solid var(--line)}
+.kartu-firqah dt{font-family:var(--f-ui);font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:640px){.kartu-firqah dl{grid-template-columns:1fr}.kartu-firqah dd{border-top:0;padding-top:0}}
+
+/* ================= Komponen khusus Tanbihul Ghafilin ================= */
+body.hide-ar .p-ar{display:none}
+body.hide-tr .p-tr{display:none}
+body.hide-st .p-st{display:none}
+body.hide-mf .p-mf{display:none}
+body.hide-ex .p-ex{display:none}
+body.hide-kr .p-kr{display:none}
+body.hide-sb .p-sb{display:none}
+body.hide-is .p-is{display:none}
+body.hide-nt .p-nt{display:none}
+
+.matan.hadits .hd{color:var(--ink);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 18px;font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3)}
+.b-rw,.b-attr,.b-deg{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-weight:600;line-height:1.5}
+.b-rw{background:var(--accent-soft);color:var(--accent);font-family:var(--f-ar);font-size:15px;font-weight:700}
+.b-attr{background:var(--surface-2);color:var(--ink-2)}
+.b-deg.sh{background:var(--good-soft);color:var(--good)}
+.b-deg.hs{background:var(--accent-soft);color:var(--accent)}
+.b-deg.df{background:var(--bad-soft);color:var(--bad)}
+.b-deg.dj,.b-deg.mw,.b-deg.la{background:var(--bad);color:var(--surface)}
+.b-deg.ir{background:color-mix(in srgb,var(--q) 16%,var(--surface));color:var(--q)}
+.b-deg.mq,.b-deg.hk,.b-deg.kl,.b-deg.tq{background:var(--gold-soft);color:var(--gold)}
+.b-jn{background:var(--surface-2);color:var(--ink-2)}
+.b-pg{background:transparent;color:var(--ink-3);border:1px solid var(--line)}
+
+/* Sanad: kecil & redup, matan tetap menonjol */
+.matan .sn{font-size:.72em;color:var(--ink-3);line-height:1.9}
+.matan .sn .hd{font-weight:400;color:inherit}
+body.hide-sn .matan .sn{display:none}
+/* Sisipan penyalin/penerbit (bukan kalam Abu al-Laits) */
+.matan .zd{color:var(--ink-3);font-size:.82em;border-bottom:1px dotted var(--ink-3)}
+/* Kalam al-Faqih Abu al-Laits */
+.matan p.fq{border-right:3px solid var(--gold);padding-right:14px}
+/* Catatan Kritis */
+.p-kr .prose{border-left:3px solid var(--gold);padding-left:16px}
+.p-kr .part-h::after{content:" · derajat, Israiliyat & pelurusan";font-weight:500;color:var(--ink-3);font-size:.82em}
+
+.p-st .part-h::after{content:" · derajat & takhrij riwayat";font-weight:500;color:var(--ink-3);font-size:.82em}
+
+/* Hirarki Kitab di TOC */
+.kit{border-bottom:1px solid var(--line)}
+.kit:last-child{border-bottom:0}
+.kit-h{display:flex;align-items:stretch}
+.kit-h a{flex:1;display:block;padding:10px 8px 10px 10px;text-decoration:none;color:var(--ink);border-radius:8px}
+.kit-h a:hover{background:var(--surface-2)}
+.kit-h a.cur{background:var(--accent-soft);color:var(--accent)}
+.kit-h .kar{display:block;font-family:var(--f-ar);font-size:19px;line-height:1.45;color:var(--accent);direction:rtl;text-align:right;font-weight:700}
+.kit-h .kid{display:block;font-family:var(--f-ui);font-size:13.5px;font-weight:700;line-height:1.3}
+.kit-h .kn{display:block;font-family:var(--f-ui);font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.kit-b{display:none;padding:0 0 6px 8px;border-left:2px solid var(--accent-soft);margin-left:10px}
+.kit.open>.kit-b{display:block}
+.kit.open>.kit-h .ktog svg{transform:rotate(90deg)}
+.deg-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px;padding:0;flex:none}
+.deg-dot.sh{background:var(--good)}.deg-dot.hs{background:var(--accent)}.deg-dot.df{background:var(--bad)}.deg-dot.dj,.deg-dot.mw,.deg-dot.la{background:var(--bad);box-shadow:0 0 0 2px var(--bad-soft)}.deg-dot.ir{background:var(--q)}.deg-dot.mq,.deg-dot.hk,.deg-dot.kl,.deg-dot.tq{background:var(--gold)}
+
+/* ================= tambahan Tanbihul Mughtarrin ================= */
+/* matan & terjemah berpasangan (sama dengan seri Ihya, 'Uqud, Waraqat) */
+.pairs{display:grid;gap:14px}
+.pair{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pair-ar.matan{border:0;border-radius:0;background:transparent;padding:18px 22px 14px}
+.pair-tr{padding:14px 22px 16px;border-top:1px dashed var(--line);background:color-mix(in srgb,var(--surface-2) 38%,var(--surface))}
+.pair-tr p:last-child{margin-bottom:0}
+.hide-tr .pairs{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.hide-tr .pair{background:transparent;border:0;border-radius:0}
+.hide-tr .pair-ar.matan{padding:0}
+.hide-tr .pair+.pair .pair-ar.matan{margin-top:.55em}
+.hide-tr .pair-tr{display:none}
+.hide-ar .pairs{display:block}
+.hide-ar .pair{background:transparent;border:0;border-radius:0}
+.hide-ar .pair-ar{display:none}
+.hide-ar .pair-tr{padding:0;border-top:0;background:transparent}
+.hide-ar .pair+.pair .pair-tr{margin-top:.9em}
+.hide-ar.hide-tr .p-mttr{display:none}
+.kx-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 2px 0;font-family:var(--f-ui);font-size:12px;color:var(--ink-3)}
+.kx-note>b{font-weight:600;margin-right:2px}
+.kx{display:inline-flex;align-items:baseline;gap:6px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.kx bdi{font-family:var(--f-ar);font-size:1.45em;line-height:1.5;color:var(--ink)}
+.kx small{font-size:11px;color:var(--ink-3)}
+.kx small bdi{font-size:1.25em;color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--bad)}
+.matan .hd{color:var(--accent);font-weight:700}
+.matan .qw{color:var(--q)}
+.mtraw{white-space:pre-line;font-family:var(--f-ar);font-size:calc(1.6rem * var(--scale));line-height:2.05;direction:rtl;text-align:right;margin:0}
+.belum{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:0 0 10px}
+/* inti khuluq */
+.ik{background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 40%,var(--surface)));border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:12px;padding:18px 22px}
+.ik p:last-child{margin-bottom:0}
+/* cermin zaman */
+.cz{border-left:4px solid var(--q);padding:2px 0 2px 18px}
+.cz .dulu,.cz .kini{display:block;font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.cz .dulu{color:var(--gold)} .cz .kini{color:var(--q)}
+.banding{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1em 0 1.2em}
+.banding>div{border-radius:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line)}
+.banding>div:first-child{border-top:3px solid var(--gold)} .banding>div:last-child{border-top:3px solid var(--q)}
+.banding p{margin:0;font-size:.95em;line-height:1.55}
+/* cara mengamalkan */
+ol.langkah{list-style:none;counter-reset:lk;padding:0;margin:0 0 1em}
+ol.langkah>li{counter-increment:lk;position:relative;padding:10px 14px 10px 50px;margin:0 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+ol.langkah>li::before{content:counter(lk);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--f-ui);font-size:13px;font-weight:700;display:grid;place-items:center}
+ol.langkah>li b:first-child{display:block;font-family:var(--f-ui)}
+.kasus{margin:1em 0;padding:14px 18px;background:var(--gold-soft);border-radius:10px}
+.kasus>b{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.kasus p:last-child{margin-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:1em 0}
+.cards>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards>div>b{display:block;font-family:var(--f-ui);color:var(--accent);margin-bottom:4px}
+.cards p{margin:0;font-size:.95em}
+/* muhasabah */
+ul.mhs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.mhs>li{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;user-select:none;margin:0}
+ul.mhs>li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border:2px solid var(--accent);border-radius:6px}
+ul.mhs>li.ok{background:var(--accent-soft);border-color:transparent}
+ul.mhs>li.ok::before{background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+.mhs-n{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
+/* navigasi bagian khuluq */
+.bagnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.bagnav a{font-family:var(--f-ui);font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink-2)}
+.bagnav a.cur{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.b-bag,.b-pg{display:inline-block;font-family:var(--f-ui);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+/* daftar khuluq di halaman bab */
+.khl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.khl a{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.khl a:hover{border-color:var(--accent)}
+.khl .kno{flex:none;min-width:34px;font-family:var(--f-ui);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.khl .ktx{flex:1;min-width:0}
+.khl .ktt{display:block;font-family:var(--f-ui);font-weight:600;font-size:14.5px;line-height:1.35}
+.khl .kar2{display:block;font-family:var(--f-ar);font-size:1.15em;color:var(--ink-3);direction:rtl;text-align:right;line-height:1.6}
+.khl .kbg{flex:none;font-family:var(--f-ui);font-size:12px;color:var(--ink-3)}
+ol.ksl{padding-left:1.3em}
+ol.ksl>li{margin:.5em 0}
+.peta{margin:1em 0;padding:14px 18px;border:1px dashed var(--line);border-radius:12px}
+dl.ist{margin:0}
+dl.ist dt{font-family:var(--f-ui);font-weight:700;color:var(--accent);margin-top:.9em}
+dl.ist dd{margin:.2em 0 0 0}
+.tk-kt{margin:12px 0 0;padding:10px 14px;background:var(--gold-soft);border-radius:10px;font-style:italic}
+.hide-ik .p-ik,.hide-mf .p-mf,.hide-ex .p-ex,.hide-cz .p-cz,.hide-am .p-am,.hide-kr .p-kr,.hide-nt .p-nt,.hide-mh .p-mh{display:none}
+@media (max-width:600px){
+  .pair-ar.matan{padding:14px 16px 12px}
+  .pair-tr{padding:12px 16px 14px}
+  .hide-tr .pairs{padding:14px 16px}
+  .banding{grid-template-columns:1fr}
+  ol.langkah>li{padding-left:46px}
+}
+
+/* ================= Syarah al-Hikam ================= */
+.ttl-sub{font-family:var(--f-ar);font-size:1.15rem;color:var(--ink-3);direction:rtl;text-align:center;margin:-.2em 0 .4em}
+/* matan hikmah: lebih besar, bergaris emas */
+.pairs.hkm .pair{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));border-right:4px solid var(--gold)}
+.pairs.hkm .pair-ar p{font-size:calc(2rem * var(--scale));line-height:2.1;color:var(--ink)}
+.pairs.hkm .pair-tr p{font-weight:600}
+/* syarah asy-Syarqawi: huruf Arab sedikit lebih kecil, lafaz matan disorot */
+.pairs.syr .pair-ar p{font-size:calc(1.55rem * var(--scale));line-height:2.05}
+.pair-ar .mtn,.syr-raw .mtn{color:var(--gold);font-weight:700}
+.pair-tr .mtn{color:var(--gold);font-weight:700}
+.pair-ar .hd{color:var(--accent);font-weight:700}
+.pair-ar .qw{color:var(--q)}
+.pair-ar .q{font-family:"Amiri Quran",var(--f-ar);color:var(--q)}
+.matan.syr-raw p{font-size:calc(1.45rem * var(--scale));line-height:2}
+.matan.hkm-raw p{font-size:calc(1.9rem * var(--scale))}
+/* pengingat matan di bagian lanjutan */
+a.ingat{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:12px;background:var(--surface);padding:14px 18px}
+a.ingat:hover{border-color:var(--gold)}
+.ingat-ar{display:block;font-family:var(--f-ar);font-size:calc(1.5rem * var(--scale));line-height:1.9;direction:rtl;text-align:right;color:var(--ink)}
+.ingat-tr{display:block;font-size:.92em;color:var(--ink-2);margin-top:4px}
+.hide-ar .ingat-ar,.hide-tr .ingat-tr{display:none}
+/* dalil */
+ul.dalil{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:10px}
+ul.dalil>li{padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface)}
+ul.dalil>li>b:first-child{display:block;font-family:var(--f-ui);font-size:12.5px;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
+ul.dalil .ayb{margin:.3em 0}
+/* filter tambahan */
+.hide-sy .p-sy,.hide-dl .p-dl{display:none}
+.hide-ar.hide-tr .p-sy{display:none}
+@media (max-width:600px){
+  .pairs.hkm .pair-ar p{font-size:calc(1.7rem * var(--scale))}
+  .pairs.syr .pair-ar p{font-size:calc(1.38rem * var(--scale))}
+}
+
+</style>
+</head><body>
+<nav class="nav" id="nav" aria-label="Daftar isi">
+  <div class="nav-head">
+    <div class="brand-row">
+      <button class="icon-btn home-btn" id="homeBtn" title="Kembali ke Maktabah" aria-label="Kembali ke Maktabah" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>
+      </button>
+      <div class="brand-ar" lang="ar">الْحِكَمُ الْعَطَائِيَّةُ</div>
+      <button class="icon-btn close-nav" id="closeNav" aria-label="Tutup daftar isi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="brand-lat">Syarah al-Hikam</p>
+    <p class="brand-sub">Ibnu 'Athaillah as-Sakandari · bersama Syarah asy-Syarqawi</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari nomor hikmah, kata Arab, atau tema..." aria-label="Cari di seluruh kitab" autocomplete="off">
+    </div>
+    <div class="modes" role="group" aria-label="Mode baca" id="modes"><span class="modes-label">Mode baca</span></div>
+    <div class="filters" role="group" aria-label="Tampilkan bagian" id="filters"><span class="filters-label">Tampilkan</span></div>
+  </div>
+  <div class="toc" id="toc"><div class="hits" id="hits"></div></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-in">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka daftar isi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="crumb" id="crumb"></div>
+      <div class="tools">
+        <button class="icon-btn" id="fsDown" aria-label="Perkecil huruf" title="Perkecil huruf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18l5-12 5 12M5.8 14h6.4M17 12h5"/></svg></button>
+        <button class="icon-btn" id="fsUp" aria-label="Perbesar huruf" title="Perbesar huruf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18l5-12 5 12M4.8 14h6.4M19.5 9.5v5M17 12h5"/></svg></button>
+        <button class="icon-btn" id="themeBtn" aria-label="Ganti tema terang/gelap" title="Ganti tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+    <div class="progress"><span id="bar"></span></div>
+  </header>
+  <div class="wrap"><div id="view"></div></div>
+  <div class="foot">Al-Hikam al-'Atha'iyyah karya al-Imam Tajuddin Ibnu 'Athaillah as-Sakandari (w. 709 H), bersama syarahnya karya Syaikhul Islam 'Abdullah bin Hijazi asy-Syarqawi (w. 1227 H). Matan hikmah dibandingkan dengan teks OpenITI; syarah ditranskripsi dari cetakan lama yang telah menjadi milik umum. Ayat Al-Qur'an memakai rasm Utsmani. Derajat hadits disebutkan apa adanya di Catatan Kritis. Sarana belajar, bukan pengganti talaqqi kepada guru yang mursyid.</div>
+</div>
+
+<div class="dock">
+  <div class="dock-in">
+    <button class="navbtn prev" id="prevBtn" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span id="prevT"></span></button>
+    <div class="pos" id="pos"></div>
+    <button class="navbtn next" id="nextBtn" aria-label="Selanjutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><span id="nextT"></span></button>
+  </div>
+</div>
+
+<dialog id="vzDlg" class="vzdlg" aria-label="Visual diperbesar">
+  <div class="vzdlg-head"><span id="vzDlgT"></span><button type="button" class="icon-btn dlg-x" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="vzdlg-body" id="vzDlgB"></div>
+</dialog>
+
+<dialog id="tkDlg" class="fndlg tkdlg" aria-labelledby="tkDlgTitle">
+  <div class="fndlg-in">
+    <div class="fndlg-head">
+      <div class="fndlg-meta"><h1 id="tkDlgTitle">Tokoh</h1><span class="tk-w" id="tkDlgW"></span></div>
+      <button type="button" class="icon-btn dlg-x" aria-label="Tutup" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="tk-ar" id="tkDlgAr" lang="ar" dir="rtl"></p>
+    <div class="prose" id="tkDlgK"></div>
+  </div>
+</dialog>
+
+<dialog id="ayDlg" class="fndlg aydlg" aria-labelledby="ayDlgTitle">
+  <div class="fndlg-in">
+    <div class="fndlg-head">
+      <div class="fndlg-meta"><h1 id="ayDlgTitle">Al-Qur'an</h1></div>
+      <button type="button" class="icon-btn dlg-x" aria-label="Tutup" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="ay-ar" id="ayDlgAr" lang="ar" dir="rtl"></p>
+    <div class="prose" id="ayDlgTr"></div>
+  </div>
+</dialog>
+
+<script>
+const BAB=[{"bn":0,"jenis":"muqaddimah","ar":"مُقَدِّمَةُ الشَّارِحِ","id":"Muqaddimah asy-Syarqawi","sub":"","kh":[]},{"bn":1,"jenis":"hikmah","ar":"الحكم 1–20","id":"","sub":"","kh":[{"kid":"h1","jenis":"hikmah","no":1,"ar":"من علامة الاعتماد على العمل، نقصان الرجاء عند وجود الزلل.","u":[{"id":"h1","bag":0,"bagn":0,"mt":"من علامة الاعتماد على العمل، نقصان الرجاء عند وجود الزلل.","pg":""}]},{"kid":"h2","jenis":"hikmah","no":2,"ar":"إرادتك التجريد مع إقامة الله إياك في الأسباب من الشهوة الخفية، وإرادتك الأسباب مع …","u":[{"id":"h2","bag":0,"bagn":0,"mt":"إرادتك التجريد مع إقامة الله إياك في الأسباب من الشهوة الخفية، وإرادتك الأسباب مع إقامة الله إياك في التجريد انحطاط عن الهمة العلية.","pg":""}]},{"kid":"h3","jenis":"hikmah","no":3,"ar":"سوابق الهمم لا تخرق أسوار الأقدار.","u":[{"id":"h3","bag":0,"bagn":0,"mt":"سوابق الهمم لا تخرق أسوار الأقدار.","pg":""}]},{"kid":"h4","jenis":"hikmah","no":4,"ar":"أرح نفسك من التدبير. فما قام به غيرك عنك لا تقم به لنفسك.","u":[{"id":"h4","bag":0,"bagn":0,"mt":"أرح نفسك من التدبير. فما قام به غيرك عنك لا تقم به لنفسك.","pg":""}]},{"kid":"h5","jenis":"hikmah","no":5,"ar":"اجتهادك فيما ضمن لك وتقصيرك فيما طلب منك دليل على انطماس البصيرة منك.","u":[{"id":"h5","bag":0,"bagn":0,"mt":"اجتهادك فيما ضمن لك وتقصيرك فيما طلب منك دليل على انطماس البصيرة منك.","pg":""}]},{"kid":"h6","jenis":"hikmah","no":6,"ar":"لا يكن تأخر أمد العطاء مع الإلحاح في الدعاء موجبا ليأسك. فهو ضمن لك …","u":[{"id":"h6","bag":0,"bagn":0,"mt":"لا يكن تأخر أمد العطاء مع الإلحاح في الدعاء موجبا ليأسك. فهو ضمن لك الإجابة فيما يختاره لك لا فيما تختاره لنفسك. وفي الوقت الذي يريد لا في الوقت الذي تريد.","pg":""}]},{"kid":"h7","jenis":"hikmah","no":7,"ar":"لا يشككنك في الوعد عدم وقوع الموعود، وإن تعين زمنه؛ لئلا يكون ذلك قدحا …","u":[{"id":"h7","bag":0,"bagn":0,"mt":"لا يشككنك في الوعد عدم وقوع الموعود، وإن تعين زمنه؛ لئلا يكون ذلك قدحا في بصيرتك وإخمادا لنور سريرتك.","pg":""}]},{"kid":"h8","jenis":"hikmah","no":8,"ar":"إذا فتح لك وجهة من التعرف فلا تبال معها إن قل عملك. فإنه ما …","u":[{"id":"h8","bag":0,"bagn":0,"mt":"إذا فتح لك وجهة من التعرف فلا تبال معها إن قل عملك. فإنه ما فتحها لك إلا وهو يريد أن يتعرف إليك؛ ألم تعلم أن التعرف هو مورده عليك والأعمال أنت مهديها إليه. وأين ما تهديه إليه مما هو مورده عليك؟!","pg":""}]},{"kid":"h9","jenis":"hikmah","no":9,"ar":"تنوعت أجناس الأعمال لتنوع واردات الأحوال.","u":[{"id":"h9","bag":0,"bagn":0,"mt":"تنوعت أجناس الأعمال لتنوع واردات الأحوال.","pg":""}]},{"kid":"h10","jenis":"hikmah","no":10,"ar":"الأعمال صور قائمة، وأرواحها وجود سر الإخلاص فيها.","u":[{"id":"h10","bag":0,"bagn":0,"mt":"الأعمال صور قائمة، وأرواحها وجود سر الإخلاص فيها.","pg":""}]},{"kid":"h11","jenis":"hikmah","no":11,"ar":"ادفن وجودك في أرض الخمول، فما نبت مما لم يدفن لا يتم نتاجه.","u":[{"id":"h11","bag":0,"bagn":0,"mt":"ادفن وجودك في أرض الخمول، فما نبت مما لم يدفن لا يتم نتاجه.","pg":""}]},{"kid":"h12","jenis":"hikmah","no":12,"ar":"ما نفع القلب شيء مثل عزلة يدخل بها ميدان فكرة.","u":[{"id":"h12","bag":0,"bagn":0,"mt":"ما نفع القلب شيء مثل عزلة يدخل بها ميدان فكرة.","pg":""}]},{"kid":"h13","jenis":"hikmah","no":13,"ar":"كيف يشرق قلب صور الأكوان منطبعة فى مرآته؟ أم كيف يرحل إلى الله وهو …","u":[{"id":"h13","bag":0,"bagn":0,"mt":"كيف يشرق قلب صور الأكوان منطبعة فى مرآته؟ أم كيف يرحل إلى الله وهو مكبل بشهواته؟ أم كيف يطمع أن يدخل حضرة الله وهو لم يتطهر من جنابة غفلاته؟أم كيف يرجو أن يفهم دقائق الأسرار وهو لم يتب من هفواته؟","pg":""}]},{"kid":"h14","jenis":"hikmah","no":14,"ar":"الكون كله ظلمة، وإنما أناره ظهور الحق فيه، فمن رأى الكون ولم يشهده فيه …","u":[{"id":"h14","bag":0,"bagn":0,"mt":"الكون كله ظلمة، وإنما أناره ظهور الحق فيه، فمن رأى الكون ولم يشهده فيه أو عنده أو قبله أو بعده فقد أعوزه وجود الأنوار، وحجبت عنه شموس المعارف بسحب الآثار.","pg":""}]},{"kid":"h15","jenis":"hikmah","no":15,"ar":"مما يدلك على وجود قهره سبحانه أن حجبك عنه بما ليس بموجود معه.","u":[{"id":"h15","bag":0,"bagn":0,"mt":"مما يدلك على وجود قهره سبحانه أن حجبك عنه بما ليس بموجود معه.","pg":""}]},{"kid":"h16","jenis":"hikmah","no":16,"ar":"كيف يتصور أن يحجبه شيء وهو الذي أظهر كل شيء! كيف يتصور أن يحجبه …","u":[{"id":"h16","bag":0,"bagn":0,"mt":"كيف يتصور أن يحجبه شيء وهو الذي أظهر كل شيء! كيف يتصور أن يحجبه شيء وهو الذي ظهر بكل شيء! كيف يتصور أن يحجبه شيء وهو الذي ظهر في كل شيء!كيف يتصور أن يحجبه شيء وهو الذي ظهر لكل شيء! كيف يتصور أن يحجبه شيء وهو الظاهر قبل وجود كل شيء! كيف يتصور أن يحجبه شيء وهو أظهر من كل شيء! كيف يتصور أن يحجبه شيء وهو الواحد الذي ليس معه شيء! كيف يتصور أن يحجبه شيء وهو أقرب إليك من كل شيء! وكيف يتصور أن يحجبه شيء ولولاه ما كان وجود كل شيء! يا عجبا كيف يظهر الوجود في العدم! أم كيف يثبت الحادث مع من له وصف القدم!","pg":""}]},{"kid":"h17","jenis":"hikmah","no":17,"ar":"ما ترك من الجهل شيئا من أراد أن يحدث في الوقت غير ما أظهره …","u":[{"id":"h17","bag":0,"bagn":0,"mt":"ما ترك من الجهل شيئا من أراد أن يحدث في الوقت غير ما أظهره الله فيه.","pg":""}]},{"kid":"h18","jenis":"hikmah","no":18,"ar":"إحالتك الأعمال على وجود الفراغ من رعونات النفس.","u":[{"id":"h18","bag":0,"bagn":0,"mt":"إحالتك الأعمال على وجود الفراغ من رعونات النفس.","pg":""}]},{"kid":"h19","jenis":"hikmah","no":19,"ar":"لا تطلب منه أن يخرجك من حالة ليستعملك فيما سواها. فلو أراد لاستعملك من …","u":[{"id":"h19","bag":0,"bagn":0,"mt":"لا تطلب منه أن يخرجك من حالة ليستعملك فيما سواها. فلو أراد لاستعملك من غير إخراج.","pg":""}]},{"kid":"h20","jenis":"hikmah","no":20,"ar":"ما أرادت همة سالك أن تقف عند ما كشف لها إلا ونادته هواتف الحقيقة: …","u":[{"id":"h20","bag":0,"bagn":0,"mt":"ما أرادت همة سالك أن تقف عند ما كشف لها إلا ونادته هواتف الحقيقة: الذي تطلب أمامك. ولا تبرجت ظواهر المكونات إلا ونادته حقائقها: {إنما نحن فتنة فلا تكفر}.","pg":""}]}]},{"bn":2,"jenis":"hikmah","ar":"الحكم 21–40","id":"","sub":"","kh":[{"kid":"h21","jenis":"hikmah","no":21,"ar":"طلبك منه اتهام له. وطلبك له غيبة منك عنه وطلبك لغيره لقلة حيائك منه …","u":[{"id":"h21","bag":0,"bagn":0,"mt":"طلبك منه اتهام له. وطلبك له غيبة منك عنه وطلبك لغيره لقلة حيائك منه وطلبك من غيره لوجود بعدك عنه.","pg":""}]},{"kid":"h22","jenis":"hikmah","no":22,"ar":"ما من نفس تبديه إلا وله قدر فيك يمضيه.","u":[{"id":"h22","bag":0,"bagn":0,"mt":"ما من نفس تبديه إلا وله قدر فيك يمضيه.","pg":""}]},{"kid":"h23","jenis":"hikmah","no":23,"ar":"لا تترقب فراغ الأغيار فإن ذلك يقطعك عن وجود المراقبة له فيما هو مقيمك …","u":[{"id":"h23","bag":0,"bagn":0,"mt":"لا تترقب فراغ الأغيار فإن ذلك يقطعك عن وجود المراقبة له فيما هو مقيمك فيه.","pg":""}]},{"kid":"h24","jenis":"hikmah","no":24,"ar":"لا تستغرب وقوع الأكدار، ما دمت في هذه الدار، فإنها ما أبرزت إلا ما …","u":[{"id":"h24","bag":0,"bagn":0,"mt":"لا تستغرب وقوع الأكدار، ما دمت في هذه الدار، فإنها ما أبرزت إلا ما هو مستحق وصفها وواجب نعتها.","pg":""}]},{"kid":"h25","jenis":"hikmah","no":25,"ar":"ما توقف مطلب أنت طالبه بربك ولا تيسر مطلب أنت طالبه بنفسك.","u":[{"id":"h25","bag":0,"bagn":0,"mt":"ما توقف مطلب أنت طالبه بربك ولا تيسر مطلب أنت طالبه بنفسك.","pg":""}]},{"kid":"h26","jenis":"hikmah","no":26,"ar":"من علامات النجاح في النهايات، الرجوع إلى الله في البدايات.","u":[{"id":"h26","bag":0,"bagn":0,"mt":"من علامات النجاح في النهايات، الرجوع إلى الله في البدايات.","pg":""}]},{"kid":"h27","jenis":"hikmah","no":27,"ar":"من أشرقت بدايته أشرقت نهايته.","u":[{"id":"h27","bag":0,"bagn":0,"mt":"من أشرقت بدايته أشرقت نهايته.","pg":""}]},{"kid":"h28","jenis":"hikmah","no":28,"ar":"ما استودع في غيب السرائر ظهر في شهادة الظواهر.","u":[{"id":"h28","bag":0,"bagn":0,"mt":"ما استودع في غيب السرائر ظهر في شهادة الظواهر.","pg":""}]},{"kid":"h29","jenis":"hikmah","no":29,"ar":"شتان بين من يستدل به أو يستدل عليه. المستدل به عرف الحق لأهله، فأثبت …","u":[{"id":"h29","bag":0,"bagn":0,"mt":"شتان بين من يستدل به أو يستدل عليه. المستدل به عرف الحق لأهله، فأثبت الأمر من وجود أصله. والاستدلال عليه من عدم الوصول إليه. وإلا فمتى غاب حتى يستدل عليه؟! ومتى بعد حتى تكون الآثار هي التي توصل إليه؟!","pg":""}]},{"kid":"h30","jenis":"hikmah","no":30,"ar":"{لينفق ذو سعة من سعته }: الواصلون إليه. {من قدر عليه رزقه}: السائرون إليه.","u":[{"id":"h30","bag":0,"bagn":0,"mt":"{لينفق ذو سعة من سعته }: الواصلون إليه. {من قدر عليه رزقه}: السائرون إليه.","pg":""}]},{"kid":"h31","jenis":"hikmah","no":31,"ar":"اهتدى الراحلون إليه بأنوار التوجه، والواصلون لهم أنوار المواجهة، فالأولون للأنوار، وهؤلاء الأنوار لهم؛ …","u":[{"id":"h31","bag":0,"bagn":0,"mt":"اهتدى الراحلون إليه بأنوار التوجه، والواصلون لهم أنوار المواجهة، فالأولون للأنوار، وهؤلاء الأنوار لهم؛ لأنهم لله لا لشىء دونه {قل الله ثم ذرهم فى خوضهم يلعبون}.","pg":""}]},{"kid":"h32","jenis":"hikmah","no":32,"ar":"تشوفك إلى ما بطن فيك من العيوب خير من تشوفك إلى ما حجب عنك …","u":[{"id":"h32","bag":0,"bagn":0,"mt":"تشوفك إلى ما بطن فيك من العيوب خير من تشوفك إلى ما حجب عنك من الغيوب.","pg":""}]},{"kid":"h33","jenis":"hikmah","no":33,"ar":"الحق ليس بمحجوب، وإنما المحجوب أنت عن النظر إليه، إذ لو حجبه شيء - …","u":[{"id":"h33","bag":0,"bagn":0,"mt":"الحق ليس بمحجوب، وإنما المحجوب أنت عن النظر إليه، إذ لو حجبه شيء - لستره ماحجبه، ولو كان له ساتر - لكان لوجوده حاصر، وكل حاصر لشيء - فهو له قاهر {وهو القاهر فوق عباده}.","pg":""}]},{"kid":"h34","jenis":"hikmah","no":34,"ar":"اخرج من أوصاف بشريتك عن كل وصف مناقض لعبوديتك لتكون لنداء الحق مجيبا ومن …","u":[{"id":"h34","bag":0,"bagn":0,"mt":"اخرج من أوصاف بشريتك عن كل وصف مناقض لعبوديتك لتكون لنداء الحق مجيبا ومن حضرته قريبا.","pg":""}]},{"kid":"h35","jenis":"hikmah","no":35,"ar":"أصل كل معصية وغفلة وشهوة الرضا عن النفس، وأصل كل طاعة ويقظة وعفة عدم …","u":[{"id":"h35","bag":0,"bagn":0,"mt":"أصل كل معصية وغفلة وشهوة الرضا عن النفس، وأصل كل طاعة ويقظة وعفة عدم الرضا منك عنها. ولأن تصحب جاهلا لا يرضى عن نفسه خير لك من أن تصحب عالما يرضى عن نفسه. فأي علم لعالم يرضى عن نفسه؟! وأي جهل لجاهل لا يرضى عن نفسه؟!.","pg":""}]},{"kid":"h36","jenis":"hikmah","no":36,"ar":"شعاع البصيرة يشهدك قربه منك، وعين البصيرة يشهدك عدمك لوجوده، وحق البصيرة يشهدك وجوده، …","u":[{"id":"h36","bag":0,"bagn":0,"mt":"شعاع البصيرة يشهدك قربه منك، وعين البصيرة يشهدك عدمك لوجوده، وحق البصيرة يشهدك وجوده، لا عدمك ولا وجودك.","pg":""}]},{"kid":"h37","jenis":"hikmah","no":37,"ar":"كان الله ولا شيء معه، وهو الآن على ما عليه كان.","u":[{"id":"h37","bag":0,"bagn":0,"mt":"كان الله ولا شيء معه، وهو الآن على ما عليه كان.","pg":""}]},{"kid":"h38","jenis":"hikmah","no":38,"ar":"لا تتعد نية همتك إلى غيره، فالكريم لا تتخطاه الآمال.","u":[{"id":"h38","bag":0,"bagn":0,"mt":"لا تتعد نية همتك إلى غيره، فالكريم لا تتخطاه الآمال.","pg":""}]},{"kid":"h39","jenis":"hikmah","no":39,"ar":"لا ترفعن إلى غيره حاجة هو موردها عليك. فكيف يرفع غيره ما كان هو …","u":[{"id":"h39","bag":0,"bagn":0,"mt":"لا ترفعن إلى غيره حاجة هو موردها عليك. فكيف يرفع غيره ما كان هو له واضعا! من لا يستطيع أن يرفع حاجة عن نفسه فكيف يستطيع أن يكون لها عن غيره رافعا!؟","pg":""}]},{"kid":"h40","jenis":"hikmah","no":40,"ar":"إن لم تحسن ظنك به لأجل وصفه، فحسن ظنك به لأجل معاملته معك، فهل …","u":[{"id":"h40","bag":0,"bagn":0,"mt":"إن لم تحسن ظنك به لأجل وصفه، فحسن ظنك به لأجل معاملته معك، فهل عودك إلا حسنا؟ وهل أسدى إليك إلا مننا؟.","pg":""}]}]},{"bn":3,"jenis":"hikmah","ar":"الحكم 41–60","id":"","sub":"","kh":[{"kid":"h41","jenis":"hikmah","no":41,"ar":"العجب كل العجب ممن يهرب ممن لا انفكاك له عنه، ويطلب ما لا بقاء …","u":[{"id":"h41","bag":0,"bagn":0,"mt":"العجب كل العجب ممن يهرب ممن لا انفكاك له عنه، ويطلب ما لا بقاء له معه (فإنها لا تعمى الأبصار ولكن تعمى القلوب التي في الصدور.","pg":""}]},{"kid":"h42","jenis":"hikmah","no":42,"ar":"لا ترحل من كون إلى كون فتكون كحمار الرحى؛ يسير والمكان الذي ارتحل إليه …","u":[{"id":"h42","bag":0,"bagn":0,"mt":"لا ترحل من كون إلى كون فتكون كحمار الرحى؛ يسير والمكان الذي ارتحل إليه هو الذي ارتحل عنه. ولكن ارحل من الأكوان إلى المكون، (وأن إلى ربك المنتهى).","pg":""}]},{"kid":"h43","jenis":"hikmah","no":43,"ar":"لا تصحب من لا ينهضك حاله ولا يدلك على الله مقاله.","u":[{"id":"h43","bag":0,"bagn":0,"mt":"لا تصحب من لا ينهضك حاله ولا يدلك على الله مقاله.","pg":""}]},{"kid":"h44","jenis":"hikmah","no":44,"ar":"ربما كنت مسيئا فأراك الإحسان منك صحبتك من هو أسوأ حالا منك.","u":[{"id":"h44","bag":0,"bagn":0,"mt":"ربما كنت مسيئا فأراك الإحسان منك صحبتك من هو أسوأ حالا منك.","pg":""}]},{"kid":"h45","jenis":"hikmah","no":45,"ar":"ما قل عمل برز من قلب زاهد، ولا كثر عمل برز من قلب راغب.","u":[{"id":"h45","bag":0,"bagn":0,"mt":"ما قل عمل برز من قلب زاهد، ولا كثر عمل برز من قلب راغب.","pg":""}]},{"kid":"h46","jenis":"hikmah","no":46,"ar":"حسن الأعمال نتائج حسن الأحوال، وحسن الأحوال من التحقق فى مقامات الإنزال.","u":[{"id":"h46","bag":0,"bagn":0,"mt":"حسن الأعمال نتائج حسن الأحوال، وحسن الأحوال من التحقق فى مقامات الإنزال.","pg":""}]},{"kid":"h47","jenis":"hikmah","no":47,"ar":"لا تترك الذكر لعدم حضورك مع الله فيه، لأن غفلتك عن وجود ذكره أشد …","u":[{"id":"h47","bag":0,"bagn":0,"mt":"لا تترك الذكر لعدم حضورك مع الله فيه، لأن غفلتك عن وجود ذكره أشد من غفلتك في وجود ذكره. فعسى أن يرفعك من ذكر مع وجود غفلة إلى ذكر مع وجود يقظة، ومن ذكر مع وجود يقظة إلى ذكر مع وجود حضور، ومن ذكر مع وجود حضور إلى ذكر مع وجود غيبة عما سوى المذكور، {وما ذلك على الله بعزيز}.","pg":""}]},{"kid":"h48","jenis":"hikmah","no":48,"ar":"من علامات موت القلب عدم الحزن على ما فاتك من الموافقات، وترك الندم على …","u":[{"id":"h48","bag":0,"bagn":0,"mt":"من علامات موت القلب عدم الحزن على ما فاتك من الموافقات، وترك الندم على مافعله من وجود الزلات.","pg":""}]},{"kid":"h49","jenis":"hikmah","no":49,"ar":"لا يعظم الذنب عندك عظمة تصدك عن حسن الظن بالله تعالى، فإن من عرف …","u":[{"id":"h49","bag":0,"bagn":0,"mt":"لا يعظم الذنب عندك عظمة تصدك عن حسن الظن بالله تعالى، فإن من عرف ربه استصغر في جنب كرمه ذنبه.","pg":""}]},{"kid":"h50","jenis":"hikmah","no":50,"ar":"لا صغيرة إذا قابلك عدله، ولا كبيرة إذا واجهك فضله.","u":[{"id":"h50","bag":0,"bagn":0,"mt":"لا صغيرة إذا قابلك عدله، ولا كبيرة إذا واجهك فضله.","pg":""}]},{"kid":"h51","jenis":"hikmah","no":51,"ar":"لا عمل أرجى للقلوب من عمل يغيب عنك شهوده ويحتقر عندك وجوده.","u":[{"id":"h51","bag":0,"bagn":0,"mt":"لا عمل أرجى للقلوب من عمل يغيب عنك شهوده ويحتقر عندك وجوده.","pg":""}]},{"kid":"h52","jenis":"hikmah","no":52,"ar":"إنما أورد عليك الوارد لتكون به عليه واردا.","u":[{"id":"h52","bag":0,"bagn":0,"mt":"إنما أورد عليك الوارد لتكون به عليه واردا.","pg":""}]},{"kid":"h53","jenis":"hikmah","no":53,"ar":"أورد عليك الوارد ليتسلمك من يد الأغيار، وليحررك من رق الآثار.","u":[{"id":"h53","bag":0,"bagn":0,"mt":"أورد عليك الوارد ليتسلمك من يد الأغيار، وليحررك من رق الآثار.","pg":""}]},{"kid":"h54","jenis":"hikmah","no":54,"ar":"أورد عليك الوارد ليخرجك من سجن وجودك إلى فضاء شهودك.","u":[{"id":"h54","bag":0,"bagn":0,"mt":"أورد عليك الوارد ليخرجك من سجن وجودك إلى فضاء شهودك.","pg":""}]},{"kid":"h55","jenis":"hikmah","no":55,"ar":"الأنوار مطايا القلوب والأسرار.","u":[{"id":"h55","bag":0,"bagn":0,"mt":"الأنوار مطايا القلوب والأسرار.","pg":""}]},{"kid":"h56","jenis":"hikmah","no":56,"ar":"النور جند القلب كما أن الظلمة جند النفس، فإذا أراد الله أن ينصر عبده …","u":[{"id":"h56","bag":0,"bagn":0,"mt":"النور جند القلب كما أن الظلمة جند النفس، فإذا أراد الله أن ينصر عبده أمده بجنود الأنوار، وقطع عنه مدد الظلم والأغيار.","pg":""}]},{"kid":"h57","jenis":"hikmah","no":57,"ar":"النور له الكشف، والبصيرة لها الحكم، والقلب له الإقبال والإدبار.","u":[{"id":"h57","bag":0,"bagn":0,"mt":"النور له الكشف، والبصيرة لها الحكم، والقلب له الإقبال والإدبار.","pg":""}]},{"kid":"h58","jenis":"hikmah","no":58,"ar":"لا تفرحك الطاعة؛ لأنها برزت منك، وافرح بها لأنها برزت من الله إليك ) …","u":[{"id":"h58","bag":0,"bagn":0,"mt":"لا تفرحك الطاعة؛ لأنها برزت منك، وافرح بها لأنها برزت من الله إليك ) قل بفضل الله وبرحمته فبذلك فليفرحوا هو خير مما يجمعون).","pg":""}]},{"kid":"h59","jenis":"hikmah","no":59,"ar":"قطع السائرين له والواصلين إليه عن رؤية أعمالهم وشهود أحوالهم، أما السائرون فلأنهم لم …","u":[{"id":"h59","bag":0,"bagn":0,"mt":"قطع السائرين له والواصلين إليه عن رؤية أعمالهم وشهود أحوالهم، أما السائرون فلأنهم لم يتحققوا الصدق مع الله فيها، وأما الواصلون فلأنه غيبهم بشهوده عنها.","pg":""}]},{"kid":"h60","jenis":"hikmah","no":60,"ar":"ما بسقت أغصان ذل إلا على بذر طمع.","u":[{"id":"h60","bag":0,"bagn":0,"mt":"ما بسقت أغصان ذل إلا على بذر طمع.","pg":""}]}]},{"bn":4,"jenis":"hikmah","ar":"الحكم 61–80","id":"","sub":"","kh":[{"kid":"h61","jenis":"hikmah","no":61,"ar":"ما قادك شيء مثل الوهم.","u":[{"id":"h61","bag":0,"bagn":0,"mt":"ما قادك شيء مثل الوهم.","pg":""}]},{"kid":"h62","jenis":"hikmah","no":62,"ar":"أنت حر مما أنت عنه آيس، وعبد لما أنت له طامع.","u":[{"id":"h62","bag":0,"bagn":0,"mt":"أنت حر مما أنت عنه آيس، وعبد لما أنت له طامع.","pg":""}]},{"kid":"h63","jenis":"hikmah","no":63,"ar":"من لم يقبل على الله بملاطفات الإحسان قيد إليه بسلاسل الامتحان.","u":[{"id":"h63","bag":0,"bagn":0,"mt":"من لم يقبل على الله بملاطفات الإحسان قيد إليه بسلاسل الامتحان.","pg":""}]},{"kid":"h64","jenis":"hikmah","no":64,"ar":"من لم يشكر النعم فقد تعرض لزوالها، ومن شكرها فقد قيدها بعقالها.","u":[{"id":"h64","bag":0,"bagn":0,"mt":"من لم يشكر النعم فقد تعرض لزوالها، ومن شكرها فقد قيدها بعقالها.","pg":""}]},{"kid":"h65","jenis":"hikmah","no":65,"ar":"خف من وجود إحسانه إليك ودوام إساءتك معه أن يكون ذلك استدراجا لك )سنستدرجهم …","u":[{"id":"h65","bag":0,"bagn":0,"mt":"خف من وجود إحسانه إليك ودوام إساءتك معه أن يكون ذلك استدراجا لك )سنستدرجهم من حيث لا يعلمون(.","pg":""}]},{"kid":"h66","jenis":"hikmah","no":66,"ar":"من جهل المريد أن يسىء الأدب فتؤخر العقوبة عنه، فيقول: لو كان هذا سوء …","u":[{"id":"h66","bag":0,"bagn":0,"mt":"من جهل المريد أن يسىء الأدب فتؤخر العقوبة عنه، فيقول: لو كان هذا سوء أدب لقطع الإمداد، وأوجب الإبعاد، فقد يقطع المدد عنه من حيث لايشعر، ولو لم يكن إلا منع المزيد، وقد يقام مقام البعد وهو لا يدري، ولو لم يكن إلا أن يخليك وما تريد.","pg":""}]},{"kid":"h67","jenis":"hikmah","no":67,"ar":"إذا رأيت عبدا أقامه الله تعالى بوجود الأوراد، وأدامه عليها مع طول الإمداد فلا …","u":[{"id":"h67","bag":0,"bagn":0,"mt":"إذا رأيت عبدا أقامه الله تعالى بوجود الأوراد، وأدامه عليها مع طول الإمداد فلا تستحقرن ما منحه مولاه؛ لأنك لم تر عليه سيما العارفين، ولا بهجة المحبين، فلولا وارد ما كان ورد.","pg":""}]},{"kid":"h68","jenis":"hikmah","no":68,"ar":"قوم أقامهم الحق لخدمته، وقوم اختصهم بمحبته، )كلا نمد هؤلاء وهؤلاء من عطاء ربك …","u":[{"id":"h68","bag":0,"bagn":0,"mt":"قوم أقامهم الحق لخدمته، وقوم اختصهم بمحبته، )كلا نمد هؤلاء وهؤلاء من عطاء ربك وما كان عطاء ربك محظورا(.","pg":""}]},{"kid":"h69","jenis":"hikmah","no":69,"ar":"قلما تكون الواردات الإلهية إلا بغتة، لئلا يدعيها العباد بوجود الاستعداد.","u":[{"id":"h69","bag":0,"bagn":0,"mt":"قلما تكون الواردات الإلهية إلا بغتة، لئلا يدعيها العباد بوجود الاستعداد.","pg":""}]},{"kid":"h70","jenis":"hikmah","no":70,"ar":"من رأيته مجيبا عن كل ما سئل، ومعبرا عن كل ما شهد، وذاكرا كل …","u":[{"id":"h70","bag":0,"bagn":0,"mt":"من رأيته مجيبا عن كل ما سئل، ومعبرا عن كل ما شهد، وذاكرا كل ما علم، فاستدل بذلك على وجود جهله.","pg":""}]},{"kid":"h71","jenis":"hikmah","no":71,"ar":"إنما جعل الدار الآخرة محلا لجزاء عباده المؤمنين؛ لأن هذه الدار لا تسع ما …","u":[{"id":"h71","bag":0,"bagn":0,"mt":"إنما جعل الدار الآخرة محلا لجزاء عباده المؤمنين؛ لأن هذه الدار لا تسع ما يريد أن يعطيهم، ولأنه أجل أقدارهم عن أن يجازيهم فى دار لا بقاء لها.","pg":""}]},{"kid":"h72","jenis":"hikmah","no":72,"ar":"من وجد ثمرة عمله عاجلا فهو دليل على وجود القبول آجلا.","u":[{"id":"h72","bag":0,"bagn":0,"mt":"من وجد ثمرة عمله عاجلا فهو دليل على وجود القبول آجلا.","pg":""}]},{"kid":"h73","jenis":"hikmah","no":73,"ar":"إذا أردت أن تعرف قدرك عنده فانظر فى ماذا يقيمك.","u":[{"id":"h73","bag":0,"bagn":0,"mt":"إذا أردت أن تعرف قدرك عنده فانظر فى ماذا يقيمك.","pg":""}]},{"kid":"h74","jenis":"hikmah","no":74,"ar":"متى رزقك الطاعة والغنى به عنها، فاعلم أنه قد أسبغ عليك نعمه ظاهرة وباطنة.","u":[{"id":"h74","bag":0,"bagn":0,"mt":"متى رزقك الطاعة والغنى به عنها، فاعلم أنه قد أسبغ عليك نعمه ظاهرة وباطنة.","pg":""}]},{"kid":"h75","jenis":"hikmah","no":75,"ar":"خير ماتطلبه منه ما هو طالبه منك.","u":[{"id":"h75","bag":0,"bagn":0,"mt":"خير ماتطلبه منه ما هو طالبه منك.","pg":""}]},{"kid":"h76","jenis":"hikmah","no":76,"ar":"الحزن على فقدان الطاعة مع عدم النهوض إليها من علامات الاغترار.","u":[{"id":"h76","bag":0,"bagn":0,"mt":"الحزن على فقدان الطاعة مع عدم النهوض إليها من علامات الاغترار.","pg":""}]},{"kid":"h77","jenis":"hikmah","no":77,"ar":"ما العارف من إذا أشار وجد الحق أقرب إليه من إشارته، بل العارف من …","u":[{"id":"h77","bag":0,"bagn":0,"mt":"ما العارف من إذا أشار وجد الحق أقرب إليه من إشارته، بل العارف من لا إشارة له لفنائه في وجوده وانطوائه في شهوده.","pg":""}]},{"kid":"h78","jenis":"hikmah","no":78,"ar":"الرجاء ما قارنه عمل، وإلا فهو أمنية.","u":[{"id":"h78","bag":0,"bagn":0,"mt":"الرجاء ما قارنه عمل، وإلا فهو أمنية.","pg":""}]},{"kid":"h79","jenis":"hikmah","no":79,"ar":"مطلب العارفين من الله الصدق في العبودية، والقيام بحقوق الربوبية.","u":[{"id":"h79","bag":0,"bagn":0,"mt":"مطلب العارفين من الله الصدق في العبودية، والقيام بحقوق الربوبية.","pg":""}]},{"kid":"h80","jenis":"hikmah","no":80,"ar":"بسطك كي لا يبقيك مع القبض وقبضك كي لا يتركك مع البسط وأخرجك عنهما …","u":[{"id":"h80","bag":0,"bagn":0,"mt":"بسطك كي لا يبقيك مع القبض وقبضك كي لا يتركك مع البسط وأخرجك عنهما كي لا تكون لشيء دونه.","pg":""}]}]},{"bn":5,"jenis":"hikmah","ar":"الحكم 81–100","id":"","sub":"","kh":[{"kid":"h81","jenis":"hikmah","no":81,"ar":"العارفون إذا بسطوا أخوف منهم إذا قبضوا، ولا يقف على حدود الأدب فى البسط …","u":[{"id":"h81","bag":0,"bagn":0,"mt":"العارفون إذا بسطوا أخوف منهم إذا قبضوا، ولا يقف على حدود الأدب فى البسط إلا قليل.","pg":""}]},{"kid":"h82","jenis":"hikmah","no":82,"ar":"البسط تأخذ النفس منه حظها بوجود الفرح، والقبض لا حظ للنفس فيه.","u":[{"id":"h82","bag":0,"bagn":0,"mt":"البسط تأخذ النفس منه حظها بوجود الفرح، والقبض لا حظ للنفس فيه.","pg":""}]},{"kid":"h83","jenis":"hikmah","no":83,"ar":"ربما أعطاك فمنعك، و ربما منعك فأعطاك.","u":[{"id":"h83","bag":0,"bagn":0,"mt":"ربما أعطاك فمنعك، و ربما منعك فأعطاك.","pg":""}]},{"kid":"h84","jenis":"hikmah","no":84,"ar":"متى فتح لك باب الفهم في المنع، عاد المنع عين العطاء.","u":[{"id":"h84","bag":0,"bagn":0,"mt":"متى فتح لك باب الفهم في المنع، عاد المنع عين العطاء.","pg":""}]},{"kid":"h85","jenis":"hikmah","no":85,"ar":"الأكوان ظاهرها غرة وباطنها عبرة، فالنفس تنظر إلى ظاهر غرتها، والقلب ينظر إلى باطن …","u":[{"id":"h85","bag":0,"bagn":0,"mt":"الأكوان ظاهرها غرة وباطنها عبرة، فالنفس تنظر إلى ظاهر غرتها، والقلب ينظر إلى باطن عبرتها.","pg":""}]},{"kid":"h86","jenis":"hikmah","no":86,"ar":"إذا أردت أن يكون لك عز لا يفنى، فلا تستعزن بعز يفنى.","u":[{"id":"h86","bag":0,"bagn":0,"mt":"إذا أردت أن يكون لك عز لا يفنى، فلا تستعزن بعز يفنى.","pg":""}]},{"kid":"h87","jenis":"hikmah","no":87,"ar":"الطي الحقيقي أن تطوي مسافة الدنيا عنك حتى ترى الآخرة أقرب إليك منك.","u":[{"id":"h87","bag":0,"bagn":0,"mt":"الطي الحقيقي أن تطوي مسافة الدنيا عنك حتى ترى الآخرة أقرب إليك منك.","pg":""}]},{"kid":"h88","jenis":"hikmah","no":88,"ar":"العطاء من الخلق حرمان، والمنع من الله إحسان.","u":[{"id":"h88","bag":0,"bagn":0,"mt":"العطاء من الخلق حرمان، والمنع من الله إحسان.","pg":""}]},{"kid":"h89","jenis":"hikmah","no":89,"ar":"جل ربنا أن يعامله العبد نقدا فيجازيه نسيئة.","u":[{"id":"h89","bag":0,"bagn":0,"mt":"جل ربنا أن يعامله العبد نقدا فيجازيه نسيئة.","pg":""}]},{"kid":"h90","jenis":"hikmah","no":90,"ar":"كفى من جزائه إياك على الطاعة أن رضيك لها أهلا.","u":[{"id":"h90","bag":0,"bagn":0,"mt":"كفى من جزائه إياك على الطاعة أن رضيك لها أهلا.","pg":""}]},{"kid":"h91","jenis":"hikmah","no":91,"ar":"كفى العاملين جزاء ما هو فاتحه على قلوبهم فى طاعته، وما هو مورده عليهم …","u":[{"id":"h91","bag":0,"bagn":0,"mt":"كفى العاملين جزاء ما هو فاتحه على قلوبهم فى طاعته، وما هو مورده عليهم من وجود مؤانسته.","pg":""}]},{"kid":"h92","jenis":"hikmah","no":92,"ar":"من عبده لشىء يرجوه منه، أو ليدفع بطاعته ورود العقوبة عنه فما قام بحق …","u":[{"id":"h92","bag":0,"bagn":0,"mt":"من عبده لشىء يرجوه منه، أو ليدفع بطاعته ورود العقوبة عنه فما قام بحق أوصافه.","pg":""}]},{"kid":"h93","jenis":"hikmah","no":93,"ar":"متى أعطاك أشهدك بره، ومتى منعك أشهدك قهره، فهو فى كل ذلك متعرف إليك، …","u":[{"id":"h93","bag":0,"bagn":0,"mt":"متى أعطاك أشهدك بره، ومتى منعك أشهدك قهره، فهو فى كل ذلك متعرف إليك، ومقبل بوجود لطفه عليك.","pg":""}]},{"kid":"h94","jenis":"hikmah","no":94,"ar":"إنما يؤلمك المنع لعدم فهمك عن الله فيه.","u":[{"id":"h94","bag":0,"bagn":0,"mt":"إنما يؤلمك المنع لعدم فهمك عن الله فيه.","pg":""}]},{"kid":"h95","jenis":"hikmah","no":95,"ar":"ربما فتح لك باب الطاعة وما فتح لك باب القبول، وربما قضى عليك بالذنب …","u":[{"id":"h95","bag":0,"bagn":0,"mt":"ربما فتح لك باب الطاعة وما فتح لك باب القبول، وربما قضى عليك بالذنب فكان سببا في الوصول.","pg":""}]},{"kid":"h96","jenis":"hikmah","no":96,"ar":"معصية أورثت ذلا وافتقارا خير من طاعة أورثت عزا واستكبارا.","u":[{"id":"h96","bag":0,"bagn":0,"mt":"معصية أورثت ذلا وافتقارا خير من طاعة أورثت عزا واستكبارا.","pg":""}]},{"kid":"h97","jenis":"hikmah","no":97,"ar":"نعمتان ما خرج موجود عنهما، ولا بد لكل مكون منهما: نعمة الإيجاد، ونعمة الإمداد.","u":[{"id":"h97","bag":0,"bagn":0,"mt":"نعمتان ما خرج موجود عنهما، ولا بد لكل مكون منهما: نعمة الإيجاد، ونعمة الإمداد.","pg":""}]},{"kid":"h98","jenis":"hikmah","no":98,"ar":"أنعم عليك أولا بالإيجاد، وثانيا بتوالي الإمداد.","u":[{"id":"h98","bag":0,"bagn":0,"mt":"أنعم عليك أولا بالإيجاد، وثانيا بتوالي الإمداد.","pg":""}]},{"kid":"h99","jenis":"hikmah","no":99,"ar":"فاقتك لك ذاتية، وورود الأسباب مذكرة لك بما خفي عليك منها والفاقة الذاتية لا …","u":[{"id":"h99","bag":0,"bagn":0,"mt":"فاقتك لك ذاتية، وورود الأسباب مذكرة لك بما خفي عليك منها والفاقة الذاتية لا ترفعها العوارض.","pg":""}]},{"kid":"h100","jenis":"hikmah","no":100,"ar":"خير أوقاتك وقت تشهد فيه وجود فاقتك، وترد فيه إلى وجود ذلتك.","u":[{"id":"h100","bag":0,"bagn":0,"mt":"خير أوقاتك وقت تشهد فيه وجود فاقتك، وترد فيه إلى وجود ذلتك.","pg":""}]}]},{"bn":6,"jenis":"hikmah","ar":"الحكم 101–120","id":"","sub":"","kh":[{"kid":"h101","jenis":"hikmah","no":101,"ar":"متى أوحشك من خلقه فاعلم أنه يريد أن يفتح لك باب الأنس به.","u":[{"id":"h101","bag":0,"bagn":0,"mt":"متى أوحشك من خلقه فاعلم أنه يريد أن يفتح لك باب الأنس به.","pg":""}]},{"kid":"h102","jenis":"hikmah","no":102,"ar":"متى أطلق لسانك بالطلب؛ فاعلم أنه يريد أن يعطيك.","u":[{"id":"h102","bag":0,"bagn":0,"mt":"متى أطلق لسانك بالطلب؛ فاعلم أنه يريد أن يعطيك.","pg":""}]},{"kid":"h103","jenis":"hikmah","no":103,"ar":"العارف لا يزول اضطراره ولا يكون مع غير الله قراره.","u":[{"id":"h103","bag":0,"bagn":0,"mt":"العارف لا يزول اضطراره ولا يكون مع غير الله قراره.","pg":""}]},{"kid":"h104","jenis":"hikmah","no":104,"ar":"أنار الظواهر بأنوار آثاره، وأنار السرائر بأنوار أوصافه؛ لأجل ذلك أفلت أنوار الظواهر، ولم …","u":[{"id":"h104","bag":0,"bagn":0,"mt":"أنار الظواهر بأنوار آثاره، وأنار السرائر بأنوار أوصافه؛ لأجل ذلك أفلت أنوار الظواهر، ولم تأفل أنوار القلوب والسرائر؛ ولذلك قيل: إن شمس النهار تغرب بالليل وشمس القلوب ليست تغيب.","pg":""}]},{"kid":"h105","jenis":"hikmah","no":105,"ar":"ليخفف ألم البلاء عليك علمك بأنه سبحانه هو المبلي لك. فالذي واجهتك منه الأقدار …","u":[{"id":"h105","bag":0,"bagn":0,"mt":"ليخفف ألم البلاء عليك علمك بأنه سبحانه هو المبلي لك. فالذي واجهتك منه الأقدار هو الذي عودك حسن الاختيار.","pg":""}]},{"kid":"h106","jenis":"hikmah","no":106,"ar":"من ظن انفكاك لطفه عن قدره فذلك لقصور نظره.","u":[{"id":"h106","bag":0,"bagn":0,"mt":"من ظن انفكاك لطفه عن قدره فذلك لقصور نظره.","pg":""}]},{"kid":"h107","jenis":"hikmah","no":107,"ar":"لا يخاف عليك أن تلتبس الطرق عليك؛ وإنما يخاف عليك من غلبة الهوى عليك.","u":[{"id":"h107","bag":0,"bagn":0,"mt":"لا يخاف عليك أن تلتبس الطرق عليك؛ وإنما يخاف عليك من غلبة الهوى عليك.","pg":""}]},{"kid":"h108","jenis":"hikmah","no":108,"ar":"سبحان من ستر سر الخصوصية بظهور البشرية، وظهر بعظمة الربوبية في إظهار العبودية.","u":[{"id":"h108","bag":0,"bagn":0,"mt":"سبحان من ستر سر الخصوصية بظهور البشرية، وظهر بعظمة الربوبية في إظهار العبودية.","pg":""}]},{"kid":"h109","jenis":"hikmah","no":109,"ar":"لا تطالب ربك بتأخر مطلبك ولكن طالب نفسك بتأخر أدبك.","u":[{"id":"h109","bag":0,"bagn":0,"mt":"لا تطالب ربك بتأخر مطلبك ولكن طالب نفسك بتأخر أدبك.","pg":""}]},{"kid":"h110","jenis":"hikmah","no":110,"ar":"متى جعلك في الظاهرممتثلا لامره ورزقك في الباطن الاستسلام لقهره فقد اعظم المنة عليك.","u":[{"id":"h110","bag":0,"bagn":0,"mt":"متى جعلك في الظاهرممتثلا لامره ورزقك في الباطن الاستسلام لقهره فقد اعظم المنة عليك.","pg":""}]},{"kid":"h111","jenis":"hikmah","no":111,"ar":"ليس كل من ثبت تخصيصه كمل تخليصه.","u":[{"id":"h111","bag":0,"bagn":0,"mt":"ليس كل من ثبت تخصيصه كمل تخليصه.","pg":""}]},{"kid":"h112","jenis":"hikmah","no":112,"ar":"لا يستحقر الورد إلا جهول. الوارد يوجد في الدار الآخرة، والورد ينطوي بانطواء هذه …","u":[{"id":"h112","bag":0,"bagn":0,"mt":"لا يستحقر الورد إلا جهول. الوارد يوجد في الدار الآخرة، والورد ينطوي بانطواء هذه الدار. وأولى ما يعتنى به: ما لا يخلف وجوده. الورد هو طالبه منك، والوارد أنت تطلبه منه. وأين ما هو طالبه منك مما هو مطلبك منه؟!.","pg":""}]},{"kid":"h113","jenis":"hikmah","no":113,"ar":"ورود الإمداد بحسب الاستعداد.","u":[{"id":"h113","bag":0,"bagn":0,"mt":"ورود الإمداد بحسب الاستعداد.","pg":""}]},{"kid":"h114","jenis":"hikmah","no":114,"ar":"الغافل إذا أصبح ينظر ماذا يفعل، والعاقل ينظر ماذا يفعل الله به.","u":[{"id":"h114","bag":0,"bagn":0,"mt":"الغافل إذا أصبح ينظر ماذا يفعل، والعاقل ينظر ماذا يفعل الله به.","pg":""}]},{"kid":"h115","jenis":"hikmah","no":115,"ar":"إنما استوحش العباد والزهاد من كل شيء لغيبتهم عن الله في كل شيء، فلو …","u":[{"id":"h115","bag":0,"bagn":0,"mt":"إنما استوحش العباد والزهاد من كل شيء لغيبتهم عن الله في كل شيء، فلو شهدوه في كل شيء لم يستوحشوا من شيء.","pg":""}]},{"kid":"h116","jenis":"hikmah","no":116,"ar":"أمرك في هذه الدار بالنظر في مكوناته، وسيكشف لك في تلك الدار عن كمال …","u":[{"id":"h116","bag":0,"bagn":0,"mt":"أمرك في هذه الدار بالنظر في مكوناته، وسيكشف لك في تلك الدار عن كمال ذاته.","pg":""}]},{"kid":"h117","jenis":"hikmah","no":117,"ar":"علم منك أنك لا تصبر عنه، فأشهدك ما برز منه.","u":[{"id":"h117","bag":0,"bagn":0,"mt":"علم منك أنك لا تصبر عنه، فأشهدك ما برز منه.","pg":""}]},{"kid":"h118","jenis":"hikmah","no":118,"ar":"لما علم الحق منك وجود الملل، لون لك الطاعات. وعلم ما فيك من وجود …","u":[{"id":"h118","bag":0,"bagn":0,"mt":"لما علم الحق منك وجود الملل، لون لك الطاعات. وعلم ما فيك من وجود الشره فحجرها عليك في بعض الأوقات، ليكون همك إقامة الصلاة لا وجود الصلاة، فما كل مصل مقيم.","pg":""}]},{"kid":"h119","jenis":"hikmah","no":119,"ar":"الصلاة طهرة للقلوب من أدناس الذنوب، واستفتاح لباب الغيوب.","u":[{"id":"h119","bag":0,"bagn":0,"mt":"الصلاة طهرة للقلوب من أدناس الذنوب، واستفتاح لباب الغيوب.","pg":""}]},{"kid":"h120","jenis":"hikmah","no":120,"ar":"الصلاة محل المناجاة ومعدن المصافاة؛ تتسع فيها ميادين الأسرار، وتشرق فيها شوارق الأنوار. علم …","u":[{"id":"h120","bag":0,"bagn":0,"mt":"الصلاة محل المناجاة ومعدن المصافاة؛ تتسع فيها ميادين الأسرار، وتشرق فيها شوارق الأنوار. علم وجود الضعف منك فقلل أعدادها. وعلم احتياجك إلى فضله فكثر أمدادها.","pg":""}]}]},{"bn":7,"jenis":"hikmah","ar":"الحكم 121–140","id":"","sub":"","kh":[{"kid":"h121","jenis":"hikmah","no":121,"ar":"متى طلبت عوضا عن عمل، طولبت بوجود الصدق فيه ويكفي المريب وجدان السلامة.","u":[{"id":"h121","bag":0,"bagn":0,"mt":"متى طلبت عوضا عن عمل، طولبت بوجود الصدق فيه ويكفي المريب وجدان السلامة.","pg":""}]},{"kid":"h122","jenis":"hikmah","no":122,"ar":"لا تطلب عوضا على عمل لست له فاعلا، يكفي من الجزاء لك على العمل …","u":[{"id":"h122","bag":0,"bagn":0,"mt":"لا تطلب عوضا على عمل لست له فاعلا، يكفي من الجزاء لك على العمل أن كان له قابلا.","pg":""}]},{"kid":"h123","jenis":"hikmah","no":123,"ar":"إذا أراد أن يظهر فضله عليك خلق ونسب إليك.","u":[{"id":"h123","bag":0,"bagn":0,"mt":"إذا أراد أن يظهر فضله عليك خلق ونسب إليك.","pg":""}]},{"kid":"h124","jenis":"hikmah","no":124,"ar":"لا نهاية لمذامك إن أرجعك إليك، ولا تفرغ مدائحك إن أظهر جوده عليك.","u":[{"id":"h124","bag":0,"bagn":0,"mt":"لا نهاية لمذامك إن أرجعك إليك، ولا تفرغ مدائحك إن أظهر جوده عليك.","pg":""}]},{"kid":"h125","jenis":"hikmah","no":125,"ar":"كن بأوصاف ربوبيته متعلقا، وبأوصاف عبوديتك متحقق","u":[{"id":"h125","bag":0,"bagn":0,"mt":"كن بأوصاف ربوبيته متعلقا، وبأوصاف عبوديتك متحقق","pg":""}]},{"kid":"h126","jenis":"hikmah","no":126,"ar":"منعك أن تدعى ما ليس لك مما للمخلوقين، أفيبيح لك أن تدعى وصفه وهو …","u":[{"id":"h126","bag":0,"bagn":0,"mt":"منعك أن تدعى ما ليس لك مما للمخلوقين، أفيبيح لك أن تدعى وصفه وهو رب العالمين.","pg":""}]},{"kid":"h127","jenis":"hikmah","no":127,"ar":"كيف تخرق لك العوائد وأنت لم تخرق من نفسك العوائد.","u":[{"id":"h127","bag":0,"bagn":0,"mt":"كيف تخرق لك العوائد وأنت لم تخرق من نفسك العوائد.","pg":""}]},{"kid":"h128","jenis":"hikmah","no":128,"ar":"ما الشأن وجود الطلب، إنما الشأن أن ترزق حسن الأدب.","u":[{"id":"h128","bag":0,"bagn":0,"mt":"ما الشأن وجود الطلب، إنما الشأن أن ترزق حسن الأدب.","pg":""}]},{"kid":"h129","jenis":"hikmah","no":129,"ar":"ما طلب لك شيء مثل الاضطرار، ولا أسرع بالمواهب إليك مثل الذلة والافتقار.","u":[{"id":"h129","bag":0,"bagn":0,"mt":"ما طلب لك شيء مثل الاضطرار، ولا أسرع بالمواهب إليك مثل الذلة والافتقار.","pg":""}]},{"kid":"h130","jenis":"hikmah","no":130,"ar":"لو أنك لا تصل إليه إلا بعد فناء مساويك ومحو دعاويك لم تصل إليه …","u":[{"id":"h130","bag":0,"bagn":0,"mt":"لو أنك لا تصل إليه إلا بعد فناء مساويك ومحو دعاويك لم تصل إليه أبدا؛ ولكن إذا أراد أن يوصلك إليه غطى وصفك بوصفه، ونعتك بنعته، فوصلك إليه بما منه إليك، لا بما منك إليه.","pg":""}]},{"kid":"h131","jenis":"hikmah","no":131,"ar":"لولا جميل ستره لم يكن عمل أهلا للقبول.","u":[{"id":"h131","bag":0,"bagn":0,"mt":"لولا جميل ستره لم يكن عمل أهلا للقبول.","pg":""}]},{"kid":"h132","jenis":"hikmah","no":132,"ar":"أنت إلى حلمه إذا أطعته أحوج منك إلى حلمه إذا عصيته.","u":[{"id":"h132","bag":0,"bagn":0,"mt":"أنت إلى حلمه إذا أطعته أحوج منك إلى حلمه إذا عصيته.","pg":""}]},{"kid":"h133","jenis":"hikmah","no":133,"ar":"الستر على قسمين: ستر عن المعصية، وستر فيها؛ فالعامة يطلبون من الله تعالى الستر …","u":[{"id":"h133","bag":0,"bagn":0,"mt":"الستر على قسمين: ستر عن المعصية، وستر فيها؛ فالعامة يطلبون من الله تعالى الستر فيها خشية سقوط مرتبتهم عند الخلق، والخاصة يطلبون الستر عنها خشية سقوطهم من نظر الملك الحق.","pg":""}]},{"kid":"h134","jenis":"hikmah","no":134,"ar":"من أكرمك إنما أكرم فيك جميل ستره، فالحمد لمن سترك ليس الحمد لمن أكرمك …","u":[{"id":"h134","bag":0,"bagn":0,"mt":"من أكرمك إنما أكرم فيك جميل ستره، فالحمد لمن سترك ليس الحمد لمن أكرمك وشكرك.","pg":""}]},{"kid":"h135","jenis":"hikmah","no":135,"ar":"ما صحبك إلا من صحبك وهو بعيبك عليم، وليس ذلك إلا مولاك الكريم.","u":[{"id":"h135","bag":0,"bagn":0,"mt":"ما صحبك إلا من صحبك وهو بعيبك عليم، وليس ذلك إلا مولاك الكريم.","pg":""}]},{"kid":"h136","jenis":"hikmah","no":136,"ar":"لو أشرق لك نور اليقين لرأيت الآخرة أقرب إليك من أن ترحل إليها ولرأيت …","u":[{"id":"h136","bag":0,"bagn":0,"mt":"لو أشرق لك نور اليقين لرأيت الآخرة أقرب إليك من أن ترحل إليها ولرأيت محاسن الدنيا وقد ظهرت كسفة الفناء عليها.","pg":""}]},{"kid":"h137","jenis":"hikmah","no":137,"ar":"ما حجبك عن الله وجود موجود معه، ولكن حجبك عنه توهم موجود معه","u":[{"id":"h137","bag":0,"bagn":0,"mt":"ما حجبك عن الله وجود موجود معه، ولكن حجبك عنه توهم موجود معه","pg":""}]},{"kid":"h138","jenis":"hikmah","no":138,"ar":"لولا ظهوره في المكونات ما وقع عليها وجود إبصار. ولو ظهرت صفاته اضمحلت مكوناته.","u":[{"id":"h138","bag":0,"bagn":0,"mt":"لولا ظهوره في المكونات ما وقع عليها وجود إبصار. ولو ظهرت صفاته اضمحلت مكوناته.","pg":""}]},{"kid":"h139","jenis":"hikmah","no":139,"ar":"أظهر كل شيء لأنه الباطن، وطوى وجود كل شيء لأنه الظاهر.","u":[{"id":"h139","bag":0,"bagn":0,"mt":"أظهر كل شيء لأنه الباطن، وطوى وجود كل شيء لأنه الظاهر.","pg":""}]},{"kid":"h140","jenis":"hikmah","no":140,"ar":"أباح لك أن تنظر ما فى المكونات وما أذن لك أن تقف مع ذوات …","u":[{"id":"h140","bag":0,"bagn":0,"mt":"أباح لك أن تنظر ما فى المكونات وما أذن لك أن تقف مع ذوات المكونات: {قل انظروا ماذا في السماوات} فتح لك باب الإفهام ولم يقل: انظروا السموات؛ لئلا يدلك على وجود الأجرام.","pg":""}]}]},{"bn":8,"jenis":"hikmah","ar":"الحكم 141–160","id":"","sub":"","kh":[{"kid":"h141","jenis":"hikmah","no":141,"ar":"الأكوان ثابتة بإثباته، وممحوة بأحدية ذاته.","u":[{"id":"h141","bag":0,"bagn":0,"mt":"الأكوان ثابتة بإثباته، وممحوة بأحدية ذاته.","pg":""}]},{"kid":"h142","jenis":"hikmah","no":142,"ar":"الناس يمدحونك لما يظنونه فيك، فكن أنت ذاما لنفسك لما تعلمه منها.","u":[{"id":"h142","bag":0,"bagn":0,"mt":"الناس يمدحونك لما يظنونه فيك، فكن أنت ذاما لنفسك لما تعلمه منها.","pg":""}]},{"kid":"h143","jenis":"hikmah","no":143,"ar":"المؤمن إذا مدح استحى من الله تعالى أن يثنى عليه بوصف لا يشهده من …","u":[{"id":"h143","bag":0,"bagn":0,"mt":"المؤمن إذا مدح استحى من الله تعالى أن يثنى عليه بوصف لا يشهده من نفسه.","pg":""}]},{"kid":"h144","jenis":"hikmah","no":144,"ar":"أجهل الناس من ترك يقين ما عنده لظن ما عند الناس.","u":[{"id":"h144","bag":0,"bagn":0,"mt":"أجهل الناس من ترك يقين ما عنده لظن ما عند الناس.","pg":""}]},{"kid":"h145","jenis":"hikmah","no":145,"ar":"إذا أطلق الثناء عليك ولست بأهل فأثن عليه بما هو أهله","u":[{"id":"h145","bag":0,"bagn":0,"mt":"إذا أطلق الثناء عليك ولست بأهل فأثن عليه بما هو أهله","pg":""}]},{"kid":"h146","jenis":"hikmah","no":146,"ar":"الزهاد إذا مدحوا انقبضوا لشهودهم الثناء من الخلق، والعارفون إذا مدحوا انبسطوا لشهودهم ذلك …","u":[{"id":"h146","bag":0,"bagn":0,"mt":"الزهاد إذا مدحوا انقبضوا لشهودهم الثناء من الخلق، والعارفون إذا مدحوا انبسطوا لشهودهم ذلك من الملك الحق.","pg":""}]},{"kid":"h147","jenis":"hikmah","no":147,"ar":"متى كنت إذا أعطيت بسطك العطاء، وإذا منعت قبضك المنع، فاستدل بذلك على ثبوت …","u":[{"id":"h147","bag":0,"bagn":0,"mt":"متى كنت إذا أعطيت بسطك العطاء، وإذا منعت قبضك المنع، فاستدل بذلك على ثبوت طفوليتك، وعدم صدقك في عبوديتك.","pg":""}]},{"kid":"h148","jenis":"hikmah","no":148,"ar":"إذا وقع منك ذنب فلا يكن سببا ليأسك من حصول الاستقامة مع ربك، فقد …","u":[{"id":"h148","bag":0,"bagn":0,"mt":"إذا وقع منك ذنب فلا يكن سببا ليأسك من حصول الاستقامة مع ربك، فقد يكون ذلك آخر ذنب قدر عليك.","pg":""}]},{"kid":"h149","jenis":"hikmah","no":149,"ar":"إذا أردت أن يفتح لك باب الرجاء فاشهد ما منه إليك، وإذا أردت أن …","u":[{"id":"h149","bag":0,"bagn":0,"mt":"إذا أردت أن يفتح لك باب الرجاء فاشهد ما منه إليك، وإذا أردت أن يفتح لك باب الخوف فاشهد ما منك إليه.","pg":""}]},{"kid":"h150","jenis":"hikmah","no":150,"ar":"ربما أفادك في ليل القبض ما لم تستفده في إشراق نهار البسط {لا تدرون …","u":[{"id":"h150","bag":0,"bagn":0,"mt":"ربما أفادك في ليل القبض ما لم تستفده في إشراق نهار البسط {لا تدرون أيهم أقرب لكم نفعا}","pg":""}]},{"kid":"h151","jenis":"hikmah","no":151,"ar":"مطالع الأنوار - القلوب والأسرار.","u":[{"id":"h151","bag":0,"bagn":0,"mt":"مطالع الأنوار - القلوب والأسرار.","pg":""}]},{"kid":"h152","jenis":"hikmah","no":152,"ar":"نور مستودع في القلوب مدده من النور الوارد من خزائن الغيوب.","u":[{"id":"h152","bag":0,"bagn":0,"mt":"نور مستودع في القلوب مدده من النور الوارد من خزائن الغيوب.","pg":""}]},{"kid":"h153","jenis":"hikmah","no":153,"ar":"نور يكشف لك به عن آثاره، ونور يكشف لك به عن أوصافه.","u":[{"id":"h153","bag":0,"bagn":0,"mt":"نور يكشف لك به عن آثاره، ونور يكشف لك به عن أوصافه.","pg":""}]},{"kid":"h154","jenis":"hikmah","no":154,"ar":"ربما وقفت القلوب مع الأنوار كما حجبت النفوس بكثائف الأغيار.","u":[{"id":"h154","bag":0,"bagn":0,"mt":"ربما وقفت القلوب مع الأنوار كما حجبت النفوس بكثائف الأغيار.","pg":""}]},{"kid":"h155","jenis":"hikmah","no":155,"ar":"ستر أنوار السرائر بكثائف الظواهر؛ إجلالا لها أن تبتذل بوجود الإظهار وأن ينادى عليها …","u":[{"id":"h155","bag":0,"bagn":0,"mt":"ستر أنوار السرائر بكثائف الظواهر؛ إجلالا لها أن تبتذل بوجود الإظهار وأن ينادى عليها بلسان الاشتهار.","pg":""}]},{"kid":"h156","jenis":"hikmah","no":156,"ar":"سبحان من لم يجعل الدليل على أولياؤه إلا من حيث الدليل عليه ولم يوصل …","u":[{"id":"h156","bag":0,"bagn":0,"mt":"سبحان من لم يجعل الدليل على أولياؤه إلا من حيث الدليل عليه ولم يوصل إليهم إلا من أراد أن يوصله إليه.","pg":""}]},{"kid":"h157","jenis":"hikmah","no":157,"ar":"ربما أطلعك على غيب ملكوته، وحجب عنك الاستشراف على أسرار العباد.","u":[{"id":"h157","bag":0,"bagn":0,"mt":"ربما أطلعك على غيب ملكوته، وحجب عنك الاستشراف على أسرار العباد.","pg":""}]},{"kid":"h158","jenis":"hikmah","no":158,"ar":"من اطلع على أسرار العباد، ولم يتخلق بالرحمة الإلهية كان اطلاعه فتنة عليه، وسببا …","u":[{"id":"h158","bag":0,"bagn":0,"mt":"من اطلع على أسرار العباد، ولم يتخلق بالرحمة الإلهية كان اطلاعه فتنة عليه، وسببا لجر الوبال إليه.","pg":""}]},{"kid":"h159","jenis":"hikmah","no":159,"ar":"حظ النفس فى المعصية ظاهر جلى، وحظها فى الطاعة باطن خفى، ومداواة ما يخفى …","u":[{"id":"h159","bag":0,"bagn":0,"mt":"حظ النفس فى المعصية ظاهر جلى، وحظها فى الطاعة باطن خفى، ومداواة ما يخفى صعب علاجه.","pg":""}]},{"kid":"h160","jenis":"hikmah","no":160,"ar":"ربما دخل الرياء عليك من حيث لا ينظر الخلق إليك.","u":[{"id":"h160","bag":0,"bagn":0,"mt":"ربما دخل الرياء عليك من حيث لا ينظر الخلق إليك.","pg":""}]}]},{"bn":9,"jenis":"hikmah","ar":"الحكم 161–180","id":"","sub":"","kh":[{"kid":"h161","jenis":"hikmah","no":161,"ar":"استشرافك أن يعلم الخلق بخصوصيتك دليل على عدم صدقك فى عبوديتك.","u":[{"id":"h161","bag":0,"bagn":0,"mt":"استشرافك أن يعلم الخلق بخصوصيتك دليل على عدم صدقك فى عبوديتك.","pg":""}]},{"kid":"h162","jenis":"hikmah","no":162,"ar":"غيب نظر الخلق إليك بنظر الله إليك، وغب عن إقبالهم عليك بشهود إقباله عليك.","u":[{"id":"h162","bag":0,"bagn":0,"mt":"غيب نظر الخلق إليك بنظر الله إليك، وغب عن إقبالهم عليك بشهود إقباله عليك.","pg":""}]},{"kid":"h163","jenis":"hikmah","no":163,"ar":"من عرف الحق شهده في كل شيء، ومن فني به غاب عن كل شيء، …","u":[{"id":"h163","bag":0,"bagn":0,"mt":"من عرف الحق شهده في كل شيء، ومن فني به غاب عن كل شيء، ومن أحبه لم يؤثر عليه شيئا.","pg":""}]},{"kid":"h164","jenis":"hikmah","no":164,"ar":"إنما حجب الحق عنك شدة قربه منك.","u":[{"id":"h164","bag":0,"bagn":0,"mt":"إنما حجب الحق عنك شدة قربه منك.","pg":""}]},{"kid":"h165","jenis":"hikmah","no":165,"ar":"إنما احتجب لشدة ظهوره، وخفى عن الأبصار لعظم نوره.","u":[{"id":"h165","bag":0,"bagn":0,"mt":"إنما احتجب لشدة ظهوره، وخفى عن الأبصار لعظم نوره.","pg":""}]},{"kid":"h166","jenis":"hikmah","no":166,"ar":"لا يكن طلبك تسببا إلى العطاء منه فيقل فهمك عنه، وليكن طلبك لإظهار العبودية …","u":[{"id":"h166","bag":0,"bagn":0,"mt":"لا يكن طلبك تسببا إلى العطاء منه فيقل فهمك عنه، وليكن طلبك لإظهار العبودية وقياما بحقوق الربوبية.","pg":""}]},{"kid":"h167","jenis":"hikmah","no":167,"ar":"كيف يكون طلبك اللاحق سببا فى عطائه السابق؟","u":[{"id":"h167","bag":0,"bagn":0,"mt":"كيف يكون طلبك اللاحق سببا فى عطائه السابق؟","pg":""}]},{"kid":"h168","jenis":"hikmah","no":168,"ar":"جل حكم الأزل أن ينضاف إلى العلل.","u":[{"id":"h168","bag":0,"bagn":0,"mt":"جل حكم الأزل أن ينضاف إلى العلل.","pg":""}]},{"kid":"h169","jenis":"hikmah","no":169,"ar":"عنايته فيك لا لشىء منك وأين كنت حين واجهتك عنايته وقابلتك رعايته؛ لم يكن …","u":[{"id":"h169","bag":0,"bagn":0,"mt":"عنايته فيك لا لشىء منك وأين كنت حين واجهتك عنايته وقابلتك رعايته؛ لم يكن فى أزله إخلاص أعمال ولا وجود أحوال، بل لم يكن هناك إلا محض الإفضال وعظيم النوال.","pg":""}]},{"kid":"h170","jenis":"hikmah","no":170,"ar":"علم أن العباد يتشوفون إلى ظهور سر العناية فقال {يختص برحمته من يشاء} وعلم …","u":[{"id":"h170","bag":0,"bagn":0,"mt":"علم أن العباد يتشوفون إلى ظهور سر العناية فقال {يختص برحمته من يشاء} وعلم أنه لو خلاهم وذلك لتركوا العمل اعتمادا على الأزل فقال {إن رحمت الله قريب من المحسنين}","pg":""}]},{"kid":"h171","jenis":"hikmah","no":171,"ar":"إلى المشيئة يستند كل شيء ولاتستند هي إلى شيء.","u":[{"id":"h171","bag":0,"bagn":0,"mt":"إلى المشيئة يستند كل شيء ولاتستند هي إلى شيء.","pg":""}]},{"kid":"h172","jenis":"hikmah","no":172,"ar":"ربما دلهم الأدب على ترك الطلب اعتمادا على قسمته واشتغالا بذكره عن مسألته.","u":[{"id":"h172","bag":0,"bagn":0,"mt":"ربما دلهم الأدب على ترك الطلب اعتمادا على قسمته واشتغالا بذكره عن مسألته.","pg":""}]},{"kid":"h173","jenis":"hikmah","no":173,"ar":"إنما يذكر من يجوز عليه الإغفال، وإنما ينبه من يمكن منه الإهمال.","u":[{"id":"h173","bag":0,"bagn":0,"mt":"إنما يذكر من يجوز عليه الإغفال، وإنما ينبه من يمكن منه الإهمال.","pg":""}]},{"kid":"h174","jenis":"hikmah","no":174,"ar":"ورود الفاقات أعياد المريدين.","u":[{"id":"h174","bag":0,"bagn":0,"mt":"ورود الفاقات أعياد المريدين.","pg":""}]},{"kid":"h175","jenis":"hikmah","no":175,"ar":"ربما وجدت من المزيد فى الفاقات ما لا تجده فى الصوم والصلاة.","u":[{"id":"h175","bag":0,"bagn":0,"mt":"ربما وجدت من المزيد فى الفاقات ما لا تجده فى الصوم والصلاة.","pg":""}]},{"kid":"h176","jenis":"hikmah","no":176,"ar":"الفاقات بسط المواهب.","u":[{"id":"h176","bag":0,"bagn":0,"mt":"الفاقات بسط المواهب.","pg":""}]},{"kid":"h177","jenis":"hikmah","no":177,"ar":"إن أردت ورود المواهب عليك صحح الفقر والفاقة لديك {إنما الصدقات للفقراء}.","u":[{"id":"h177","bag":0,"bagn":0,"mt":"إن أردت ورود المواهب عليك صحح الفقر والفاقة لديك {إنما الصدقات للفقراء}.","pg":""}]},{"kid":"h178","jenis":"hikmah","no":178,"ar":"تحقق بأوصافك يمدك بأوصافه، تحقق بذلك يمدك بعزه، تحقق بعجزك يمدك بقدرته، تحقق بضعفك …","u":[{"id":"h178","bag":0,"bagn":0,"mt":"تحقق بأوصافك يمدك بأوصافه، تحقق بذلك يمدك بعزه، تحقق بعجزك يمدك بقدرته، تحقق بضعفك يمدك بحوله وقوته.","pg":""}]},{"kid":"h179","jenis":"hikmah","no":179,"ar":"ربما رزق الكرامة من لم تكمل له الاستقامة.","u":[{"id":"h179","bag":0,"bagn":0,"mt":"ربما رزق الكرامة من لم تكمل له الاستقامة.","pg":""}]},{"kid":"h180","jenis":"hikmah","no":180,"ar":"من علامات إقامة الحق لك فى الشىء: إقامته إياك فيه مع حصول النتائج.","u":[{"id":"h180","bag":0,"bagn":0,"mt":"من علامات إقامة الحق لك فى الشىء: إقامته إياك فيه مع حصول النتائج.","pg":""}]}]},{"bn":10,"jenis":"hikmah","ar":"الحكم 181–200","id":"","sub":"","kh":[{"kid":"h181","jenis":"hikmah","no":181,"ar":"من عبر من بساط إحسانه أصمتته الإساءة، ومن عبر من بساط إحسان الله إليه …","u":[{"id":"h181","bag":0,"bagn":0,"mt":"من عبر من بساط إحسانه أصمتته الإساءة، ومن عبر من بساط إحسان الله إليه لم يصمت إذا أساء.","pg":""}]},{"kid":"h182","jenis":"hikmah","no":182,"ar":"تسبق أنوار الحكماء أقوالهم، فحيث صار التنوير وصل التعبير.","u":[{"id":"h182","bag":0,"bagn":0,"mt":"تسبق أنوار الحكماء أقوالهم، فحيث صار التنوير وصل التعبير.","pg":""}]},{"kid":"h183","jenis":"hikmah","no":183,"ar":"كل كلام يبرز وعليه كسوة القلب الذى منه برز.","u":[{"id":"h183","bag":0,"bagn":0,"mt":"كل كلام يبرز وعليه كسوة القلب الذى منه برز.","pg":""}]},{"kid":"h184","jenis":"hikmah","no":184,"ar":"من أذن له في التعبير فهمت في مسامع الخلق عبارته، وجليت إليهم إشارته.","u":[{"id":"h184","bag":0,"bagn":0,"mt":"من أذن له في التعبير فهمت في مسامع الخلق عبارته، وجليت إليهم إشارته.","pg":""}]},{"kid":"h185","jenis":"hikmah","no":185,"ar":"ربما برزت الحقائق مكسوفة الأنوار، إذا لم يؤذن لك فيها بالإظهار.","u":[{"id":"h185","bag":0,"bagn":0,"mt":"ربما برزت الحقائق مكسوفة الأنوار، إذا لم يؤذن لك فيها بالإظهار.","pg":""}]},{"kid":"h186","jenis":"hikmah","no":186,"ar":"عباراتهم إما لفيضان وجد، أو لقصد هداية مريد، فالأول حال السالكين، والثانى حال أرباب …","u":[{"id":"h186","bag":0,"bagn":0,"mt":"عباراتهم إما لفيضان وجد، أو لقصد هداية مريد، فالأول حال السالكين، والثانى حال أرباب المكنة والمحققين.","pg":""}]},{"kid":"h187","jenis":"hikmah","no":187,"ar":"العبارات قوت لعائلة المستمعين وليس لك إلا ما أنت له آكل.","u":[{"id":"h187","bag":0,"bagn":0,"mt":"العبارات قوت لعائلة المستمعين وليس لك إلا ما أنت له آكل.","pg":""}]},{"kid":"h188","jenis":"hikmah","no":188,"ar":"ربما عبر عن المقام من استشرف عليه، وربما عبر عنه من وصل إليه وذلك …","u":[{"id":"h188","bag":0,"bagn":0,"mt":"ربما عبر عن المقام من استشرف عليه، وربما عبر عنه من وصل إليه وذلك ملتبس إلا على صاحب بصيرة.","pg":""}]},{"kid":"h189","jenis":"hikmah","no":189,"ar":"لا ينبغي للسالك أن يعبر عن وارداته؛ فإن ذلك يقل عملها في قلبه ويمنعه …","u":[{"id":"h189","bag":0,"bagn":0,"mt":"لا ينبغي للسالك أن يعبر عن وارداته؛ فإن ذلك يقل عملها في قلبه ويمنعه وجود الصدق مع ربه.","pg":""}]},{"kid":"h190","jenis":"hikmah","no":190,"ar":"لا تمدن يدك إلى الأخذ من الخلائق إلا أن ترى أن المعطى فيهم مولاك، …","u":[{"id":"h190","bag":0,"bagn":0,"mt":"لا تمدن يدك إلى الأخذ من الخلائق إلا أن ترى أن المعطى فيهم مولاك، فإذا كنت كذلك فخذ ما وافقك العلم.","pg":""}]},{"kid":"h191","jenis":"hikmah","no":191,"ar":"ربما استحيا العارف أن يرفع حاجته إلى مولاه لاكتفائه بمشيئته فكيف لا يستحي أن …","u":[{"id":"h191","bag":0,"bagn":0,"mt":"ربما استحيا العارف أن يرفع حاجته إلى مولاه لاكتفائه بمشيئته فكيف لا يستحي أن يرفعها إلى خليقته؟.","pg":""}]},{"kid":"h192","jenis":"hikmah","no":192,"ar":"إذا التبس عليك أمران، فانظر إلى أثقلهما على النفس فاتبعه، فإنه لا يثقل عليها …","u":[{"id":"h192","bag":0,"bagn":0,"mt":"إذا التبس عليك أمران، فانظر إلى أثقلهما على النفس فاتبعه، فإنه لا يثقل عليها إلا ما كان حقا.","pg":""}]},{"kid":"h193","jenis":"hikmah","no":193,"ar":"من علامات اتباع الهوى المسارعة إلى نوافل الخيرات، والتكاسل عن القيام بالواجبات.","u":[{"id":"h193","bag":0,"bagn":0,"mt":"من علامات اتباع الهوى المسارعة إلى نوافل الخيرات، والتكاسل عن القيام بالواجبات.","pg":""}]},{"kid":"h194","jenis":"hikmah","no":194,"ar":"قيد الطاعات بأعيان الأوقات لئلا يمنعك عنها وجود التسويف، ووسع عليك الوقت لتبقى لك …","u":[{"id":"h194","bag":0,"bagn":0,"mt":"قيد الطاعات بأعيان الأوقات لئلا يمنعك عنها وجود التسويف، ووسع عليك الوقت لتبقى لك حصة الاختيار.","pg":""}]},{"kid":"h195","jenis":"hikmah","no":195,"ar":"علم قلة نهوض العباد إلى معاملته، فأوجب عليهم وجود طاعته، فساقهم إليه بسلاسل الإيجاب …","u":[{"id":"h195","bag":0,"bagn":0,"mt":"علم قلة نهوض العباد إلى معاملته، فأوجب عليهم وجود طاعته، فساقهم إليه بسلاسل الإيجاب (عجب ربك من قوم يساقون إلى الجنة بالسلاسل).","pg":""}]},{"kid":"h196","jenis":"hikmah","no":196,"ar":"أوجب عليك وجود طاعته، وما أوجب عليك إلا دخول جنته.","u":[{"id":"h196","bag":0,"bagn":0,"mt":"أوجب عليك وجود طاعته، وما أوجب عليك إلا دخول جنته.","pg":""}]},{"kid":"h197","jenis":"hikmah","no":197,"ar":"من استغرب أن ينقذه الله من شهوته، وأن يخرجه من وجود غفلته فقد استعجز …","u":[{"id":"h197","bag":0,"bagn":0,"mt":"من استغرب أن ينقذه الله من شهوته، وأن يخرجه من وجود غفلته فقد استعجز القدرة الإلهية ( وكان الله على كل شيء مقتدرا )","pg":""}]},{"kid":"h198","jenis":"hikmah","no":198,"ar":"ربما وردت عليك الأنوار فوجدت القلب محشوا بصور الآثار فارتحلت من حيث جاءت.","u":[{"id":"h198","bag":0,"bagn":0,"mt":"ربما وردت عليك الأنوار فوجدت القلب محشوا بصور الآثار فارتحلت من حيث جاءت.","pg":""}]},{"kid":"h199","jenis":"hikmah","no":199,"ar":"من لم يعرف قدر النعم بوجدانها عرفها بوجود فقدانها.","u":[{"id":"h199","bag":0,"bagn":0,"mt":"من لم يعرف قدر النعم بوجدانها عرفها بوجود فقدانها.","pg":""}]},{"kid":"h200","jenis":"hikmah","no":200,"ar":"لا تدهشك واردات النعم عن القيام بحقوق شكرك، فإن ذلك مما يحط من وجود …","u":[{"id":"h200","bag":0,"bagn":0,"mt":"لا تدهشك واردات النعم عن القيام بحقوق شكرك، فإن ذلك مما يحط من وجود قدرك.","pg":""}]}]},{"bn":11,"jenis":"hikmah","ar":"الحكم 201–220","id":"","sub":"","kh":[{"kid":"h201","jenis":"hikmah","no":201,"ar":"تمكن حلاوة الهوى من القلب هو الداء العضال.","u":[{"id":"h201","bag":0,"bagn":0,"mt":"تمكن حلاوة الهوى من القلب هو الداء العضال.","pg":""}]},{"kid":"h202","jenis":"hikmah","no":202,"ar":"لا يخرج الشهوة من القلب إلا خوف مزعج أو شوق مقلق.","u":[{"id":"h202","bag":0,"bagn":0,"mt":"لا يخرج الشهوة من القلب إلا خوف مزعج أو شوق مقلق.","pg":""}]},{"kid":"h203","jenis":"hikmah","no":203,"ar":"كما لا يحب العمل المشترك، لا يحب القلب المشترك، العمل المشترك لا يقبله، والقلب …","u":[{"id":"h203","bag":0,"bagn":0,"mt":"كما لا يحب العمل المشترك، لا يحب القلب المشترك، العمل المشترك لا يقبله، والقلب المشترك لا يقبل عليه.","pg":""}]},{"kid":"h204","jenis":"hikmah","no":204,"ar":"أنوار أذن لها في الوصول، وأنوار أذن لها في الدخول.","u":[{"id":"h204","bag":0,"bagn":0,"mt":"أنوار أذن لها في الوصول، وأنوار أذن لها في الدخول.","pg":""}]},{"kid":"h205","jenis":"hikmah","no":205,"ar":"ربما وردت عليك الأنوار فوجدت القلب محشوا بصور الآثار فارتحلت من حيث جاءت.","u":[{"id":"h205","bag":0,"bagn":0,"mt":"ربما وردت عليك الأنوار فوجدت القلب محشوا بصور الآثار فارتحلت من حيث جاءت.","pg":""}]},{"kid":"h206","jenis":"hikmah","no":206,"ar":"فرغ قلبك من الأغيار يملأه بالمعارف والأسرار.","u":[{"id":"h206","bag":0,"bagn":0,"mt":"فرغ قلبك من الأغيار يملأه بالمعارف والأسرار.","pg":""}]},{"kid":"h207","jenis":"hikmah","no":207,"ar":"لا تستبطئ النوال، ولكن استبطئ من نفسك وجود الإقبال","u":[{"id":"h207","bag":0,"bagn":0,"mt":"لا تستبطئ النوال، ولكن استبطئ من نفسك وجود الإقبال","pg":""}]},{"kid":"h208","jenis":"hikmah","no":208,"ar":"حقوق في الأوقات يمكن قضاؤها، وحقوق الأوقات لا يمكن قضاؤها، إذ ما من وقت …","u":[{"id":"h208","bag":0,"bagn":0,"mt":"حقوق في الأوقات يمكن قضاؤها، وحقوق الأوقات لا يمكن قضاؤها، إذ ما من وقت يرد إلا ولله عليك فيه حق جديد، و أمر أكيد، فكيف تقضي فيه حق غيره وأنت لم تقض حق الله فيه.","pg":""}]},{"kid":"h209","jenis":"hikmah","no":209,"ar":"ما فات من عمرك لا عوض له، وما حصل لك منه لا قيمة له.","u":[{"id":"h209","bag":0,"bagn":0,"mt":"ما فات من عمرك لا عوض له، وما حصل لك منه لا قيمة له.","pg":""}]},{"kid":"h210","jenis":"hikmah","no":210,"ar":"ما أحببت شيئا إلا كنت له عبدا، وهو لا يحب أن تكون لغيره عبدا.","u":[{"id":"h210","bag":0,"bagn":0,"mt":"ما أحببت شيئا إلا كنت له عبدا، وهو لا يحب أن تكون لغيره عبدا.","pg":""}]},{"kid":"h211","jenis":"hikmah","no":211,"ar":"لا تنفعه طاعتك ولا تضره معصيتك، وإنما أمرك بهذه ونهاك عن هذه لما يعود …","u":[{"id":"h211","bag":0,"bagn":0,"mt":"لا تنفعه طاعتك ولا تضره معصيتك، وإنما أمرك بهذه ونهاك عن هذه لما يعود إليك.","pg":""}]},{"kid":"h212","jenis":"hikmah","no":212,"ar":"لا يزيد في عزه إقبال من أقبل عليه، ولا ينقص من عزه إدبار من …","u":[{"id":"h212","bag":0,"bagn":0,"mt":"لا يزيد في عزه إقبال من أقبل عليه، ولا ينقص من عزه إدبار من أدبر عنه.","pg":""}]},{"kid":"h213","jenis":"hikmah","no":213,"ar":"وصولك إليه وصولك إلى العلم به، وإلا فجل ربنا أن يتصل هو بشيء.","u":[{"id":"h213","bag":0,"bagn":0,"mt":"وصولك إليه وصولك إلى العلم به، وإلا فجل ربنا أن يتصل هو بشيء.","pg":""}]},{"kid":"h214","jenis":"hikmah","no":214,"ar":"قربك منه أن تكون مشاهدا لقربه، وإلا فمن أين أنت ووجود قربه.","u":[{"id":"h214","bag":0,"bagn":0,"mt":"قربك منه أن تكون مشاهدا لقربه، وإلا فمن أين أنت ووجود قربه.","pg":""}]},{"kid":"h215","jenis":"hikmah","no":215,"ar":"الحقائق ترد فى حال التجلى مجملة، وبعد الوعى يكون البيان {فإذا قرأناه فاتبع قرآنه، …","u":[{"id":"h215","bag":0,"bagn":0,"mt":"الحقائق ترد فى حال التجلى مجملة، وبعد الوعى يكون البيان {فإذا قرأناه فاتبع قرآنه، ثم أن علينا بيانه}","pg":""}]},{"kid":"h216","jenis":"hikmah","no":216,"ar":"متى وردت الواردات الإلهية عليك هدمت العوائد عليك {إن الملوك إذا دخلوا قرية أفسدوها}.","u":[{"id":"h216","bag":0,"bagn":0,"mt":"متى وردت الواردات الإلهية عليك هدمت العوائد عليك {إن الملوك إذا دخلوا قرية أفسدوها}.","pg":""}]},{"kid":"h217","jenis":"hikmah","no":217,"ar":"الوارد يأتي من حضرة قهار، لأجل ذلك لا يصادمه شيء إلا دمغه (بل تقذف …","u":[{"id":"h217","bag":0,"bagn":0,"mt":"الوارد يأتي من حضرة قهار، لأجل ذلك لا يصادمه شيء إلا دمغه (بل تقذف بالحق على الباطل فيدمغه فإذا هو زاهق ).","pg":""}]},{"kid":"h218","jenis":"hikmah","no":218,"ar":"كيف يحتجب الحق بشيء، والذي يحتجب به هو فيه ظاهر وموجود حاضر","u":[{"id":"h218","bag":0,"bagn":0,"mt":"كيف يحتجب الحق بشيء، والذي يحتجب به هو فيه ظاهر وموجود حاضر","pg":""}]},{"kid":"h219","jenis":"hikmah","no":219,"ar":"لا تيأس من قبول عمل لا تجد فيه وجود الحضور، فربما قبل من العمل …","u":[{"id":"h219","bag":0,"bagn":0,"mt":"لا تيأس من قبول عمل لا تجد فيه وجود الحضور، فربما قبل من العمل ما لم تدرك ثمرته عاجلا.","pg":""}]},{"kid":"h220","jenis":"hikmah","no":220,"ar":"لا تزكين واردا لا تعلم ثمرته، فليس المراد من السحابة الإمطار، وإنما المراد منها …","u":[{"id":"h220","bag":0,"bagn":0,"mt":"لا تزكين واردا لا تعلم ثمرته، فليس المراد من السحابة الإمطار، وإنما المراد منها وجود الأثمار الإثمار.","pg":""}]}]},{"bn":12,"jenis":"hikmah","ar":"الحكم 221–240","id":"","sub":"","kh":[{"kid":"h221","jenis":"hikmah","no":221,"ar":"لا تطلبن بقاء الواردات بعد أن بسطت أنوارها وأودعت أسرارها, فلك في الله غنى …","u":[{"id":"h221","bag":0,"bagn":0,"mt":"لا تطلبن بقاء الواردات بعد أن بسطت أنوارها وأودعت أسرارها, فلك في الله غنى عن كل شيء, وليس يغنيك عنه شيء.","pg":""}]},{"kid":"h222","jenis":"hikmah","no":222,"ar":"تطلعك إلى بقاء غيره دليل على عدم وجدانك له واستيحاشك بفقدان ما سواه دليل …","u":[{"id":"h222","bag":0,"bagn":0,"mt":"تطلعك إلى بقاء غيره دليل على عدم وجدانك له واستيحاشك بفقدان ما سواه دليل على عدم وصلتك به.","pg":""}]},{"kid":"h223","jenis":"hikmah","no":223,"ar":"النعيم وإن تنوعت مظاهره إنما هو بشهوده واقترابه، والعذاب وإن تنوعت مظاهره إنما هو …","u":[{"id":"h223","bag":0,"bagn":0,"mt":"النعيم وإن تنوعت مظاهره إنما هو بشهوده واقترابه، والعذاب وإن تنوعت مظاهره إنما هو بوجود حجابه، فسبب العذاب وجود الحجاب، وإتمام النعيم بالنظر إلى وجهه الكريم.","pg":""}]},{"kid":"h224","jenis":"hikmah","no":224,"ar":"ما تجده القلوب من الهموم والأحزان فلأجل ما منعته من وجود العيان.","u":[{"id":"h224","bag":0,"bagn":0,"mt":"ما تجده القلوب من الهموم والأحزان فلأجل ما منعته من وجود العيان.","pg":""}]},{"kid":"h225","jenis":"hikmah","no":225,"ar":"من تمام النعمة عليك أن يرزقك ما يكفيك ويمنعك ما يطغيك.","u":[{"id":"h225","bag":0,"bagn":0,"mt":"من تمام النعمة عليك أن يرزقك ما يكفيك ويمنعك ما يطغيك.","pg":""}]},{"kid":"h226","jenis":"hikmah","no":226,"ar":"ليقل ما تفرح به يقل ما تحزن عليه.","u":[{"id":"h226","bag":0,"bagn":0,"mt":"ليقل ما تفرح به يقل ما تحزن عليه.","pg":""}]},{"kid":"h227","jenis":"hikmah","no":227,"ar":"إن أردت أن لا تعزل فلا تتول ولاية لا تدوم لك.","u":[{"id":"h227","bag":0,"bagn":0,"mt":"إن أردت أن لا تعزل فلا تتول ولاية لا تدوم لك.","pg":""}]},{"kid":"h228","jenis":"hikmah","no":228,"ar":"إن رغبتك البدايات زهدتك النهايات, إن دعاك إليها ظاهر نهاك عنها باطن.","u":[{"id":"h228","bag":0,"bagn":0,"mt":"إن رغبتك البدايات زهدتك النهايات, إن دعاك إليها ظاهر نهاك عنها باطن.","pg":""}]},{"kid":"h229","jenis":"hikmah","no":229,"ar":"إنما جعلها محلا للأغيار ومعدنا لوجود الأكدار تزهيدا لك فيها.","u":[{"id":"h229","bag":0,"bagn":0,"mt":"إنما جعلها محلا للأغيار ومعدنا لوجود الأكدار تزهيدا لك فيها.","pg":""}]},{"kid":"h230","jenis":"hikmah","no":230,"ar":"علم أنك لا تقبل النصح المجرد - لمجرد القول، فذوقك من ذواقها ما سهل …","u":[{"id":"h230","bag":0,"bagn":0,"mt":"علم أنك لا تقبل النصح المجرد - لمجرد القول، فذوقك من ذواقها ما سهل عليك فراقها.","pg":""}]},{"kid":"h231","jenis":"hikmah","no":231,"ar":"العلم النافع الذي ينبسط في الصدر شعاعه، وينكشف به عن القلب قناعه.","u":[{"id":"h231","bag":0,"bagn":0,"mt":"العلم النافع الذي ينبسط في الصدر شعاعه، وينكشف به عن القلب قناعه.","pg":""}]},{"kid":"h232","jenis":"hikmah","no":232,"ar":"خير العلم ما كانت الخشية معه.","u":[{"id":"h232","bag":0,"bagn":0,"mt":"خير العلم ما كانت الخشية معه.","pg":""}]},{"kid":"h233","jenis":"hikmah","no":233,"ar":"العلم إن قارنته الخشية فلك، وإلا فعليك.","u":[{"id":"h233","bag":0,"bagn":0,"mt":"العلم إن قارنته الخشية فلك، وإلا فعليك.","pg":""}]},{"kid":"h234","jenis":"hikmah","no":234,"ar":"متى آلمك عدم إقبال الناس عليك، أو توجههم بالذم إليك، فارجع إلى علم الله …","u":[{"id":"h234","bag":0,"bagn":0,"mt":"متى آلمك عدم إقبال الناس عليك، أو توجههم بالذم إليك، فارجع إلى علم الله فيك, فإن كان لا يقنعك علمه فيك بك, فمصيبتك بعدم قناعتك بعلمه أشد من مصيبتك بوجود الأذى منهم.","pg":""}]},{"kid":"h235","jenis":"hikmah","no":235,"ar":"إنما أجرى الأذى على أيديهم كي لا تكون ساكنا إليهم، أراد أن يزعجك عن …","u":[{"id":"h235","bag":0,"bagn":0,"mt":"إنما أجرى الأذى على أيديهم كي لا تكون ساكنا إليهم، أراد أن يزعجك عن كل شيء حتى لا يشغلك عنه شيء.","pg":""}]},{"kid":"h236","jenis":"hikmah","no":236,"ar":"إذا علمت أن الشيطان لا يغفل عنك، فلا تغفل أنت عمن ناصيتك بيده.","u":[{"id":"h236","bag":0,"bagn":0,"mt":"إذا علمت أن الشيطان لا يغفل عنك، فلا تغفل أنت عمن ناصيتك بيده.","pg":""}]},{"kid":"h237","jenis":"hikmah","no":237,"ar":"جعله لك عدوا ليحوشك به إليه، وحرك عليك النفس ليدوم إقبالك عليه.","u":[{"id":"h237","bag":0,"bagn":0,"mt":"جعله لك عدوا ليحوشك به إليه، وحرك عليك النفس ليدوم إقبالك عليه.","pg":""}]},{"kid":"h238","jenis":"hikmah","no":238,"ar":"من أثبت لنفسه تواضعا فهو المتكبر حقا،إذ ليس التواضع إلا عن رفعة،فمتى أثبت لنفسك …","u":[{"id":"h238","bag":0,"bagn":0,"mt":"من أثبت لنفسه تواضعا فهو المتكبر حقا،إذ ليس التواضع إلا عن رفعة،فمتى أثبت لنفسك تواضعا فأنت المتكبر.","pg":""}]},{"kid":"h239","jenis":"hikmah","no":239,"ar":"ليس المتواضع الذي إذا تواضع رأى أنه فوق ما صنع، ولكن المتواضع الذي إذا …","u":[{"id":"h239","bag":0,"bagn":0,"mt":"ليس المتواضع الذي إذا تواضع رأى أنه فوق ما صنع، ولكن المتواضع الذي إذا تواضع رأى أنه دون ما صنع.","pg":""}]},{"kid":"h240","jenis":"hikmah","no":240,"ar":"التواضع الحقيقي هو ما كان ناشئا عن شهود عظمته وتجلي صفته.","u":[{"id":"h240","bag":0,"bagn":0,"mt":"التواضع الحقيقي هو ما كان ناشئا عن شهود عظمته وتجلي صفته.","pg":""}]}]},{"bn":13,"jenis":"hikmah","ar":"الحكم 241–260","id":"","sub":"","kh":[{"kid":"h241","jenis":"hikmah","no":241,"ar":"لا يخرجك عن الوصف إلا شهود الوصف.","u":[{"id":"h241","bag":0,"bagn":0,"mt":"لا يخرجك عن الوصف إلا شهود الوصف.","pg":""}]},{"kid":"h242","jenis":"hikmah","no":242,"ar":"المؤمن يشغله الثناء على الله عن أن يكون لنفسه شاكرا، وتشغله حقوق الله عن …","u":[{"id":"h242","bag":0,"bagn":0,"mt":"المؤمن يشغله الثناء على الله عن أن يكون لنفسه شاكرا، وتشغله حقوق الله عن أن يكون لحظوظه ذاكرا.","pg":""}]},{"kid":"h243","jenis":"hikmah","no":243,"ar":"ليس المحب الذي يرجو من محبوبه عوضا ويطلب منه غرضا فإن المحب من يبذل …","u":[{"id":"h243","bag":0,"bagn":0,"mt":"ليس المحب الذي يرجو من محبوبه عوضا ويطلب منه غرضا فإن المحب من يبذل لك, ليس المحب من يبذل له.","pg":""}]},{"kid":"h244","jenis":"hikmah","no":244,"ar":"لولا ميادين النفوس ما تحقق سير السائرين، إذ لا مسافة بينك وبينه حتى تطويها …","u":[{"id":"h244","bag":0,"bagn":0,"mt":"لولا ميادين النفوس ما تحقق سير السائرين، إذ لا مسافة بينك وبينه حتى تطويها رحلتك، ولا قطيعة بينك وبينه حتى تمحوها وصلتك.","pg":""}]},{"kid":"h245","jenis":"hikmah","no":245,"ar":"جعلك في العالم المتوسط بين ملكه وملكوته ليعلمك جلالة قدرك بين مخلوقاته، وأنك جوهرة …","u":[{"id":"h245","bag":0,"bagn":0,"mt":"جعلك في العالم المتوسط بين ملكه وملكوته ليعلمك جلالة قدرك بين مخلوقاته، وأنك جوهرة تنطوي عليها أصداف مكوناته.","pg":""}]},{"kid":"h246","jenis":"hikmah","no":246,"ar":"إنما وسعك الكون من حيث جسمانيتك جثمانيتك, ولم يسعك من حيث ثبوت روحانيتك.","u":[{"id":"h246","bag":0,"bagn":0,"mt":"إنما وسعك الكون من حيث جسمانيتك جثمانيتك, ولم يسعك من حيث ثبوت روحانيتك.","pg":""}]},{"kid":"h247","jenis":"hikmah","no":247,"ar":"- الكائن في الكون ولم تفتح له ميادين الغيوب، مسجون بمحيطاته محصور في هيكل …","u":[{"id":"h247","bag":0,"bagn":0,"mt":"- الكائن في الكون ولم تفتح له ميادين الغيوب، مسجون بمحيطاته محصور في هيكل ذاته.","pg":""}]},{"kid":"h248","jenis":"hikmah","no":248,"ar":"أنت مع الأكوان ما لم تشهد المكون، فإذا شهدته كانت الأكوان معك.","u":[{"id":"h248","bag":0,"bagn":0,"mt":"أنت مع الأكوان ما لم تشهد المكون، فإذا شهدته كانت الأكوان معك.","pg":""}]},{"kid":"h249","jenis":"hikmah","no":249,"ar":"لا يلزم من ثبوت الخصوصية عدم وصف البشرية, إنما مثل الخصوصية كإشراق شمس النهار, …","u":[{"id":"h249","bag":0,"bagn":0,"mt":"لا يلزم من ثبوت الخصوصية عدم وصف البشرية, إنما مثل الخصوصية كإشراق شمس النهار, ظهرت في الأفق وليست منه، تارة تشرق شموس أوصافه على ليل وجودك، وتارة يقبض ذلك عنك فيردك إلى حدودك، فالنهار ليس منك وإليك ولكنه وارد عليك.","pg":""}]},{"kid":"h250","jenis":"hikmah","no":250,"ar":"دل بوجود آثاره على وجود أسمائه، وبوجود أسمائه على ثبوت أوصافه، وبوجود أوصافه على …","u":[{"id":"h250","bag":0,"bagn":0,"mt":"دل بوجود آثاره على وجود أسمائه، وبوجود أسمائه على ثبوت أوصافه، وبوجود أوصافه على وجود ذاته، إذ محال أن يقوم الوصف بنفسه, فأهل الجذب يكشف لهم عن كمال ذاته، ثم يردهم إلى شهود صفاته، ثم يردهم إلى التعلق بأسمائه، ثم يردهم إلى شهود آثاره، والسالكون على عكس هذا، فنهاية السالكين بداية المجذوبين لكن لا بمعنى واحد، فربما التقيا في الطريق، هذا في ترقيه وهذا في تدليه.","pg":""}]},{"kid":"h251","jenis":"hikmah","no":251,"ar":"لا يعلم قدر أنوار القلوب والأسرار إلا في غيب الملكوت، كما لا تظهر أنوار …","u":[{"id":"h251","bag":0,"bagn":0,"mt":"لا يعلم قدر أنوار القلوب والأسرار إلا في غيب الملكوت، كما لا تظهر أنوار السماء إلا في شهادة الملك.","pg":""}]},{"kid":"h252","jenis":"hikmah","no":252,"ar":"وجدان ثمرات الطاعات عاجلا وبشائر العاملين بوجود الجزاء عليها آجلا.","u":[{"id":"h252","bag":0,"bagn":0,"mt":"وجدان ثمرات الطاعات عاجلا وبشائر العاملين بوجود الجزاء عليها آجلا.","pg":""}]},{"kid":"h253","jenis":"hikmah","no":253,"ar":"كيف تطلب العوض على عمل هو متصدق به عليك؟ أم كيف تطلب الجزاء على …","u":[{"id":"h253","bag":0,"bagn":0,"mt":"كيف تطلب العوض على عمل هو متصدق به عليك؟ أم كيف تطلب الجزاء على صدق هو مهديه إليك.","pg":""}]},{"kid":"h254","jenis":"hikmah","no":254,"ar":"قوم تسبق أنوارهم أذكارهم، وقوم تسبق أذكارهم أنوارهم، و قوم تتساوى أذكارهم و أنوارهم، …","u":[{"id":"h254","bag":0,"bagn":0,"mt":"قوم تسبق أنوارهم أذكارهم، وقوم تسبق أذكارهم أنوارهم، و قوم تتساوى أذكارهم و أنوارهم، و قوم لا أذكار ولا أنوار نعوذ بالله من ذلك.","pg":""}]},{"kid":"h255","jenis":"hikmah","no":255,"ar":"ذاكر ذكر ليستنير به قلبه فكان ذاكرا، وذاكر استنار قلبه فكان ذاكرا، والذى استوت …","u":[{"id":"h255","bag":0,"bagn":0,"mt":"ذاكر ذكر ليستنير به قلبه فكان ذاكرا، وذاكر استنار قلبه فكان ذاكرا، والذى استوت أذكاره وأنواره فبذكره يهتدى، وبنوره يقتدى.","pg":""}]},{"kid":"h256","jenis":"hikmah","no":256,"ar":"ما كان ظاهر ذكر إلا عن باطن شهود أو فكرة.","u":[{"id":"h256","bag":0,"bagn":0,"mt":"ما كان ظاهر ذكر إلا عن باطن شهود أو فكرة.","pg":""}]},{"kid":"h257","jenis":"hikmah","no":257,"ar":"أشهدك من قبل أن يستشهدك, فنطقت بألوهيته الظواهر، وتحققت بأحديته القلوب والسرائر.","u":[{"id":"h257","bag":0,"bagn":0,"mt":"أشهدك من قبل أن يستشهدك, فنطقت بألوهيته الظواهر، وتحققت بأحديته القلوب والسرائر.","pg":""}]},{"kid":"h258","jenis":"hikmah","no":258,"ar":"أكرمك بكرامات ثلاث: جعلك ذاكرا له ولولا فضله لم تكن أهلا لجريان ذكره عليك، …","u":[{"id":"h258","bag":0,"bagn":0,"mt":"أكرمك بكرامات ثلاث: جعلك ذاكرا له ولولا فضله لم تكن أهلا لجريان ذكره عليك، وجعلك مذكورا به، إذ حقق نسبته لديك وجعلك مذكورا عنده فتمم نعمته عليك.","pg":""}]},{"kid":"h259","jenis":"hikmah","no":259,"ar":"رب عمر اتسعت آماده وقلت أمداده، ورب عمر قليلة آماده كثيرة أمداده.","u":[{"id":"h259","bag":0,"bagn":0,"mt":"رب عمر اتسعت آماده وقلت أمداده، ورب عمر قليلة آماده كثيرة أمداده.","pg":""}]},{"kid":"h260","jenis":"hikmah","no":260,"ar":"من بورك له في عمره أدرك في يسير من الزمن من منن الله تعالى …","u":[{"id":"h260","bag":0,"bagn":0,"mt":"من بورك له في عمره أدرك في يسير من الزمن من منن الله تعالى ما لا يدخل تحت دوائر العبارة، ولا تلحقه الإشارة.","pg":""}]}]},{"bn":14,"jenis":"hikmah","ar":"الحكم 261–264","id":"","sub":"","kh":[{"kid":"h261","jenis":"hikmah","no":261,"ar":"الخذلان كل الخذلان أن تتفرغ من الشواغل، ثم لا تتوجه إليه، وتقل عوائقك، ثم …","u":[{"id":"h261","bag":0,"bagn":0,"mt":"الخذلان كل الخذلان أن تتفرغ من الشواغل، ثم لا تتوجه إليه، وتقل عوائقك، ثم لا ترحل إليه","pg":""}]},{"kid":"h262","jenis":"hikmah","no":262,"ar":"الفكرة سير القلب في ميادين الأغيار.","u":[{"id":"h262","bag":0,"bagn":0,"mt":"الفكرة سير القلب في ميادين الأغيار.","pg":""}]},{"kid":"h263","jenis":"hikmah","no":263,"ar":"الفكرة سراج القلب، فإذا ذهبت فلا إضاءة له.","u":[{"id":"h263","bag":0,"bagn":0,"mt":"الفكرة سراج القلب، فإذا ذهبت فلا إضاءة له.","pg":""}]},{"kid":"h264","jenis":"hikmah","no":264,"ar":"الفكرة فكرتان: فكرة تصديق وإيمان, وفكرة شهود وعيان، فالأولى لأرباب الاعتبار، والثانية لأرباب الشهود …","u":[{"id":"h264","bag":0,"bagn":0,"mt":"الفكرة فكرتان: فكرة تصديق وإيمان, وفكرة شهود وعيان، فالأولى لأرباب الاعتبار، والثانية لأرباب الشهود والاستبصار.","pg":""}]}]},{"bn":15,"jenis":"mukatabat","ar":"الْمُكَاتَبَاتُ","id":"Surat-Surat Ibnu 'Athaillah kepada Saudara-Saudaranya","sub":"","kh":[{"kid":"mk1","jenis":"mukatabat","no":1,"ar":"أما بعد فإن البدايات مجلاة النهايات ، وإن من كانت بالله بدايته كانت إليه …","u":[{"id":"mk1","bag":0,"bagn":0,"mt":"أما بعد فإن البدايات مجلاة النهايات ، وإن من كانت بالله بدايته كانت إليه نهايته والمشتغل به هو الذي أحببته وسارعت إليه والمشتغل عنه هو المؤثر عليه فإن من أيقن أن الله يطلبه صدق الطلب إليه ومن علم أن الأمور بيد الله انجمع بالتوكل عليه وأنه لا بد لبناء هذا الوجود أن تنهدم دعائم وأن تسلب كرائمه فالعاقل من كان بما هو أبقى منه هو يفنى قد أشرق نوره وظهرت تباشيره فصرف عن هذه للدار مغضيا وأعرض موليا ؛ فلم يتخذها وطنا ولا جعلها سكنا بل أنهض الهمة فيها إلى الله وصار فيها مستعينا به في القدوم عليه ؛ فما زالت مطية عزمه لا يقر قرارها دائما تسيارها إلى أن أناخت بحضرة القدس وبساط الأنس محل المفاتحة والمواجهة والمجالسة والمحادثة والمشاهدة والمطالعة فصارت الحضرة معشش قلوبهم ، إليها يأوون وفيها يسكنون ، قال نزلوا إلى سماء الحقوق أو أرض الحظوظ فبالإذن والتمكين والرسوخ في اليقين ؛ فلم ينزلوا إلى الحقوق بسوء الأدب والغفلة ولا إلى الحظوظ بالشهوة والمتعة ؛ بل دخلوا في ذلك بالله ولله من الله وإلى الله ؛ وقل رب أدخلني مدخل صدق وأخرجني مخرج صدق ليكون نظري إلى حولك وقوتك إذا أدخلتني واستسلامي وانقيادي إليك إذا أخرجتني واجعل لي من لدنك إن كانت عين القلب تنظر إلى أن الله واحد في منته فالشريعة تقتضي أنه لابد من شكر خليقته ؛ وإن الناس في ذلك من رب العالمين أما اعتقادا نشركه جلى وأما اعتقادا نشركه جلى وأما استنادا لشركة خفي وصاحب حقيقة غاب عن الجنود بشهود الملك الحق وفنى عن الأسباب بشهود مسبب فهذا عبد مواجه بالحقيقية ظاهر عليه سناها سالك للطريقة قد استولى على مداها غير أنه غريق الأنوار ومطموس الآثار قد غلب سكره على صحوه وجمعه على فرقه وفناءه على بقائه وغيبته على حضوره وأكمل منه عبد شرب فازداد حضورا فلا جمعه يحبه عن فرقه ولا فرقه يحجبه عن جمعه ولا فناؤه عن بقائه يصده ولا بقاؤه يصده عن فنائه يعطى كل ذي قسط قسطه ويوفي كل ذي حق حقه وقد قال أبو بكر الصديق - رضي الله عنه - لعائشة - رضي الله عنها - لما نزلت براءتها من الإفك على لسان رسول الله - صلى الله عليه وسلم - يا عائشة اشكري رسول الله - صلى الله عليه وسلم - ؛ فقالت : والله لا أشكر إلا الله دلها أبو بكر على المقام الأكمل مقام البقاء المقتضى لإثبات الآثار وقد قال الله - تعالى - أن أشكر لي ولو ديك وقال صلوات الله وسلامه عليه لا يشكر الله من لا يشكر الناس وكانت هي في ذلك الوقت مصطلمة عن شاهدها غائبة عن الآثار فلم يشهد إلا الواحد القهار","pg":""}]},{"kid":"mk2","jenis":"mukatabat","no":2,"ar":"وقال رضي الله عنه لما سئل عن قوله صلوات الله وسلامه عليه وجعلت قرة …","u":[{"id":"mk2","bag":0,"bagn":0,"mt":"وقال رضي الله عنه لما سئل عن قوله صلوات الله وسلامه عليه وجعلت قرة عيني في الصلاة هل ذلك خاص به أم أمر لغيره منه مشرب ونصيب فأجاب أن ) قرة العين بالشهود على قدر المعرفة بالشهود فالرسول - صلى الله عليه وسلم - ليس معرفة كمعرفته وليس قرة عين كقرة عينه وإنما قلنا أن قرة عينه في صلاته بشهوده جلال مشهوده لأنه قد أشار إلى ذلك بقوله في الصلاة ولم يقل بالصلاة إذ هو صلوات الله وسلامه عليه لا تقر عينه لا تقر عينه بغير ربه وكيف هو يدل على هذا المقام ويأمر به من سواه بقوله أن أعبد الله كأنك تراه ومحال أن يراه ويشهد معه سواه فإن قال سبحانه قل بقضل الله وبرحمته فبذلك فليفرحوا الآية فاعلم أن الآية قد أومأت إلى الجواب لمن تدبر سر الخطاب إذ قال فبذلك فليفرحوا ما قال قبذلك فافرح يا محمد قل لهم فليفرحوا بالإحسان والتفضل وليكن فرحك أنت المتفضل كما قال في الآية الأخرى قال الله ثم ذرهم في خوضهم يلعبون الناس في ورود المنن على ثلاثة أقسام فرح بالمنن لا من حيث مهديها ومنشئها ولكن بوجود متعة فيها فهذا من الغافلين يصدق عليه قوله تعالى قل بفضل الله وبرحمته فهذا فليفرحوا هو خير مما يجمعون وفرح بالله ما شغله من المنن ظاهر متعتها ولا باطن منتها بل شغله النظر إلى الله عما سواه والجمع عليه فلا يشهد إلا إياه يصدق عليه قوله تعالى قل الله ثم ذرهم في خوضهم يلعبون وقد أوحى الله تعالى إلى داود عليه السلام يا داود قل للصديقين بي فليفرحوا بي فليفرحوا بذكرى فليتنعموا والله تعالى يجعل فرحنا وإياكم به والرضى منه وأن يجعلنا من أهل الفهم عنه وأن يجعلنا من الغافلين وأن يسلك بنا مسلك المتقين بمنه وكرمه","pg":""}]}]},{"bn":16,"jenis":"munajat","ar":"الْمُنَاجَاةُ","id":"Munajat Ibnu 'Athaillah","sub":"","kh":[{"kid":"mj1","jenis":"munajat","no":1,"ar":"إلهي أنا الفقير في غناي فكيف لا أكون فقيرا في فقري","u":[{"id":"mj1","bag":0,"bagn":0,"mt":"إلهي أنا الفقير في غناي فكيف لا أكون فقيرا في فقري","pg":""}]},{"kid":"mj2","jenis":"munajat","no":2,"ar":"إلهي أنا الجاهل في علمي فكيف لا أكون جهولا في جهلي","u":[{"id":"mj2","bag":0,"bagn":0,"mt":"إلهي أنا الجاهل في علمي فكيف لا أكون جهولا في جهلي","pg":""}]},{"kid":"mj3","jenis":"munajat","no":3,"ar":"إلهي أن اختلاف تدبيرك وسرعة حلول مقاديرك منعا عبادك العارفين بك عن السكون إلى …","u":[{"id":"mj3","bag":0,"bagn":0,"mt":"إلهي أن اختلاف تدبيرك وسرعة حلول مقاديرك منعا عبادك العارفين بك عن السكون إلى عطاء واليأس منك في بلاء","pg":""}]},{"kid":"mj4","jenis":"munajat","no":4,"ar":"إلهي مني اختلاف تدبيرك وسرعة حلول مقاديرك منعا عبادك العارفين بك عن السكون إلى …","u":[{"id":"mj4","bag":0,"bagn":0,"mt":"إلهي مني اختلاف تدبيرك وسرعة حلول مقاديرك منعا عبادك العارفين بك عن السكون إلى عطاء واليأس منك في بلاء","pg":""}]},{"kid":"mj5","jenis":"munajat","no":5,"ar":"إلهي مني ما يليق بلؤمي ومنك ما يليق بكرمك","u":[{"id":"mj5","bag":0,"bagn":0,"mt":"إلهي مني ما يليق بلؤمي ومنك ما يليق بكرمك","pg":""}]},{"kid":"mj6","jenis":"munajat","no":6,"ar":"إلهي وصفت نفسك باللطف والرأفة بي قبل وجود ضعفي أفتمعني منها بعدم وجود ضعفي","u":[{"id":"mj6","bag":0,"bagn":0,"mt":"إلهي وصفت نفسك باللطف والرأفة بي قبل وجود ضعفي أفتمعني منها بعدم وجود ضعفي","pg":""}]},{"kid":"mj7","jenis":"munajat","no":7,"ar":"إلهي أن ظهرت المحاسن مني فبفضلك ولك المنة علي وأن ظهرت المساوئ مني فبعدلك …","u":[{"id":"mj7","bag":0,"bagn":0,"mt":"إلهي أن ظهرت المحاسن مني فبفضلك ولك المنة علي وأن ظهرت المساوئ مني فبعدلك ولك الحجة على","pg":""}]},{"kid":"mj8","jenis":"munajat","no":8,"ar":"إلهي كيف تكلمني إلى نفسي وقد توكلت لي وكيف أضام الناصر لي أم كيف …","u":[{"id":"mj8","bag":0,"bagn":0,"mt":"إلهي كيف تكلمني إلى نفسي وقد توكلت لي وكيف أضام الناصر لي أم كيف أخيب وأنت الحفي بي ها أنا أتوسل إليك بفقري إليك وكيف أتوسل إليك بما هو محال أن يصل إليك أم كيف أشكوا إليك حالي وهو لا يخفي عليك أم كيف أترجم لك بمقالي إليك","pg":""}]},{"kid":"mj9","jenis":"munajat","no":9,"ar":"إلهي وهو منك برز إليك أم كيف تخيب آمالي وهي قد وفدت إليك أم …","u":[{"id":"mj9","bag":0,"bagn":0,"mt":"إلهي وهو منك برز إليك أم كيف تخيب آمالي وهي قد وفدت إليك أم كيف لا تحسن أحوالي وبك قامت إليك","pg":""}]},{"kid":"mj10","jenis":"munajat","no":10,"ar":"إلهي ما ألطفك بي مع عظيم جهلي وما أرحمك بي مع قبيح فعلي","u":[{"id":"mj10","bag":0,"bagn":0,"mt":"إلهي ما ألطفك بي مع عظيم جهلي وما أرحمك بي مع قبيح فعلي","pg":""}]},{"kid":"mj11","jenis":"munajat","no":11,"ar":"إلهي ما أقربك مني وما أبعدني عنك","u":[{"id":"mj11","bag":0,"bagn":0,"mt":"إلهي ما أقربك مني وما أبعدني عنك","pg":""}]},{"kid":"mj12","jenis":"munajat","no":12,"ar":"إلهي ما أرأفك بي فما الذي يحجبني عنك","u":[{"id":"mj12","bag":0,"bagn":0,"mt":"إلهي ما أرأفك بي فما الذي يحجبني عنك","pg":""}]},{"kid":"mj13","jenis":"munajat","no":13,"ar":"إلهي قد علمت باختلاف الآثار وتنقلات الأطوار أن مرادك مني أن في كل شيء …","u":[{"id":"mj13","bag":0,"bagn":0,"mt":"إلهي قد علمت باختلاف الآثار وتنقلات الأطوار أن مرادك مني أن في كل شيء حتى لا أجهلك في شيء مني","pg":""}]},{"kid":"mj14","jenis":"munajat","no":14,"ar":"إلهي كلما أخرسني لؤمي أنطقتني كرمك وكلما آيستني أوصافي أطمعتني منتك","u":[{"id":"mj14","bag":0,"bagn":0,"mt":"إلهي كلما أخرسني لؤمي أنطقتني كرمك وكلما آيستني أوصافي أطمعتني منتك","pg":""}]},{"kid":"mj15","jenis":"munajat","no":15,"ar":"إلهي من كانت محاسنه مساوي فكيف لا تكون مساويه مساوي ومن كانت حقائقه دعاوي …","u":[{"id":"mj15","bag":0,"bagn":0,"mt":"إلهي من كانت محاسنه مساوي فكيف لا تكون مساويه مساوي ومن كانت حقائقه دعاوي فكيف لا تكن دعاويه دعاوي","pg":""}]},{"kid":"mj16","jenis":"munajat","no":16,"ar":"إلهي حكمك النافذ ومشيئتك القاهرة لم يتركا لذي مقال مقالا ولا لذي حال حالا","u":[{"id":"mj16","bag":0,"bagn":0,"mt":"إلهي حكمك النافذ ومشيئتك القاهرة لم يتركا لذي مقال مقالا ولا لذي حال حالا","pg":""}]},{"kid":"mj17","jenis":"munajat","no":17,"ar":"إلهي كم من طاعة بنيتها وحالة شيدتها هدي اعتمادي عليها عدلك بل أقالني منها …","u":[{"id":"mj17","bag":0,"bagn":0,"mt":"إلهي كم من طاعة بنيتها وحالة شيدتها هدي اعتمادي عليها عدلك بل أقالني منها فضلك","pg":""}]},{"kid":"mj18","jenis":"munajat","no":18,"ar":"إلهي أنت تعلم وأن لم تدم الطاعة مني فعلا جزما فقد دامت محبة وعزما","u":[{"id":"mj18","bag":0,"bagn":0,"mt":"إلهي أنت تعلم وأن لم تدم الطاعة مني فعلا جزما فقد دامت محبة وعزما","pg":""}]},{"kid":"mj19","jenis":"munajat","no":19,"ar":"إلهي كيف أعزم أنت القاهر وكيف لا أعزم وأنت الآمر","u":[{"id":"mj19","bag":0,"bagn":0,"mt":"إلهي كيف أعزم أنت القاهر وكيف لا أعزم وأنت الآمر","pg":""}]},{"kid":"mj20","jenis":"munajat","no":20,"ar":"إلهي ترددي في الآثار يوجب بعد المزار فاجمعني عليك بخدمة توصلني إليك","u":[{"id":"mj20","bag":0,"bagn":0,"mt":"إلهي ترددي في الآثار يوجب بعد المزار فاجمعني عليك بخدمة توصلني إليك","pg":""}]},{"kid":"mj21","jenis":"munajat","no":21,"ar":"إلهي كيف يستدل عليك بما هو في وجوه مفتقر إليك أيكون لغيرك من الظهور …","u":[{"id":"mj21","bag":0,"bagn":0,"mt":"إلهي كيف يستدل عليك بما هو في وجوه مفتقر إليك أيكون لغيرك من الظهور ما ليس لك حتى يكون هو المظهر لك من رغبت حتى تحتاج إلى دليل يدل عليك ومتى بعدت تكون دعاويه دعاوي","pg":""}]},{"kid":"mj22","jenis":"munajat","no":22,"ar":"إلهي كيف إليك","u":[{"id":"mj22","bag":0,"bagn":0,"mt":"إلهي كيف إليك","pg":""}]},{"kid":"mj23","jenis":"munajat","no":23,"ar":"إلهي كيف يستدل عليك بما هو في وجوده مفتقر إليك أيكون لغيرك من الظهور …","u":[{"id":"mj23","bag":0,"bagn":0,"mt":"إلهي كيف يستدل عليك بما هو في وجوده مفتقر إليك أيكون لغيرك من الظهور ما ليس لك حتى يكون هو المظهر لك متى غبت حتى تحتاج إلى دليل يدل عليك ومتى بعدت تكون الآثار هي التي توصل إليك عميت عين لا تراك عليها رقيبا وخسرت صفقة عبد لم يجعل له من حبك نصيبا","pg":""}]},{"kid":"mj24","jenis":"munajat","no":24,"ar":"إلهي أمرت بالرجوع إلى الآثار فأرجعني إليها بكسوة الأنوار وهداية الاستبصار حتى أرجع إليك …","u":[{"id":"mj24","bag":0,"bagn":0,"mt":"إلهي أمرت بالرجوع إلى الآثار فأرجعني إليها بكسوة الأنوار وهداية الاستبصار حتى أرجع إليك منها كما دخلت إليك منها مصون السر عن النظر إليها ومرفوع الهمة عن الإعتماد عليها أنك على كل شيء قدير","pg":""}]},{"kid":"mj25","jenis":"munajat","no":25,"ar":"إلهي هذا ذلي ظاهر بين يديك . وهذا حالي لا يخفي عليك منك أطلب …","u":[{"id":"mj25","bag":0,"bagn":0,"mt":"إلهي هذا ذلي ظاهر بين يديك . وهذا حالي لا يخفي عليك منك أطلب الوصول إليك وبك أستدل عليك فاهدني بنورك إليك وأقلني بصدق العبودية من يديك","pg":""}]},{"kid":"mj26","jenis":"munajat","no":26,"ar":"إلهي علمني من علمك المخزون وصني بسر اسمك المصون","u":[{"id":"mj26","bag":0,"bagn":0,"mt":"إلهي علمني من علمك المخزون وصني بسر اسمك المصون","pg":""}]},{"kid":"mj27","jenis":"munajat","no":27,"ar":"إلهي حققني بحقائق أهل القرب واسلك بي مسالك أهل الجذب","u":[{"id":"mj27","bag":0,"bagn":0,"mt":"إلهي حققني بحقائق أهل القرب واسلك بي مسالك أهل الجذب","pg":""}]},{"kid":"mj28","jenis":"munajat","no":28,"ar":"إلهي اغنني بتدبيرك عن تدبيري وباختيارك لي عن اختياري وأوقفني على مراكز اضطراري","u":[{"id":"mj28","bag":0,"bagn":0,"mt":"إلهي اغنني بتدبيرك عن تدبيري وباختيارك لي عن اختياري وأوقفني على مراكز اضطراري","pg":""}]},{"kid":"mj29","jenis":"munajat","no":29,"ar":"إلهي من ذل نفسي . وطهرني من شكي وشركي قبل حلول رمسيء . بك …","u":[{"id":"mj29","bag":0,"bagn":0,"mt":"إلهي من ذل نفسي . وطهرني من شكي وشركي قبل حلول رمسيء . بك انتصر وأوقفتني على مراكز اضطراري","pg":""}]},{"kid":"mj30","jenis":"munajat","no":30,"ar":"إلهي أخرجني من ذل نفسي . وطهرني من شكي وشركي قبل حلول رمسئ . …","u":[{"id":"mj30","bag":0,"bagn":0,"mt":"إلهي أخرجني من ذل نفسي . وطهرني من شكي وشركي قبل حلول رمسئ . بك انتصر فانصرني وعليك أتوكل فلا تكلني وإياك أسأل فلا تخيبني وفي فضلك أرغب فلا تحرمني ولجنابك أنتسب فلا تبعدني وببابك أقف فلا تطردني","pg":""}]},{"kid":"mj31","jenis":"munajat","no":31,"ar":"إلهي تقدس رضاك أن تكون له علة منك فكيف تكون له علة مني أنت …","u":[{"id":"mj31","bag":0,"bagn":0,"mt":"إلهي تقدس رضاك أن تكون له علة منك فكيف تكون له علة مني أنت الغني بذاتك عن أن يصل أقف فلا تطردني","pg":""}]},{"kid":"mj32","jenis":"munajat","no":32,"ar":"إلهي تقدس رضاك أن تكون له علة منك فكيف تكون له علة مني أنت …","u":[{"id":"mj32","bag":0,"bagn":0,"mt":"إلهي تقدس رضاك أن تكون له علة منك فكيف تكون له علة مني أنت الغني بذاتك عن أن يصل أقف فلا تطردني","pg":""}]},{"kid":"mj33","jenis":"munajat","no":33,"ar":"إلهي تقدس رضاك أن تكون له علة منك فكيف تكون له علة مني أنت …","u":[{"id":"mj33","bag":0,"bagn":0,"mt":"إلهي تقدس رضاك أن تكون له علة منك فكيف تكون له علة مني أنت الغني بذاتك عن أن يصل إليك النفع فكيف لا تكون غنيا عني ،","pg":""}]},{"kid":"mj34","jenis":"munajat","no":34,"ar":"إلهي أن القضا والقدر غلبني وأن الهوى بوثائق الشهرة أسرثي فكن أنت النصير النصير …","u":[{"id":"mj34","bag":0,"bagn":0,"mt":"إلهي أن القضا والقدر غلبني وأن الهوى بوثائق الشهرة أسرثي فكن أنت النصير النصير لي حتى تنصرني وتنصر بي ، وأغنني بفضلك حتى استغنى بك عن طلبي ، أنت الذي أشرقت الأنوار في قلوب أوليائك حتى عرفوك ووحدك وأنت الذي أزلت الأغيار من قلوب أحبابك حتى لم يحبوا سواك ولم يلجؤا إلى غيرك أنت المؤنس لهم حيث أوحشتهم العوالم وأنت الذي هديتهم حتى استبانت المعالم ماذا وجد من فقدك وما الذي فقد من وجدك لقد خاب من رضي دونك بدلا ولقد خسر من بغى عنك متحولا","pg":""}]},{"kid":"mj35","jenis":"munajat","no":35,"ar":"إلهي كيف يرجى سواك وأنت ما قطعت الإحسان وكيف يطلب من غير وأنت ما …","u":[{"id":"mj35","bag":0,"bagn":0,"mt":"إلهي كيف يرجى سواك وأنت ما قطعت الإحسان وكيف يطلب من غير وأنت ما بدلت عادة الامتنان يا من أذاق أحباءه حلاوة مؤانسة فقاموا بين يديه متملقين ويا من أليس أولياؤه ملابس هيبته فقاموا بعزته مستعزين أنت الذاكر من قبل الذاكرين وأنت البادئ بالإحسان من قبل اطلبني برحمتك حتى أصل إليك واجذبني بمننك حتى أقبل عليك","pg":""}]},{"kid":"mj36","jenis":"munajat","no":36,"ar":"إلهي أن رجائي لا ينقطع عنك وأن عصيتك كما أن خوفي لا يزايلني وأن …","u":[{"id":"mj36","bag":0,"bagn":0,"mt":"إلهي أن رجائي لا ينقطع عنك وأن عصيتك كما أن خوفي لا يزايلني وأن أطعتك","pg":""}]},{"kid":"mj37","jenis":"munajat","no":37,"ar":"إلهي قد دفعتني العوالم إليك وقد أوقفني علمي بكرمك عليك","u":[{"id":"mj37","bag":0,"bagn":0,"mt":"إلهي قد دفعتني العوالم إليك وقد أوقفني علمي بكرمك عليك","pg":""}]},{"kid":"mj38","jenis":"munajat","no":38,"ar":"إلهي كيف أخيب وأنت أملي ، أم كيف أهان وعليك متكلي","u":[{"id":"mj38","bag":0,"bagn":0,"mt":"إلهي كيف أخيب وأنت أملي ، أم كيف أهان وعليك متكلي","pg":""}]},{"kid":"mj39","jenis":"munajat","no":39,"ar":"إلهي كيف استعز وأنت في الذلة اركزتني أم كيف استعز وإليك نسبتني أم كيف …","u":[{"id":"mj39","bag":0,"bagn":0,"mt":"إلهي كيف استعز وأنت في الذلة اركزتني أم كيف استعز وإليك نسبتني أم كيف لا أفتقر وأنت الذي في الفقر أقمتني أم كيف افتقر الذي بجودك أغنيتني أنت الذي لا إله غيرك تعرفت لكل شيء فما جهلك شيء وأنت الذي تعرفت إلى في كل شيء فرأيتك ظاهرا في كل شيء فأنت الظاهر لكل شيء يا من استوى برحمانيته على عرشه فصار العرش غيبا في رحمانيته كما صارت العوالم غيبا في عرشه محقت الآثار بالآثار ومحوت الأغيار بمحيطات أفلاك الأنوار يا من أحتجب في سرادقات عزه عن أن تدركه الأبصار يا من تجلى بكمال بهائه فتحققت عظمته الأسرار كيف تخفي وأنت الرقيب الحاضر والله الموفق ؟","pg":""}]}]}];
+const BUKU={};
+const TOKOH={};
+const AYAT={};
+(function(){
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+const SK='hikam-';
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const JN={hikmah:'Hikmah',mukatabat:'Mukatabat',munajat:'Munajat',muqaddimah:'Muqaddimah',penutup:'Penutup'};
+const prosa=k=>k.jenis==='muqaddimah'||k.jenis==='penutup';
+const LBL=(u,k)=>prosa(k)?JN[k.jenis]+' asy-Syarqawi '+u.id.slice(1):JN[k.jenis]+' '+k.no+(u.bagn?` (${u.bag}/${u.bagn})`:'');
+const SL=(u,k)=>prosa(k)?u.id.toUpperCase():(k.jenis==='hikmah'?'':k.jenis==='mukatabat'?'K':'M')+k.no+(u.bagn?'·'+u.bag:'');
+const BABN=b=>b.jenis==='hikmah'?'Bab '+b.bn:(b.id||JN[b.jenis]);
+
+// ---------- daftar navigasi ----------
+const UNITS=[],KEYIDX={},KNO={};
+if(BUKU&&BUKU.pengantar){KEYIDX['pengantar']=UNITS.length;UNITS.push({t:'pengantar',key:'pengantar'});}
+BAB.forEach((b,bi)=>{
+  KEYIDX['b'+b.bn]=UNITS.length;UNITS.push({t:'b',bi,key:'b'+b.bn});
+  b.kh.forEach((k,ki)=>k.u.forEach((u,ui)=>{
+    KEYIDX[u.id]=UNITS.length;
+    if(k.jenis==='hikmah'&&!(k.no in KNO))KNO[k.no]=UNITS.length;
+    UNITS.push({t:'u',bi,ki,ui,key:u.id});
+  }));
+});
+
+// ---------- tema & huruf ----------
+let scale=parseFloat(store.get(SK+'fs')||'1');if(isNaN(scale)||scale<.8||scale>1.4)scale=1;
+const applyFS=()=>{document.documentElement.style.setProperty('--scale',scale.toFixed(2));store.set(SK+'fs',scale.toFixed(2));};
+applyFS();
+$('fsUp').onclick=()=>{scale=Math.min(1.35,scale+.08);applyFS();};
+$('fsDown').onclick=()=>{scale=Math.max(.84,scale-.08);applyFS();};
+const theme=store.get(SK+'theme');if(theme)document.documentElement.dataset.theme=theme;
+$('themeBtn').onclick=()=>{
+  const c=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const n=c==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set(SK+'theme',n);
+};
+
+// ---------- mode & filter ----------
+const FILTERS=[['ar','Teks Arab'],['tr','Terjemah'],['ik','Inti Hikmah'],['mf','Kosakata'],['sy','Syarah asy-Syarqawi'],['ex','Penjelasan'],['dl','Dalil'],['kr','Catatan Kritis'],['nt','Miskonsepsi'],['am','Pelajaran & Amalan'],['mh','Muhasabah']];
+const MODES=[['lengkap','Lengkap',FILTERS.map(f=>f[0])],['matan','Matan & Syarah',['ar','tr','sy']],['amal','Inti & Amalan',['tr','ik','am','mh']]];
+let active=new Set(JSON.parse(store.get(SK+'flt')||'null')||FILTERS.map(f=>f[0]));
+const fltEl=$('filters'),modEl=$('modes');
+function applyFilters(){
+  FILTERS.forEach(([k])=>document.body.classList.toggle('hide-'+k,!active.has(k)));
+  fltEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',active.has(c.dataset.f)));
+  store.set(SK+'flt',JSON.stringify([...active]));
+  if(typeof syncMttrHead==='function')syncMttrHead();
+  modEl.querySelectorAll('.chip').forEach(c=>{const m=MODES.find(x=>x[0]===c.dataset.m);c.setAttribute('aria-pressed',m&&m[2].length===active.size&&m[2].every(x=>active.has(x)));});
+}
+MODES.forEach(([id,l,list])=>{const b=document.createElement('button');b.className='chip';b.dataset.m=id;b.textContent=l;b.onclick=()=>{active=new Set(list);applyFilters();};modEl.appendChild(b);});
+FILTERS.forEach(([id,l])=>{const b=document.createElement('button');b.className='chip';b.dataset.f=id;b.textContent=l;b.onclick=()=>{active.has(id)?active.delete(id):active.add(id);applyFilters();};fltEl.appendChild(b);});
+applyFilters();
+
+// ---------- daftar isi ----------
+const toc=$('toc'),hitsEl=$('hits');
+let th='';
+if(BUKU&&BUKU.pengantar)th+=`<div class="kgroup"><div class="khead"><a href="#pengantar" data-key="pengantar"><span class="kar" lang="ar">تقديم الكتاب</span><span class="kid">Pengantar, Biografi &amp; Istilah</span></a></div></div>`;
+BAB.forEach(b=>{
+  const nk=b.kh.filter(k=>!prosa(k)).length,nu=b.kh.reduce((a,k)=>a+k.u.length,0);
+  const li=b.kh.map(k=>k.u.map(u=>`<li><a href="#${u.id}" data-key="${u.id}"><span class="sl">${SL(u,k)}</span><span>${esc(u.title||k.ar)}</span></a></li>`).join('')).join('');
+  th+=`<div class="kgroup" id="kg${b.bn}"><div class="khead"><a href="#b${b.bn}" data-key="b${b.bn}"><span class="kar" lang="ar">${esc(b.ar)}</span><span class="kid">${b.jenis==='hikmah'?'Bab '+b.bn+(b.id?' · '+esc(b.id):''):esc(b.id||JN[b.jenis])}</span><span class="kn">${nk?nk+' '+JN[b.jenis].toLowerCase()+' · ':''}${nu} bahasan</span></a><button class="ktog" aria-label="Buka-tutup" data-b="${b.bn}">${chev}</button></div><ul class="slist">${li}</ul></div>`;
+});
+hitsEl.insertAdjacentHTML('afterend',th);
+toc.addEventListener('click',e=>{
+  const bt=e.target.closest('.ktog');if(bt){$('kg'+bt.dataset.b).classList.toggle('open');return;}
+  const a=e.target.closest('a[data-key]');if(a){e.preventDefault();go(KEYIDX[a.dataset.key]);closeNav();}
+});
+
+// ---------- helper ----------
+const part=(cls,h,body,hid)=>`<section class="part ${cls}"><h2 class="part-h"${hid?` id="${hid}"`:''}>${h}</h2>${body}</section>`;
+function syncMttrHead(){const mh=$('mttrHead');if(!mh)return;const a=active.has('ar'),t=active.has('tr');mh.textContent=(a&&t)?'Matan dan Terjemah':(a?'Matan':'Terjemah');}
+const pr=(cls,h,body,extra)=>body?part(cls,h,`<div class="prose ${extra||''}">${body}</div>`):'';
+function unitName(x){
+  if(!x)return'';
+  if(x.t==='pengantar')return'Pengantar';
+  if(x.t==='b'){const b=BAB[x.bi];return b.jenis==='hikmah'?'Bab '+b.bn+(b.id?' · '+b.id:''):(b.id||JN[b.jenis]);}
+  const k=BAB[x.bi].kh[x.ki],u=k.u[x.ui];
+  return LBL(u,k)+(u.title?' · '+u.title:'');
+}
+
+// ---------- render ----------
+let cur=0;const view=$('view');
+function render(i,push){
+  if(i<0||i>=UNITS.length)return;
+  cur=i;const x=UNITS[i];let h='',crumb='';
+  if(x.t==='pengantar'){
+    h=`<article class="page"><p class="eyebrow">Pengantar Kitab</p><p class="ttl-ar" lang="ar">الْحِكَمُ الْعَطَائِيَّةُ بِشَرْحِ الشَّرْقَاوِيِّ</p><h1 class="ttl">Syarah al-Hikam</h1>`+
+      pr('','Pengantar Kitab',BUKU.pengantar)+pr('','Biografi Ibnu \'Athaillah as-Sakandari',BUKU.biografi)+pr('','Biografi Pensyarah: asy-Syarqawi',BUKU.syarih)+
+      pr('','Syarah-Syarah al-Hikam yang Dirujuk',BUKU.rujukan)+
+      pr('','Cara Membaca &amp; Sikap terhadap Isi Kitab',BUKU.metode)+pr('','Kamus Istilah Tasawuf',BUKU.istilah)+pr('','Peta Kitab',BUKU.peta)+`</article>`;
+    crumb='<b>Pengantar</b>';
+  }else if(x.t==='b'){
+    const b=BAB[x.bi];
+    const list=b.kh.map(k=>{
+      const u0=k.u[0];
+      return `<li><a href="#${u0.id}" data-key="${u0.id}"><span class="kno">${prosa(k)?'·':k.no}</span><span class="ktx"><span class="ktt">${esc(u0.title||k.ar)}</span><span class="kar2" lang="ar">${esc(k.ar)}</span></span><span class="kbg">${k.u.length>1?k.u.length+' bagian':''}</span></a></li>`;
+    }).join('');
+    h=`<article class="page"><p class="eyebrow">${esc(BABN(b))}</p><p class="ttl-ar" lang="ar">${esc(b.ar)}</p>${b.sub?`<p class="ttl-sub" lang="ar">${esc(b.sub)}</p>`:''}<h1 class="ttl">${esc(b.id||BABN(b))}</h1>`+
+      pr('','Pengantar Bab',b.intro)+
+      part('',prosa({jenis:b.jenis})?'Bagian':`Daftar ${JN[b.jenis]} (${b.kh.length})`,`<ul class="khl">${list}</ul>`)+
+      pr('','Pelajaran Bab',b.ks)+`</article>`;
+    crumb=`<b>${esc(BABN(b))}</b>${b.jenis==='hikmah'&&b.id?' · '+esc(b.id):''}`;
+  }else{
+    const b=BAB[x.bi],k=b.kh[x.ki],u=k.u[x.ui],u0=k.u[0];
+    const bag=k.u.length>1?`<nav class="bagnav" aria-label="Bagian">${k.u.map(v=>`<a href="#${v.id}" data-key="${v.id}" class="${v.id===u.id?'cur':''}">Bagian ${v.bag||v.id.slice(1)}</a>`).join('')}</nav>`:'';
+    const meta=`<div class="meta">${u.bagn?`<span class="b-bag">Bagian ${u.bag} dari ${u.bagn}</span>`:''}${u.pg?`<span class="b-pg">hlm. ${esc(u.pg)}</span>`:''}</div>`;
+    const pairs=(L,cls)=>`<div class="pairs ${cls}">${L.map(p=>`<div class="pair"><div class="pair-ar matan" lang="ar" dir="rtl"><p>${p.ar}</p></div><div class="pair-tr prose tr"><p>${p.id}</p></div></div>`).join('')}</div>`;
+    const kxn=f=>{const L=(u.kx||[]).filter(e=>e[2]===f);return L.length?`<div class="kx-note"><b>Koreksi salah cetak</b>${L.map(e=>`<span class="kx"><bdi lang="ar">${esc(e[1])}</bdi><small>tercetak <bdi lang="ar">${esc(e[0])}</bdi></small></span>`).join('')}</div>`:'';};
+    let mt='';
+    if(!prosa(k)){
+      if(u.pm&&u.pm.length)mt=part('p-mttr','Matan dan Terjemah',pairs(u.pm,'hkm')+kxn('mt'),'mttrHead');
+      else if(u!==u0&&u0.pm&&u0.pm.length)mt=part('p-mttr p-ingat',`Matan ${JN[k.jenis]} ${k.no}`,`<a class="ingat" href="#${u0.id}" data-key="${u0.id}"><span class="ingat-ar" lang="ar" dir="rtl">${u0.pm.map(p=>p.ar).join(' ')}</span><span class="ingat-tr">${u0.pm.map(p=>p.id).join(' ')}</span></a>`);
+      else if(u.mt||u0.mt)mt=part('p-ar','Matan',`<p class="belum">Bahasan ini belum ditulis; berikut matannya.</p><div class="matan hkm-raw"><p lang="ar" dir="rtl">${esc(u.mt||u0.mt)}</p></div>`);
+    }
+    let sy='';
+    if(u.ps&&u.ps.length)sy=part('p-sy',prosa(k)?`${JN[k.jenis]} asy-Syarqawi`:'Syarah asy-Syarqawi',pairs(u.ps,'syr')+kxn('sy'));
+    else if(u.sy)sy=part('p-sy','Syarah asy-Syarqawi',`<p class="belum">Terjemah syarah bagian ini belum ditulis; berikut teks Arabnya.</p><div class="matan syr-raw">${u.sy.split('\n').map(p=>`<p lang="ar" dir="rtl">${esc(p)}</p>`).join('')}</div>`);
+    const ey=prosa(k)?esc(b.id||JN[k.jenis]):`${esc(BABN(b))} · ${JN[k.jenis]} ${k.no}`;
+    h=`<article class="page"><p class="eyebrow">${ey}</p><h1 class="ttl">${esc(u.title||LBL(u,k))}</h1>`+meta+bag+
+      mt+
+      (u.ik?part('p-ik','Inti Hikmah',`<div class="prose ik">${u.ik}</div>`):'')+
+      (u.mf?part('p-mf','Kosakata',`<details class="mfd"><summary><span>Kosakata penting</span><small>${u.mfn||''} lafaz</small></summary><div class="tbl mft">${u.mf}</div></details>`):'')+
+      sy+
+      pr('p-ex','Penjelasan',u.ex)+
+      pr('p-dl','Dalil dari Al-Qur\'an dan Sunnah',u.dl)+
+      pr('p-kr','Catatan Kritis',u.kr)+
+      (u.nt?part('p-nt','Miskonsepsi &amp; Pelurusannya',`<div class="notes prose">${u.nt}</div>`):'')+
+      pr('p-am','Pelajaran &amp; Amalan',u.am)+
+      (u.mh?part('p-mh','Muhasabah Diri',`<div class="prose">${u.mh}<p class="mhs-n" id="mhsN"></p></div>`):'')+
+      `</article>`;
+    crumb=`<b>${esc(BABN(b))}</b> · ${esc(LBL(u,k))}`;
+  }
+  view.innerHTML=h;$('crumb').innerHTML=crumb;syncMttrHead();
+  view.querySelectorAll('a[data-key]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(KEYIDX[a.dataset.key]);}));
+  view.querySelectorAll('b.tkh').forEach(el=>el.addEventListener('click',()=>{
+    const info=TOKOH[el.dataset.t];if(!info)return;
+    $('tkDlgTitle').textContent=el.dataset.t;$('tkDlgW').textContent=info.w||'';$('tkDlgAr').textContent=info.ar||'';
+    $('tkDlgK').innerHTML=`<p>${esc(info.ket||'')}</p>`+(info.kt?`<p class="tk-kt">${esc(info.kt)}</p>`:'');$('tkDlg').showModal();
+  }));
+  view.querySelectorAll('span.ay[data-r]').forEach(el=>{
+    const info=AYAT[el.dataset.r];if(!info)return;
+    el.title=`${info[0]} — “${info[2]}”`;
+    el.addEventListener('click',()=>{$('ayDlgTitle').textContent=info[0];$('ayDlgAr').textContent='﴿'+info[1]+'﴾';$('ayDlgTr').innerHTML=`<p>“${esc(info[2])}”</p>`;$('ayDlg').showModal();});
+  });
+  view.querySelectorAll('figure.viz svg').forEach(sv=>sv.addEventListener('click',()=>{
+    const fig=sv.closest('figure');$('vzDlgT').textContent=fig&&fig.querySelector('.vt')?fig.querySelector('.vt').textContent:'Visual';
+    $('vzDlgB').innerHTML=sv.outerHTML;$('vzDlg').showModal();
+  }));
+  // muhasabah: centang tersimpan per perangkat
+  const mh=view.querySelectorAll('ul.mhs>li');
+  if(mh.length){
+    const key=SK+'mh-'+x.key;let st=[];try{st=JSON.parse(store.get(key)||'[]')}catch(e){}
+    const upd=()=>{const n=[...mh].filter(l=>l.classList.contains('ok')).length;const el=$('mhsN');if(el)el.textContent=`${n} dari ${mh.length} sudah saya jalankan`;};
+    mh.forEach((li,j)=>{li.setAttribute('role','checkbox');li.tabIndex=0;if(st[j])li.classList.add('ok');li.setAttribute('aria-checked',!!st[j]);
+      const t=()=>{li.classList.toggle('ok');li.setAttribute('aria-checked',li.classList.contains('ok'));store.set(key,JSON.stringify([...mh].map(l=>l.classList.contains('ok')?1:0)));upd();};
+      li.onclick=t;li.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}};});
+    upd();
+  }
+  const pv=UNITS[cur-1],nx=UNITS[cur+1];
+  $('prevBtn').disabled=!pv;$('nextBtn').disabled=!nx;$('prevT').textContent=unitName(pv);$('nextT').textContent=unitName(nx);
+  $('pos').textContent=(cur+1)+' / '+UNITS.length;$('bar').style.width=((cur+1)/UNITS.length*100)+'%';
+  toc.querySelectorAll('.cur').forEach(a=>a.classList.remove('cur'));
+  if(x.bi!=null){const g=$('kg'+BAB[x.bi].bn);if(g)g.classList.add('open');}
+  const link=toc.querySelector(`a[data-key="${x.key}"]`);
+  if(link){link.classList.add('cur');const r=link.getBoundingClientRect(),tr=toc.getBoundingClientRect();if(r.top<tr.top+40||r.bottom>tr.bottom-20)toc.scrollTop+=r.top-tr.top-tr.height/3;}
+  if(push!==false){try{history.replaceState(null,'','#'+x.key)}catch(e){location.hash=x.key}}
+  store.set(SK+'pos',x.key);window.scrollTo(0,0);
+  document.title=unitName(x)+' · Syarah al-Hikam';
+}
+function go(i){if(i==null||isNaN(i))return;render(i);}
+$('prevBtn').onclick=()=>go(cur-1);$('nextBtn').onclick=()=>go(cur+1);
+function openNav(){document.body.classList.add('nav-open');}
+function closeNav(){document.body.classList.remove('nav-open');}
+$('menuBtn').onclick=openNav;$('closeNav').onclick=closeNav;$('scrim').onclick=closeNav;
+
+// ---------- pencarian ----------
+const NORM=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[’‘`]/g,"'");
+const IDX=[];
+UNITS.forEach((x,i)=>{
+  if(x.t==='pengantar')IDX.push([i,'pengantar biografi istilah '+strip(BUKU.pengantar)+' '+strip(BUKU.istilah)]);
+  else if(x.t==='b'){const b=BAB[x.bi];IDX.push([i,BABN(b)+' '+b.ar+' '+(b.id||'')+' '+strip(b.intro)]);}
+  else{const k=BAB[x.bi].kh[x.ki],u=k.u[x.ui];IDX.push([i,[u.title||'',k.ar,...['pm','ps'].map(f=>(u[f]||[]).map(p=>strip(p.ar)+' '+strip(p.id)).join(' ')),u.pm?'':(u.mt||''),u.ps?'':(u.sy||''),...['ik','ex','dl','kr','nt','am','mh'].map(f=>strip(u[f]))].join(' ')]);}
+});
+const IDXN=IDX.map(r=>[r[0],r[1],NORM(r[1])]);
+const AR=/[؀-ۿ]/;
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>search(e.target.value),160);});
+function search(v){
+  v=v.trim();const q=NORM(v);
+  if(q.length<1||(q.length<2&&!/^\d+$/.test(q))){toc.classList.remove('searching');hitsEl.innerHTML='';return;}
+  toc.classList.add('searching');let top='';
+  if(/^\d+$/.test(q)&&KNO[+q]!=null){const x=UNITS[KNO[+q]],k=BAB[x.bi].kh[x.ki],u=k.u[0];top+=`<a class="hit" href="#${u.id}" data-key="${u.id}"><b>Hikmah ${k.no}${u.title?' · '+esc(u.title):''}</b><small class="ar" lang="ar">${esc(k.ar)}</small></a>`;}
+  const out=[];
+  if(q.length>=2)for(const [ui,txt,n] of IDXN){
+    const p=n.indexOf(q);if(p<0)continue;
+    let c=0,pos=p;while(pos>=0&&c<50){c++;pos=n.indexOf(q,pos+q.length);}
+    const a=Math.max(0,p-50),bb=Math.min(txt.length,p+q.length+70);
+    const snip=(a>0?'…':'')+esc(txt.slice(a,p))+'<mark>'+esc(txt.slice(p,p+q.length))+'</mark>'+esc(txt.slice(p+q.length,bb))+(bb<txt.length?'…':'');
+    const x=UNITS[ui];out.push({c,html:`<a class="hit" href="#${x.key}" data-key="${x.key}"><b>${esc(unitName(x))}</b><small${AR.test(v)?' class="ar" lang="ar"':''}>${snip}</small></a>`});
+  }
+  out.sort((a,b)=>b.c-a.c);
+  hitsEl.innerHTML=top+`<div class="hits-n">${out.length?out.length+' bahasan memuat kata ini'+(out.length>100?' (100 teratas)':''):(top?'':'Tidak ditemukan. Ketik tanpa harakat, misalnya "التواضع".')}</div>`+out.slice(0,100).map(o=>o.html).join('');
+}
+
+// ---------- dialog: tutup dengan tombol X, ketuk di luar kotak, atau Esc (tanpa <form>, aman di dalam iframe) ----------
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelectorAll('.dlg-x').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();d.close();}));
+  d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom||d.classList.contains('vzdlg'))d.close();});
+  d.addEventListener('cancel',()=>d.close());
+});
+$('vzDlgB').addEventListener('click',e=>{if(!e.target.closest('svg'))$('vzDlg').close();});
+
+// ---------- keyboard & geser ----------
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='Escape')closeNav();});
+let sx=0,sy=0,st=0,ok=false;
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1||document.body.classList.contains('nav-open')||e.target.closest('.tbl,.nav,input,.viz')){ok=false;return;}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();ok=true;},{passive:true});
+document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy,dt=Date.now()-st;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*2&&dt<600)go(dx<0?cur+1:cur-1);},{passive:true});
+
+// ---------- kembali ke Maktabah ----------
+(function(){
+  let show=false;
+  try{if(window.parent!==window&&typeof window.parent.closeReader==='function')show=true;}catch(e){}
+  if(window.parent===window&&location.protocol==='file:')show=true;
+  const b=$('homeBtn');b.hidden=!show;
+  b.onclick=e=>{e.preventDefault();try{if(window.parent!==window&&typeof window.parent.closeReader==='function'){window.parent.closeReader();return;}}catch(err){}location.href='index.html';};
+})();
+
+function fromHash(){const h=decodeURIComponent((location.hash||'').slice(1));return h in KEYIDX?KEYIDX[h]:-1;}
+let start=fromHash();
+if(start<0){const p=store.get(SK+'pos');start=(p&&p in KEYIDX)?KEYIDX[p]:0;}
+render(start,false);
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&i!==cur)render(i,false);});
+})();
+</script>
+</body></html>

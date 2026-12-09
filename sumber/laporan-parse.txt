@@ -1,0 +1,24 @@
+OpenITI IAC: 264 hikmah
+Sumber: matan-saja (syarqawi.txt belum ada → syarah kosong)
+Bab SEMENTARA per 20 hikmah: 14 (tetapkan lewat === BAB di sumber atau sumber/kelompok.json)
+al-Mukatabat/al-Munajat SEMENTARA dari OpenITI JK (OCR kasar): 2 / 39
+
+TOTAL: 17 bab · 305 bahasan induk · 305 unit · 5822 kata (matan + syarah)
+  Bab  0 [muqaddimah] مُقَدِّمَةُ الشَّارِحِ : 0 induk · 0 unit · 0 kata
+  Bab  1 [hikmah] الحكم 1–20 : 20 induk · 20 unit · 457 kata
+  Bab  2 [hikmah] الحكم 21–40 : 20 induk · 20 unit · 380 kata
+  Bab  3 [hikmah] الحكم 41–60 : 20 induk · 20 unit · 344 kata
+  Bab  4 [hikmah] الحكم 61–80 : 20 induk · 20 unit · 327 kata
+  Bab  5 [hikmah] الحكم 81–100 : 20 induk · 20 unit · 247 kata
+  Bab  6 [hikmah] الحكم 101–120 : 20 induk · 20 unit · 315 kata
+  Bab  7 [hikmah] الحكم 121–140 : 20 induk · 20 unit · 313 kata
+  Bab  8 [hikmah] الحكم 141–160 : 20 induk · 20 unit · 279 kata
+  Bab  9 [hikmah] الحكم 161–180 : 20 induk · 20 unit · 256 kata
+  Bab 10 [hikmah] الحكم 181–200 : 20 induk · 20 unit · 299 kata
+  Bab 11 [hikmah] الحكم 201–220 : 20 induk · 20 unit · 296 kata
+  Bab 12 [hikmah] الحكم 221–240 : 20 induk · 20 unit · 297 kata
+  Bab 13 [hikmah] الحكم 241–260 : 20 induk · 20 unit · 405 kata
+  Bab 14 [hikmah] الحكم 261–264 : 4 induk · 4 unit · 46 kata
+  Bab 15 [mukatabat] الْمُكَاتَبَاتُ : 2 induk · 2 unit · 664 kata
+  Bab 16 [munajat] الْمُنَاجَاةُ : 39 induk · 39 unit · 897 kata
+Unit terpanjang: mk1 (393), mk2 (271), h16 (111), mj39 (104), mj34 (84), h250 (66), h47 (60), mj35 (56)
