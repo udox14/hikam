@@ -40,7 +40,7 @@ Status per agen:
 - Tema warna diserahkan ke Claude → **abu-abu batu (slate) + emas pudar**.
 - Alat & alur kerja mengikuti `udox14/mughtarrin` (sub-agen paralel tidak saling menunggu, cek mandiri, SVG opsional diaudit di akhir).
 - Sampel: **hikmah ke-1**.
-- Jumlah jilid: ditetapkan setelah sumber diparse dan ukuran sampel diketahui (perkiraan awal 2–3 jilid; batas Kitabuna 10 MB per berkas).
+- Jumlah jilid: **1 jilid tunggal** (`dist/Syarah-al-Hikam.html`, tetap memakai `jilid.json` bawaan; proyeksi seluruh kitab ~5,2–7,9 MB, di bawah batas Kitabuna 10 MB).
 
 ## Sampel
 - **Status**: **siap ditinjau Udox** (dibangun di `dist/Syarah-al-Hikam.html`, 0,83 MB, 0 galat).
@@ -54,7 +54,7 @@ Status per agen:
 - **Ukuran hasil & perkiraan seluruh kitab**:
   - 5 unit sampel (`1.271` kata sumber) menghasilkan **`118.440` byte** payload JSON → **`93,2 byte/kata sumber`** (rata-rata `23.688 byte/unit`).
   - Proyeksi seluruh kitab (`316` unit, `51.137` kata sumber, + ~`0,46 MB` overhead tetap template/CSS/buku/bab/tokoh/ayat): **~5,23 MB** (basis proporsi kata), **~7,38 MB** (basis campuran tetap per unit + proporsi kata), hingga **~7,95 MB** (batas atas basis rata-rata unit sampel yang relatif panjang).
-  - **Kesimpulan `jilid.json`**: semua proyeksi berada di bawah **9,5 MB** (batas Kitabuna 10 MB), sehingga kitab **dapat tetap 1 berkas tunggal** (`Syarah-al-Hikam.html`) tanpa wajib dipecah. (Bila Udox tetap menginginkan 2 jilid agar kerja & ukuran lebih lega, usulan batas bab alami: Jilid 1 Bab 0–7 Hikmah 1–140 ≈ 3,7 MB; Jilid 2 Bab 8–17 Hikmah 141–264 + Mukatabat + Munajat + Penutup ≈ 3,7 MB.)
+  - **Keputusan `jilid.json`**: **1 jilid tunggal** (`Syarah-al-Hikam.html`), sesuai keputusan Udox.
 
 ## Acuan Emas
 - (ditetapkan setelah sampel disetujui Udox)
