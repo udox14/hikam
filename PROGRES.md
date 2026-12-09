@@ -48,9 +48,14 @@ Status per agen:
 - (ditetapkan setelah sampel disetujui Udox)
 
 ## Catatan Sumber
-- **Matan hikmah**: OpenITI `0709IbnCataAllahSikandari.HikamCataiyya.IAC00126BK1-ara1` → `sumber/openiti-hikam-IAC.txt` — 264 hikmah, satu baris per hikmah, bersih (asalnya dari berkas yang memuat syarah asy-Syarnubi; syarahnya sudah dipisahkan OpenITI). Inilah pegangan **penomoran standar** (`python3 cari.py hikmah N`).
-- **Matan lengkap kasar**: OpenITI `…JK009323-ara1` → `sumber/openiti-hikam-JK.txt` — hikmah + al-Mukatabat + al-Munajat dalam satu aliran teks OCR, banyak salah huruf. Hanya cadangan sementara untuk al-Mukatabat (2 bagian terdeteksi) & al-Munajat (39 bagian terdeteksi); akan diganti matan cetakan Syarqawi.
-- **Syarah asy-Syarqawi**: **belum ada teks digital** (tidak ada di OpenITI). Cetakan yang diketahui: di hamisy syarah Ibnu 'Abbad (al-Maimaniyyah 1304 H; Dar al-Kutub al-'Arabiyyah al-Kubra 1331 H) dan cetakan mandiri. Disiapkan lewat `PROMPT-SUMBER.md`.
+- **Matan hikmah**: OpenITI `0709IbnCataAllahSikandari.HikamCataiyya.IAC00126BK1-ara1` → `sumber/openiti-hikam-IAC.txt` — 264 hikmah, satu baris per hikmah, bersih. Inilah pegangan **penomoran standar** (`python3 cari.py hikmah N`).
+- **Syarah asy-Syarqawi (`sumber/syarqawi.txt`)**: ditranskripsi lengkap dan verbatim dari scan cetak **Dar al-Fikr** (Beirut), *Syarh al-Hikam* oleh Ibnu 'Abbad an-Nafzi ar-Rundi (Jilid 1–2 dalam satu volume, 230 hlm.) **wa bi-hamisyihi Syarh asy-Syaikh 'Abdullah asy-Syarqawi** (di bagian bawah garis pemisah pada 190 halaman berisi teks Syarqawi dari total 218 halaman isi: hlm. 3–114 & 121–226; URL: `https://archive.org/details/chorou7hikam`, berkas `charqaoui.pdf`). Dipotong ketat di bawah garis pemisah sehingga **nol** kebocoran teks Ibnu 'Abbad (`cari.py kitab "قال ابن عباد"` = 0; `cari.py kitab "انتهى"` = 3, seluruhnya milik asy-Syarqawi; 5 halaman acak hlm. 24, 65, 114, 160, 215 cocok kata per kata dengan scan).
+- **Hasil parse (`sumber/laporan-parse.txt`)**: **18 bab · 311 bahasan induk · 316 unit · 51.137 kata** (matan + syarah): Bab 0 Muqaddimah (1 unit, 60 kata), Bab 1–14 Hikmah 1–264 (264 induk · 265 unit; `h16` dipecah `h16a`+`h16b` di jeda alami agar unit terpanjang wajar), Bab 15 al-Mukatabat (4 surat · 8 unit · 4.256 kata), Bab 16 al-Munajat (41 munajat · 41 unit · 5.672 kata), Bab 17 Penutup/kolofon 13 Syawal 1204 H (1 unit, 67 kata). **Hikmah tanpa syarah: 0.** Semua 33 baris di *PERLU DIPERIKSA* adalah variasi lafaz wajar antar-naskah (mis. `علامات` vs `علامة` di `h1`, `النجح` vs `النجاح` di `h26`, `خدمته` vs `طاعته` di `h196`) atau salah cetak cetakan Dar al-Fikr yang akan dikoreksi lewat `sumber/koreksi/` saat penulisan syarah.
+- **Syarah pembanding (`sumber/rujukan/`)**:
+  - `ibnu-abbad.txt`: *Ghaits al-Mawahib al-'Aliyyah* (Ibnu 'Abbad ar-Rundi, w. 792 H) — 258/264 hikmah dari teks digital bersih (`ablibrary.net/book_content/b/9625`).
+  - `ibnu-ajibah.txt`: *Iqazh al-Himam fi Syarh al-Hikam* (Ibnu 'Ajibah, w. 1224 H) — 248/264 hikmah dari teks digital bersih Shamela (`ketabonline.com/ar/books/18425`).
+  - `zarruq.txt`: belum ada teks digital bersih (scan OCR sangat rusak); merujuk pandangan Ahmad Zarruq dengan parafrase ilmiah tanpa mengutip lafaz harfiah.
+- **Perkiraan ukuran awal (dari jumlah kata sumber)**: 51.137 kata × ~80 byte ≈ 4,1 MB (di bawah batas 9,5 MB; diperhalus ulang setelah sampel kalibrasi selesai dibangun).
 - **Tokoh**: `sumber/tokoh-warisan.json` = 342 entri lengkap dari proyek Mughtarrin.
 
 ## Koreksi Naskah

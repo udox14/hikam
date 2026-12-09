@@ -1,24 +1,135 @@
 OpenITI IAC: 264 hikmah
-Sumber: matan-saja (syarqawi.txt belum ada → syarah kosong)
+Sumber: syarqawi · 311 entri di syarqawi.txt
 Bab SEMENTARA per 20 hikmah: 14 (tetapkan lewat === BAB di sumber atau sumber/kelompok.json)
-al-Mukatabat/al-Munajat SEMENTARA dari OpenITI JK (OCR kasar): 2 / 39
 
-TOTAL: 17 bab · 305 bahasan induk · 305 unit · 5822 kata (matan + syarah)
-  Bab  0 [muqaddimah] مُقَدِّمَةُ الشَّارِحِ : 0 induk · 0 unit · 0 kata
-  Bab  1 [hikmah] الحكم 1–20 : 20 induk · 20 unit · 457 kata
-  Bab  2 [hikmah] الحكم 21–40 : 20 induk · 20 unit · 380 kata
-  Bab  3 [hikmah] الحكم 41–60 : 20 induk · 20 unit · 344 kata
-  Bab  4 [hikmah] الحكم 61–80 : 20 induk · 20 unit · 327 kata
-  Bab  5 [hikmah] الحكم 81–100 : 20 induk · 20 unit · 247 kata
-  Bab  6 [hikmah] الحكم 101–120 : 20 induk · 20 unit · 315 kata
-  Bab  7 [hikmah] الحكم 121–140 : 20 induk · 20 unit · 313 kata
-  Bab  8 [hikmah] الحكم 141–160 : 20 induk · 20 unit · 279 kata
-  Bab  9 [hikmah] الحكم 161–180 : 20 induk · 20 unit · 256 kata
-  Bab 10 [hikmah] الحكم 181–200 : 20 induk · 20 unit · 299 kata
-  Bab 11 [hikmah] الحكم 201–220 : 20 induk · 20 unit · 296 kata
-  Bab 12 [hikmah] الحكم 221–240 : 20 induk · 20 unit · 297 kata
-  Bab 13 [hikmah] الحكم 241–260 : 20 induk · 20 unit · 405 kata
-  Bab 14 [hikmah] الحكم 261–264 : 4 induk · 4 unit · 46 kata
-  Bab 15 [mukatabat] الْمُكَاتَبَاتُ : 2 induk · 2 unit · 664 kata
-  Bab 16 [munajat] الْمُنَاجَاةُ : 39 induk · 39 unit · 897 kata
-Unit terpanjang: mk1 (393), mk2 (271), h16 (111), mj39 (104), mj34 (84), h250 (66), h47 (60), mj35 (56)
+TOTAL: 18 bab · 311 bahasan induk · 316 unit · 51137 kata (matan + syarah)
+  Bab  0 [muqaddimah] مُقَدِّمَةُ الشَّارِحِ : 1 induk · 1 unit · 60 kata
+  Bab  1 [hikmah] الحكم 1–20 : 20 induk · 21 unit · 4555 kata
+  Bab  2 [hikmah] الحكم 21–40 : 20 induk · 20 unit · 3454 kata
+  Bab  3 [hikmah] الحكم 41–60 : 20 induk · 20 unit · 3054 kata
+  Bab  4 [hikmah] الحكم 61–80 : 20 induk · 20 unit · 3244 kata
+  Bab  5 [hikmah] الحكم 81–100 : 20 induk · 20 unit · 2513 kata
+  Bab  6 [hikmah] الحكم 101–120 : 20 induk · 20 unit · 3310 kata
+  Bab  7 [hikmah] الحكم 121–140 : 20 induk · 20 unit · 3237 kata
+  Bab  8 [hikmah] الحكم 141–160 : 20 induk · 20 unit · 2825 kata
+  Bab  9 [hikmah] الحكم 161–180 : 20 induk · 20 unit · 2208 kata
+  Bab 10 [hikmah] الحكم 181–200 : 20 induk · 20 unit · 3134 kata
+  Bab 11 [hikmah] الحكم 201–220 : 20 induk · 20 unit · 2430 kata
+  Bab 12 [hikmah] الحكم 221–240 : 20 induk · 20 unit · 2831 kata
+  Bab 13 [hikmah] الحكم 241–260 : 20 induk · 20 unit · 3744 kata
+  Bab 14 [hikmah] الحكم 261–264 : 4 induk · 4 unit · 543 kata
+  Bab 15 [mukatabat] الْمُكَاتَبَاتُ : 4 induk · 8 unit · 4256 kata
+  Bab 16 [munajat] الْمُنَاجَاةُ : 41 induk · 41 unit · 5672 kata
+  Bab 17 [penutup] خَاتِمَةُ الشَّارِحِ : 1 induk · 1 unit · 67 kata
+Unit terpanjang: mk2a (709), mk4 (647), mk3 (641), mk1d (589), mj7 (579), h250 (527), mk1a (476), mk1c (467)
+Hikmah tanpa syarah: 0 
+
+PERLU DIPERIKSA:
+  h1: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: من علامات الاعتماد على العمل نقصان الرجاء عند وجود الزلل
+     IAC: من علامة الاعتماد على العمل، نقصان الرجاء عند وجود الزلل.
+  h20: kemiripan 0.91 dengan IAC — periksa penomoran/teks
+     SY: ما أرادت همة سالك أن تقف عندما كشف لها إلا ونادته هواتف الحقيقة الذي تطلب أمامك ولا تبرجت …
+     IAC: ما أرادت همة سالك أن تقف عند ما كشف لها إلا ونادته هواتف الحقيقة: الذي تطلب أمامك. ولا …
+  h22: kemiripan 0.89 dengan IAC — periksa penomoran/teks
+     SY: ما من نفس تبديه إلا وله فيك قدر يمضيه
+     IAC: ما من نفس تبديه إلا وله قدر فيك يمضيه.
+  h26: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: من علامات النجح في النهايات الرجوع إلى الله في البدايات
+     IAC: من علامات النجاح في النهايات، الرجوع إلى الله في البدايات.
+  h30: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: لينفق ذو سعة من سعته الواصلون إليه ومن قدر عليه رزقه السائرون إليه
+     IAC: {لينفق ذو سعة من سعته }: الواصلون إليه. {من قدر عليه رزقه}: السائرون إليه.
+  h40: kemiripan 0.89 dengan IAC — periksa penomoran/teks
+     SY: إن لم تحسن ظنك به لأجل حسن وصفه فحسن ظنك به لوجود معاملته معك فهل عودك إلا حسنا …
+     IAC: إن لم تحسن ظنك به لأجل وصفه، فحسن ظنك به لأجل معاملته معك، فهل عودك إلا حسنا؟ وهل …
+  h41: kemiripan 0.85 dengan IAC — periksa penomoran/teks
+     SY: العجب كل العجب ممن يهرب ممن لا انفكاك له عنه ويطلب ما لا بقاء له معه فإنها لا …
+     IAC: العجب كل العجب ممن يهرب ممن لا انفكاك له عنه، ويطلب ما لا بقاء له معه (فإنها لا …
+  h42: kemiripan 0.93 dengan IAC — periksa penomoran/teks
+     SY: لا ترحل من كون إلى كون فتكون كحمار الرحا يسير والمكان الذي ارتحل إليه هو الذي ارتحل منه …
+     IAC: لا ترحل من كون إلى كون فتكون كحمار الرحى؛ يسير والمكان الذي ارتحل إليه هو الذي ارتحل عنه. …
+  h45: kemiripan 0.93 dengan IAC — periksa penomoran/teks
+     SY: ما قل عمل برز من قلب زاهد ولا كثر عمل برز من قلب راعب
+     IAC: ما قل عمل برز من قلب زاهد، ولا كثر عمل برز من قلب راغب.
+  h48: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: من علامات موت القلب عدم الحزن على ما فاتك من الموافقات وترك الندم على ما فعلته من وجود …
+     IAC: من علامات موت القلب عدم الحزن على ما فاتك من الموافقات، وترك الندم على مافعله من وجود الزلات.
+  h49: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: لا يعظم الذنب عندك عظمة تصدك عن حسن الظن بالله فإنه من عرف ربه استصغر في جنب كرمه …
+     IAC: لا يعظم الذنب عندك عظمة تصدك عن حسن الظن بالله تعالى، فإن من عرف ربه استصغر في جنب …
+  h50: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: لا صغيرة إذا قابلك عدله ولا كبيرة إذا وجهك فضله
+     IAC: لا صغيرة إذا قابلك عدله، ولا كبيرة إذا واجهك فضله.
+  h51: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: لا عمل أرجى للقبول من عمل يغيب عنك شهوده ويحتقر عندك وجوده
+     IAC: لا عمل أرجى للقلوب من عمل يغيب عنك شهوده ويحتقر عندك وجوده.
+  h53: kemiripan 0.91 dengan IAC — periksa penomoran/teks
+     SY: أورد عليك الوارد ليتسلمك من يد الأغيار ويحررك من رق الآثار
+     IAC: أورد عليك الوارد ليتسلمك من يد الأغيار، وليحررك من رق الآثار.
+  h82: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: البسط تأخذ النفس منها حظها بوجود الفرح والقبض لا حظ للنفس فيه
+     IAC: البسط تأخذ النفس منه حظها بوجود الفرح، والقبض لا حظ للنفس فيه.
+  h86: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: إن أردت أن يكون لك عز لا يفنى فلا تستعزن بعز يفنى
+     IAC: إذا أردت أن يكون لك عز لا يفنى، فلا تستعزن بعز يفنى.
+  h104: kemiripan 0.91 dengan IAC — periksa penomoran/teks
+     SY: أنار الظواهر بأنوار آثاره وأنار السرائر بأنوار أوصافه لأجل ذلك أفلت أنوار الظواهر ولم تأفل أنوار القلوب والسرائر …
+     IAC: أنار الظواهر بأنوار آثاره، وأنار السرائر بأنوار أوصافه؛ لأجل ذلك أفلت أنوار الظواهر، ولم تأفل أنوار القلوب والسرائر؛ …
+  h109: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: لا تطالب ربك تأخر مطلبك ولكن طالب نفسك بتأخر أدبك
+     IAC: لا تطالب ربك بتأخر مطلبك ولكن طالب نفسك بتأخر أدبك.
+  h110: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: متى جعلك في الظاهر ممتثلا لأمره ورزقك في الباطن الاستسلام لقهره فقد أعظم المنة عليك
+     IAC: متى جعلك في الظاهرممتثلا لامره ورزقك في الباطن الاستسلام لقهره فقد اعظم المنة عليك.
+  h121: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: متى طلبت عوضا على عمل طولبت بوجود الصدق فيه ويكفي المريب وجدان السلامة
+     IAC: متى طلبت عوضا عن عمل، طولبت بوجود الصدق فيه ويكفي المريب وجدان السلامة.
+  h125: kemiripan 0.86 dengan IAC — periksa penomoran/teks
+     SY: كن بأوصاف ربوبيته متعلقا وبأوصاف عبوديتك متحققا
+     IAC: كن بأوصاف ربوبيته متعلقا، وبأوصاف عبوديتك متحقق
+  h138: kemiripan 0.93 dengan IAC — periksa penomoran/teks
+     SY: لولا ظهوره في المكونات ما وقع عليها وجود أبصار لو ظهرت صفاته اضمحلت مكوناته
+     IAC: لولا ظهوره في المكونات ما وقع عليها وجود إبصار. ولو ظهرت صفاته اضمحلت مكوناته.
+  h143: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: المؤمن إذا مدح استحيا من الله أن يثنى عليه بوصف لا يشهده من نفسه
+     IAC: المؤمن إذا مدح استحى من الله تعالى أن يثنى عليه بوصف لا يشهده من نفسه.
+  h196: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: أوجب عليك وجود خدمته وما أوجب عليك إلا دخول جنته
+     IAC: أوجب عليك وجود طاعته، وما أوجب عليك إلا دخول جنته.
+  h205: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: ربما وردت عليك الأنوار فوجدت القلب محشوا بصور الآثار فارتحلت من حيث نزلت
+     IAC: ربما وردت عليك الأنوار فوجدت القلب محشوا بصور الآثار فارتحلت من حيث جاءت.
+  h206: kemiripan 0.86 dengan IAC — periksa penomoran/teks
+     SY: فرغ قلبك من الأغيار يملؤه بالمعارف والأسرار
+     IAC: فرغ قلبك من الأغيار يملأه بالمعارف والأسرار.
+  h208: kemiripan 0.93 dengan IAC — periksa penomoran/teks
+     SY: حقوق في الأوقات يمكن قضاؤها وحقوق الأوقات لا يمكن قضاؤها إذا ما من وقت يرد إلا ولله عليك …
+     IAC: حقوق في الأوقات يمكن قضاؤها، وحقوق الأوقات لا يمكن قضاؤها، إذ ما من وقت يرد إلا ولله عليك …
+  h223: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: النعيم وإن تنوعت مظاهره فإنما هو بشهوده واقترابه العذاب وإن تنوعت مظاهره إنما هو بوجود حجابه فسبب العذاب …
+     IAC: النعيم وإن تنوعت مظاهره إنما هو بشهوده واقترابه، والعذاب وإن تنوعت مظاهره إنما هو بوجود حجابه، فسبب العذاب …
+  h224: kemiripan 0.92 dengan IAC — periksa penomoran/teks
+     SY: ما تجده القلوب من الهموم والأحزان فلأجل ما منعت من وجود العيان
+     IAC: ما تجده القلوب من الهموم والأحزان فلأجل ما منعته من وجود العيان.
+  h230: kemiripan 0.86 dengan IAC — periksa penomoran/teks
+     SY: علم أنك لا تقبل النصح المجرد فذوقك من ذواقها ما يسهل عليك فراقها
+     IAC: علم أنك لا تقبل النصح المجرد - لمجرد القول، فذوقك من ذواقها ما سهل عليك فراقها.
+  h238: kemiripan 0.87 dengan IAC — periksa penomoran/teks
+     SY: من أثبت لنفسه تواضعا فهو المتكبر حقا إذ ليس المتواضع إلا عن رفعة فمتى أثبت لنفسك رفعة فأنت …
+     IAC: من أثبت لنفسه تواضعا فهو المتكبر حقا،إذ ليس التواضع إلا عن رفعة،فمتى أثبت لنفسك تواضعا فأنت المتكبر.
+  h240: kemiripan 0.91 dengan IAC — periksa penomoran/teks
+     SY: التواضع الحقيقي هو ما كان ناشئا عن شهود عظمته وتجلي ضفته
+     IAC: التواضع الحقيقي هو ما كان ناشئا عن شهود عظمته وتجلي صفته.
+  h243: kemiripan 0.88 dengan IAC — periksa penomoran/teks
+     SY: ليس المحب الذي يرجو من محبوبه عوضا أو يطلب منه غرضا فإن المحب من يبذل لك ليس المحب …
+     IAC: ليس المحب الذي يرجو من محبوبه عوضا ويطلب منه غرضا فإن المحب من يبذل لك, ليس المحب من …
+  h247: kemiripan 0.93 dengan IAC — periksa penomoran/teks
+     SY: الكائن في الكون ولم تفتح له ميادين الغيوب مسجون بمحيطاته ومحصور في هيكل ذاته
+     IAC: - الكائن في الكون ولم تفتح له ميادين الغيوب، مسجون بمحيطاته محصور في هيكل ذاته.
+  h250: kemiripan 0.91 dengan IAC — periksa penomoran/teks
+     SY: دل بوجود آثاره على وجود أسمائه وبوجود أسمائه على ثبوت أوصافه وبثبوت أوصافه على وجود ذاته إذ محال …
+     IAC: دل بوجود آثاره على وجود أسمائه، وبوجود أسمائه على ثبوت أوصافه، وبوجود أوصافه على وجود ذاته، إذ محال …
+  h252: kemiripan 0.90 dengan IAC — periksa penomoran/teks
+     SY: وجدان ثمرات الطاعات عاجلا بشائر العاملين بوجود الجزاء عليها آجلا
+     IAC: وجدان ثمرات الطاعات عاجلا وبشائر العاملين بوجود الجزاء عليها آجلا.
