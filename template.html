@@ -152,9 +152,9 @@ const toc=$('toc'),hitsEl=$('hits');
 let th='';
 if(BUKU&&BUKU.pengantar)th+=`<div class="kgroup"><div class="khead"><a href="#pengantar" data-key="pengantar"><span class="kar" lang="ar">تقديم الكتاب</span><span class="kid">Pengantar, Biografi &amp; Istilah</span></a></div></div>`;
 BAB.forEach(b=>{
-  const nk=b.kh.filter(k=>!prosa(k)).length,nu=b.kh.reduce((a,k)=>a+k.u.length,0);
+  const nk=b.kh.filter(k=>!prosa(k)).length;
   const li=b.kh.map(k=>k.u.map(u=>`<li><a href="#${u.id}" data-key="${u.id}"><span class="sl">${SL(u,k)}</span><span>${esc(u.title||k.ar)}</span></a></li>`).join('')).join('');
-  th+=`<div class="kgroup" id="kg${b.bn}"><div class="khead"><a href="#b${b.bn}" data-key="b${b.bn}"><span class="kar" lang="ar">${esc(b.ar)}</span><span class="kid">${b.jenis==='hikmah'?'Bab '+b.bn+(b.id?' · '+esc(b.id):''):esc(b.id||JN[b.jenis])}</span><span class="kn">${nk?nk+' '+JN[b.jenis].toLowerCase()+' · ':''}${nu} bahasan</span></a><button class="ktog" aria-label="Buka-tutup" data-b="${b.bn}">${chev}</button></div><ul class="slist">${li}</ul></div>`;
+  th+=`<div class="kgroup" id="kg${b.bn}"><div class="khead"><a href="#b${b.bn}" data-key="b${b.bn}"><span class="kar" lang="ar">${esc(b.ar)}</span><span class="kid">${b.jenis==='hikmah'?'Bab '+b.bn+(b.id?' · '+esc(b.id):''):esc(b.id||JN[b.jenis])}</span>${nk?`<span class="kn">${nk} ${JN[b.jenis].toLowerCase()}</span>`:''}</a><button class="ktog" aria-label="Buka-tutup" data-b="${b.bn}">${chev}</button></div><ul class="slist">${li}</ul></div>`;
 });
 hitsEl.insertAdjacentHTML('afterend',th);
 toc.addEventListener('click',e=>{

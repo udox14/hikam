@@ -1,7 +1,7 @@
 # PROGRES Syarah al-Hikam
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-10 04:02 WIB · sumber: syarqawi_
+_Diperbarui build.py, 2026-12-10 05:25 WIB · sumber: syarqawi_
 
 - **Total: 5 / 316 unit** · buku.json: ✓ · tokoh: 24
 - Bab 0 (muqaddimah): 1 / 1 unit · bab.json ✓
