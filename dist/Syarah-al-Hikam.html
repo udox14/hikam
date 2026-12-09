@@ -206,7 +206,7 @@ h1.ttl{font-family:var(--f-body);font-weight:700;font-size:calc(1.75rem * var(--
 .tr .q{font-weight:700;color:var(--ink)}
 .tr .lm{font-weight:700;color:var(--accent)}
 .tr .nm{font-family:var(--f-ui);font-size:.78em;font-weight:700;color:var(--q);vertical-align:.12em;margin:0 .15em}
-.naskah{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:.93em}
+.naskah{margin:18px 0 0;padding:12px 16px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));background:var(--gold-soft);border-radius:10px;font-size:.93em}
 .naskah>b{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .naskah .tbl{margin:.4em 0 0;background:var(--surface)}
 .naskah .ai{font-size:1.15em}
@@ -376,7 +376,7 @@ dialog.vzdlg::backdrop{background:rgba(0,0,0,.5)}
 .viz .cards>div>b{font-size:13.5px}
 
 /* kisah */
-.kisah{margin:1.3em 0;padding:14px 18px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-left:4px solid var(--gold);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--gold-soft) 55%,var(--surface))}
+.kisah{margin:1.3em 0;padding:14px 18px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--gold-soft) 55%,var(--surface))}
 .kisah>b{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .kisah>p{margin:0 0 .6em}
 .kisah .src{margin:.7em 0 0;padding-top:.6em;border-top:1px dashed var(--line);font-family:var(--f-ui);font-size:12.5px;line-height:1.5;color:var(--ink-2)}
@@ -496,7 +496,7 @@ ol.rk{list-style:none;counter-reset:rk;margin:0;padding:0;display:grid;gap:8px}
 ol.rk li{counter-increment:rk;position:relative;padding:12px 14px 12px 48px;background:var(--surface);border:1px solid var(--line);border-radius:10px;line-height:1.6}
 ol.rk li::before{content:counter(rk);position:absolute;left:14px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--f-ui);font-size:12.5px;font-weight:700;display:grid;place-items:center}
 /* catatan kritis */
-.p-kr .prose{border-left:3px solid var(--bad);padding-left:16px}
+.p-kr .prose{border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-radius:12px;padding:16px 20px}
 .kr-box{background:var(--bad-soft);border-radius:10px;padding:12px 16px;margin:12px 0}
 .kr-box>b{display:block;font-family:var(--f-ui);font-size:13px;color:var(--bad);margin-bottom:4px}
 .kr-box p{margin:0 0 .55em}.kr-box p:last-child{margin:0}
@@ -569,8 +569,9 @@ dialog.fndlg::backdrop{background:rgba(18,12,14,.52);backdrop-filter:blur(2px);-
 .ay{font-family:"Amiri Quran",var(--f-ar);font-size:1.3em;line-height:2.1;color:var(--q);direction:rtl;unicode-bidi:isolate}
 .ay[data-r]{cursor:pointer}
 p:not(.ayb) .ay[data-r],li .ay[data-r],td .ay[data-r]{border-bottom:1px dotted color-mix(in srgb,var(--q) 55%,transparent)}
+p.ayb .ay[data-r]{border-bottom:0}
 .ay[data-r]:hover{opacity:.82}
-p.ayb{direction:rtl;text-align:right;margin:.9em 0 .9em;padding:12px 16px;background:color-mix(in srgb,var(--q) 6%,var(--surface));border-right:3px solid color-mix(in srgb,var(--q) 45%,var(--line));border-radius:8px 0 0 8px}
+p.ayb{direction:rtl;text-align:right;margin:.9em 0 .9em;padding:14px 16px;background:color-mix(in srgb,var(--q) 5%,var(--surface));border:1px solid color-mix(in srgb,var(--q) 22%,var(--line));border-radius:10px}
 p.ayb .ay-tr{display:block;direction:ltr;text-align:left;font-family:var(--f-body);font-size:.93em;line-height:1.6;font-style:italic;color:var(--ink-2);margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--q) 28%,var(--line))}
 p.ayb .ay-tr cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:12px;color:var(--ink-3);margin-top:3px}
 .aydlg .ay-ar{font-family:"Amiri Quran",var(--f-ar);font-size:1.45em;line-height:2.15;color:var(--q);direction:rtl;text-align:right;margin:12px 0 10px}
@@ -581,7 +582,7 @@ p.ayb .ay-tr cite{display:block;font-style:normal;font-family:var(--f-ui);font-s
 .qayd .qd-def{font-family:var(--f-ar);font-size:1.35em;line-height:2;direction:rtl;text-align:right;margin:0 0 8px;color:var(--ink)}
 .qayd ol{margin:0;padding-left:1.3em}.qayd li{margin:.45em 0}
 .qayd li>b:first-child{font-family:var(--f-ar);font-size:1.15em;color:var(--accent);margin-right:6px}
-.tarjih{border-left:4px solid var(--good);background:var(--good-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:1em 0}
+.tarjih{border:1px solid color-mix(in srgb,var(--good) 35%,var(--line));background:var(--good-soft);border-radius:10px;padding:12px 16px;margin:1em 0}
 .tarjih>b{display:block;font-family:var(--f-ui);font-size:13px;color:var(--good);margin-bottom:4px;letter-spacing:.02em}
 .tarjih p{margin:.3em 0}
 .syubhat{border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line));border-radius:14px;margin:1.2em 0;overflow:hidden;background:var(--surface)}
@@ -672,8 +673,9 @@ body.hide-sn .matan .sn{display:none}
 /* Kalam al-Faqih Abu al-Laits */
 .matan p.fq{border-right:3px solid var(--gold);padding-right:14px}
 /* Catatan Kritis */
-.p-kr .prose{border-left:3px solid var(--gold);padding-left:16px}
-.p-kr .part-h::after{content:" · derajat, Israiliyat & pelurusan";font-weight:500;color:var(--ink-3);font-size:.82em}
+.p-kr .prose{border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-radius:12px;padding:16px 20px;background:color-mix(in srgb,var(--gold-soft) 40%,var(--surface))}
+.p-kr .prose p:last-child{margin-bottom:0}
+.p-kr .part-h::after{content:" · derajat hadits & pelurusan";font-weight:500;color:var(--ink-3);font-size:.82em}
 
 .p-st .part-h::after{content:" · derajat & takhrij riwayat";font-weight:500;color:var(--ink-3);font-size:.82em}
 
@@ -725,12 +727,12 @@ body.hide-sn .matan .sn{display:none}
 .ik{background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 40%,var(--surface)));border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:12px;padding:18px 22px}
 .ik p:last-child{margin-bottom:0}
 /* cermin zaman */
-.cz{border-left:4px solid var(--q);padding:2px 0 2px 18px}
+.cz{border:1px solid color-mix(in srgb,var(--q) 25%,var(--line));border-radius:12px;padding:14px 18px;background:color-mix(in srgb,var(--q) 4%,var(--surface))}
 .cz .dulu,.cz .kini{display:block;font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
 .cz .dulu{color:var(--gold)} .cz .kini{color:var(--q)}
 .banding{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1em 0 1.2em}
 .banding>div{border-radius:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line)}
-.banding>div:first-child{border-top:3px solid var(--gold)} .banding>div:last-child{border-top:3px solid var(--q)}
+.banding>div:first-child{border-color:color-mix(in srgb,var(--gold) 40%,var(--line))} .banding>div:last-child{border-color:color-mix(in srgb,var(--q) 40%,var(--line))}
 .banding p{margin:0;font-size:.95em;line-height:1.55}
 /* cara mengamalkan */
 ol.langkah{list-style:none;counter-reset:lk;padding:0;margin:0 0 1em}
@@ -746,8 +748,8 @@ ol.langkah>li b:first-child{display:block;font-family:var(--f-ui)}
 .cards p{margin:0;font-size:.95em}
 /* muhasabah */
 ul.mhs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-ul.mhs>li{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;user-select:none;margin:0}
-ul.mhs>li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border:2px solid var(--accent);border-radius:6px}
+ul.mhs>li{position:relative;padding:11px 14px 11px 46px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;user-select:none;margin:0;line-height:1.65}
+ul.mhs>li::before{content:"";position:absolute;left:14px;top:14px;width:20px;height:20px;border:2px solid var(--accent);border-radius:6px}
 ul.mhs>li.ok{background:var(--accent-soft);border-color:transparent}
 ul.mhs>li.ok::before{background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
 .mhs-n{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
@@ -784,8 +786,8 @@ dl.ist dd{margin:.2em 0 0 0}
 
 /* ================= Syarah al-Hikam ================= */
 .ttl-sub{font-family:var(--f-ar);font-size:1.15rem;color:var(--ink-3);direction:rtl;text-align:center;margin:-.2em 0 .4em}
-/* matan hikmah: lebih besar, bergaris emas */
-.pairs.hkm .pair{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));border-right:4px solid var(--gold)}
+/* matan hikmah: lebih besar, bingkai emas seragam */
+.pairs.hkm .pair{border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
 .pairs.hkm .pair-ar p{font-size:calc(2rem * var(--scale));line-height:2.1;color:var(--ink)}
 .pairs.hkm .pair-tr p{font-weight:600}
 /* syarah asy-Syarqawi: huruf Arab sedikit lebih kecil, lafaz matan disorot */
@@ -798,16 +800,16 @@ dl.ist dd{margin:.2em 0 0 0}
 .matan.syr-raw p{font-size:calc(1.45rem * var(--scale));line-height:2}
 .matan.hkm-raw p{font-size:calc(1.9rem * var(--scale))}
 /* pengingat matan di bagian lanjutan */
-a.ingat{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:12px;background:var(--surface);padding:14px 18px}
+a.ingat{display:block;text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;background:var(--surface);padding:14px 18px}
 a.ingat:hover{border-color:var(--gold)}
 .ingat-ar{display:block;font-family:var(--f-ar);font-size:calc(1.5rem * var(--scale));line-height:1.9;direction:rtl;text-align:right;color:var(--ink)}
 .ingat-tr{display:block;font-size:.92em;color:var(--ink-2);margin-top:4px}
 .hide-ar .ingat-ar,.hide-tr .ingat-tr{display:none}
 /* dalil */
 ul.dalil{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:10px}
-ul.dalil>li{padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface)}
+ul.dalil>li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 ul.dalil>li>b:first-child{display:block;font-family:var(--f-ui);font-size:12.5px;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
-ul.dalil .ayb{margin:.3em 0}
+ul.dalil .ayb{margin:.4em 0 .6em}
 /* filter tambahan */
 .hide-sy .p-sy,.hide-dl .p-dl{display:none}
 .hide-ar.hide-tr .p-sy{display:none}
