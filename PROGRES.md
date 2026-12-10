@@ -28,8 +28,8 @@ Status per agen:
 <!-- OTOMATIS:SELESAI -->
 
 ## Posisi Terakhir
-- **2026-12-09** — **Sumber selesai (`94c4b77`) & sampel kalibrasi siap ditinjau Udox.** Transkripsi lengkap Syarah asy-Syarqawi (cetakan Dar al-Fikr, 190 halaman isi, 51.137 kata, 0 hikmah tanpa syarah) dan rujukan Ibnu 'Abbad & Ibnu 'Ajibah rampung. Seluruh bahan sampel (`buku.json`, `Bab 0`, `Bab 1`, `tokoh.json` 24 tokoh, `m1`, `h1` + SVG `cermin`, `h12` + koreksi salah cetak, `h16a`–`h16b` multi-bagian) telah lulus `cek_mutu.py` = 0, `cek_svg.py h1 --foto` = 0, inspeksi visual pembaca terang/gelap (desktop & HP 390px), dan **audit silang independen** (seluruh 5 temuan kritis & 5 penyempurnaan sudah diperbaiki).
-- **Berikutnya**: menunggu tinjauan & persetujuan Udox atas sampel (`dist/Syarah-al-Hikam.html`). Belum mengunci `PANDUAN.md` dan belum lanjut ke hikmah lain.
+- **2026-12-10** — **Sampel disetujui Udox; `PANDUAN.md` dikunci v1.0 & pengerjaan penuh dimulai (`PROMPT-PENUH.md`).** Memasuki Tahap 0 (penuntasan bahan bersama: `bab.json` Bab 2–17, Penutup `p1`, tokoh inti) diikuti fan-out paralel seluruh 310 unit tersisa dan audit akhir.
+- **2026-12-09** — **Sumber selesai (`94c4b77`) & sampel kalibrasi selesai.** Transkripsi lengkap Syarah asy-Syarqawi (cetakan Dar al-Fikr, 190 halaman isi, 51.137 kata, 0 hikmah tanpa syarah) dan rujukan Ibnu 'Abbad & Ibnu 'Ajibah rampung. Seluruh bahan sampel (`buku.json`, `Bab 0`, `Bab 1`, `tokoh.json` 24 tokoh, `m1`, `h1` + SVG `cermin`, `h12` + koreksi salah cetak, `h16a`–`h16b` multi-bagian) telah lulus `cek_mutu.py` = 0, `cek_svg.py h1 --foto` = 0, inspeksi visual pembaca terang/gelap (desktop & HP 390px), dan **audit silang independen** (seluruh 5 temuan kritis & 5 penyempurnaan sudah diperbaiki).
 
 ## Keputusan Udox (2026-12-09)
 - Kitab: *al-Hikam al-'Atha'iyyah* (Ibnu 'Athaillah as-Sakandari).
@@ -43,7 +43,7 @@ Status per agen:
 - Jumlah jilid: **1 jilid tunggal** (`dist/Syarah-al-Hikam.html`, tetap memakai `jilid.json` bawaan; proyeksi seluruh kitab ~5,2–7,9 MB, di bawah batas Kitabuna 10 MB).
 
 ## Sampel
-- **Status**: **siap ditinjau Udox** (dibangun di `dist/Syarah-al-Hikam.html`, 0,83 MB, 0 galat).
+- **Status**: **disetujui Udox (2026-12-10)** (dibangun di `dist/Syarah-al-Hikam.html`, 0,83 MB, 0 galat).
 - **Bahan bersama**: `syarah/buku.json` (Pengantar, Biografi Ibnu 'Athaillah & asy-Syarqawi, Rujukan, Cara Membaca & 5 Kaidah Sikap Ilmiah, Kamus 20 Istilah Tasawuf, Peta 18 Bab), `syarah/000/bab.json`, `syarah/001/bab.json`, `syarah/tokoh.json` (24 tokoh lengkap, kunci seragam `Abu al-…`).
 - **Pilihan bahasan sampel** (semua di Bab 0 & Bab 1):
   - `m1`: Muqaddimah asy-Syarqawi (60 kata sumber) — menguji format `muqaddimah`.
@@ -57,7 +57,14 @@ Status per agen:
   - **Keputusan `jilid.json`**: **1 jilid tunggal** (`Syarah-al-Hikam.html`), sesuai keputusan Udox.
 
 ## Acuan Emas
-- (ditetapkan setelah sampel disetujui Udox)
+Setiap agen wajib membaca acuan emas ini sebelum menulis untuk menyelaraskan mutu terjemah, harakat, kedalaman penjelasan, kejujuran hadits, gaya bahasa pesantren, dan format HTML:
+- **Bahasan 1 bagian + SVG + istilah rawan**: `syarah/001/h1.json`
+- **Bahasan 1 bagian + hadits dha'if/maudhu' + koreksi cetak**: `syarah/001/h12.json`
+- **Bahasan multi-bagian + pelurusan akidah**: `syarah/001/h16a.json`, `syarah/001/h16b.json`
+- **Prosa pensyarah (Muqaddimah/Penutup)**: `syarah/000/m1.json`
+- **Pengantar Bab**: `syarah/000/bab.json`, `syarah/001/bab.json`
+- **Standar popup tokoh & kunci ejaan (`Abu al-…`)**: `syarah/tokoh.json`
+- **Kaidah sikap & kamus istilah (dirujuk, tidak diulang panjang)**: `syarah/buku.json`
 
 ## Catatan Sumber
 - **Matan hikmah**: OpenITI `0709IbnCataAllahSikandari.HikamCataiyya.IAC00126BK1-ara1` → `sumber/openiti-hikam-IAC.txt` — 264 hikmah, satu baris per hikmah, bersih. Inilah pegangan **penomoran standar** (`python3 cari.py hikmah N`).

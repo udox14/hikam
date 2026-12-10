@@ -1,6 +1,6 @@
 # PANDUAN Syarah *al-Hikam al-'Atha'iyyah*
 
-> **Status: DRAF v0.1 (2026-12-09)**: belum dikunci. Dikunci menjadi v1.0 setelah sampel disetujui Udox. Diadaptasi dari proyek `udox14/mughtarrin` (alur kerja paralel yang **tidak saling menunggu**) dengan tambahan lapisan **syarah penuh** seperti proyek Bidayatul Hidayah dan Jam'ul Jawami'.
+> **Status: DIKUNCI v1.0 (2026-12-10)**: sampel disetujui Udox; menjadi pedoman tetap pengerjaan seluruh kitab. Diadaptasi dari proyek `udox14/mughtarrin` (alur kerja paralel yang **tidak saling menunggu**) dengan tambahan lapisan **syarah penuh** seperti proyek Bidayatul Hidayah dan Jam'ul Jawami'.
 
 ## 1. Tujuan & Sikap Ilmiah
 
