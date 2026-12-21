@@ -1,0 +1,51 @@
+[
+  {
+    "id": "h19",
+    "f": "sy",
+    "salah": "ولا حيرة له في ذلك",
+    "benar": "ولا خيرة له في ذلك",
+    "alasan": "titik huruf kha hilang sehingga tercetak ha; konteksnya langsung menyambung kata at-takhyir (memilih) serta sejalan dengan teks Ibnu 'Abbad dan QS. al-Qashash: 68 (al-khirah, hak memilih)"
+  },
+  {
+    "id": "h202",
+    "f": "sy",
+    "salah": "صفات الحمال",
+    "benar": "صفات الجمال",
+    "alasan": "titik huruf jim hilang sehingga tercetak ha; pasangannya tepat di klausa sebelumnya adalah shifat al-jalal (keagungan), sehingga yang dimaksud adalah shifat al-jamal (keindahan)"
+  },
+  {
+    "id": "h228",
+    "f": "sy",
+    "salah": "وتيهر معاشه",
+    "benar": "وتيسر معاشه",
+    "alasan": "huruf sin tercetak ha; maknanya mudah penghidupannya (tayasara ma'asyuhu), selaras dengan frasa taysur al-malabis di kalimat berikutnya"
+  },
+  {
+    "id": "h228",
+    "f": "sy",
+    "salah": "(رهدتك) فيها",
+    "benar": "(زهدتك) فيها",
+    "alasan": "titik huruf zai hilang sehingga tercetak ra; ini adalah kutipan lafaz matan zahhadatka (membuatmu zuhud), selaras dengan kalimat syarah sesudahnya 'ala az-zuhd fiha"
+  },
+  {
+    "id": "h250",
+    "f": "sy",
+    "salah": "من القدرة الإرادة والعلم",
+    "benar": "من القدرة والإرادة والعلم",
+    "alasan": "huruf athaf wawu sebelum al-iradah hilang saat cetak; rincian tiga sifat yang dimaksud adalah al-qudrah, al-iradah, dan al-'ilm"
+  },
+  {
+    "id": "mj20",
+    "f": "sy",
+    "salah": "وشعله بالدنيا",
+    "benar": "وشغله بالدنيا",
+    "alasan": "titik huruf ghain hilang sehingga tercetak 'ain; maknanya Allah menyibukkannya dengan dunia (syaghalahu bid-dunya)"
+  },
+  {
+    "id": "mj25",
+    "f": "sy",
+    "salah": "ومعي وقوفه عليها",
+    "benar": "ومعنى وقوفه عليها",
+    "alasan": "huruf nun hilang sebelum ya sehingga tercetak ma'i; konteksnya menjelaskan arti wuqfihi 'alaiha (wa ma'na wuqufihi 'alaiha mulahazhatuha)"
+  }
+]

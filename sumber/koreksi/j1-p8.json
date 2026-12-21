@@ -1,0 +1,37 @@
+[
+  {
+    "id": "h115",
+    "f": "sy",
+    "salah": "(والزهاد) وهو المتوجهون له بطريق التوكل",
+    "benar": "(والزهاد) وهم المتوجهون له بطريق التوكل",
+    "alasan": "dhamir jamak 'وهم' tercetak 'وهو' (huruf mim tertukar wawu), padahal khabar-nya jamak 'المتوجهون' sebagaimana klausa persis sebelumnya '(إنما يستوحش العباد) وهم المتوجهون'"
+  },
+  {
+    "id": "h224",
+    "f": "sy",
+    "salah": "الأحزان لمن يبلغ هذا المقام",
+    "benar": "الأحزان لمن لم يبلغ هذا المقام",
+    "alasan": "kata nafi 'لم' hilang pada cetakan Dar al-Fikr sehingga membalik makna kalimat; persis kalimat sebelumnya menyatakan orang yang mencapai maqam ini tidak bersedih, dan sumber langsung asy-Syarqawi pada syarah Ibnu 'Abbad berbunyi 'لمن لم يبلغ هذا المقام'"
+  },
+  {
+    "id": "h233",
+    "f": "sy",
+    "salah": "وخسر حسرانا مبينا",
+    "benar": "وخسر خسرانا مبينا",
+    "alasan": "titik huruf kha' pada 'خسرانا' (mashdar dari خسر) hilang sehingga tercetak 'حسرانا'"
+  },
+  {
+    "id": "h256",
+    "f": "sy",
+    "salah": "لم يذكر طاهرا إلا بعد",
+    "benar": "لم يذكر ظاهرا إلا بعد",
+    "alasan": "titik huruf zha' pada 'ظاهرا' hilang sehingga tercetak 'طاهرا', padahal konteks dan lawannya dalam kalimat itu adalah 'باطنا' serta matannya 'ظاهر ذكر'"
+  },
+  {
+    "id": "h256",
+    "f": "sy",
+    "salah": "(الظواهر) أي الخوارج الظاهرة",
+    "benar": "(الظواهر) أي الجوارح الظاهرة",
+    "alasan": "huruf dan titik pada 'الجوارح' (anggota badan lahir) tertukar sehingga tercetak 'الخوارج', terbukti pada baris lanjutan syarah asy-Syarqawi sendiri di hikmah ke-257 tertulis 'الظواهر، أي الجوارح الظاهرة'"
+  }
+]

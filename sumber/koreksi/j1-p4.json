@@ -1,0 +1,86 @@
+[
+  {
+    "id": "h45",
+    "f": "mt",
+    "salah": "قلب راعب",
+    "benar": "قلب راغب",
+    "alasan": "titik huruf ghain hilang pada cetakan; maknanya qalbin raghib (hati yang berambisi pada dunia), lawan dari qalbin zahid"
+  },
+  {
+    "id": "h45",
+    "f": "sy",
+    "salah": "قلب راعب",
+    "benar": "قلب راغب",
+    "alasan": "titik huruf ghain hilang pada cetakan; maknanya qalbin raghib (hati yang tamak pada dunia)"
+  },
+  {
+    "id": "mk4",
+    "f": "mt",
+    "salah": "فرحنا إياكم",
+    "benar": "فرحنا وإياكم",
+    "alasan": "huruf wawu 'athaf hilang sebelum iyyakum; maknanya kegembiraan kami dan kalian"
+  },
+  {
+    "id": "mk4",
+    "f": "mt",
+    "salah": "وأن لا يجعلنا من أهل الفهم عنه",
+    "benar": "وأن يجعلنا من أهل الفهم عنه",
+    "alasan": "partikel nafi 'la' tertukar tempat ke klausa doa kebaikan; seharusnya memohon agar Allah menjadikan kita ahli pemahaman tentang-Nya"
+  },
+  {
+    "id": "mk4",
+    "f": "mt",
+    "salah": "وأن يجعلنا من الغافلين",
+    "benar": "وأن لا يجعلنا من الغافلين",
+    "alasan": "partikel nafi 'la' hilang dari klausa berlindung dari sifat orang lalai; tertukar dengan klausa sebelumnya"
+  },
+  {
+    "id": "mk4",
+    "f": "sy",
+    "salah": "بما أتوا أخذناهم",
+    "benar": "بما أوتوا أخذناهم",
+    "alasan": "huruf wawu hilang pada kutipan QS. al-An'am: 44 (bima utu)"
+  },
+  {
+    "id": "mk4",
+    "f": "sy",
+    "salah": "توادر النعم",
+    "benar": "توارد النعم",
+    "alasan": "huruf ra dan dal tertukar; maknanya tawarudun-ni'am (berdatangannya nikmat bertubi-tubi)"
+  },
+  {
+    "id": "mk4",
+    "f": "sy",
+    "salah": "من بها عليم كما",
+    "benar": "من بها عليهم كما",
+    "alasan": "huruf ha hilang sebelum mim; maknanya manna biha 'alaihim (Allah menganugerahkannya kepada mereka)"
+  },
+  {
+    "id": "mk4",
+    "f": "sy",
+    "salah": "فرحنا إياكم",
+    "benar": "فرحنا وإياكم",
+    "alasan": "huruf wawu 'athaf hilang sebelum iyyakum; maknanya kegembiraan kami dan kalian"
+  },
+  {
+    "id": "mk4",
+    "f": "sy",
+    "salah": "أي الأنعام بدوام",
+    "benar": "أي الإنعام بدوام",
+    "alasan": "hamzah qatha' seharusnya kasrah di bawah alif untuk masdar al-in'am (penganugerahan), bukan al-an'am (hewan ternak)"
+  },
+  {
+    "id": "mk4",
+    "f": "sy",
+    "salah": "وأن لا يجعلنا من أهل الفهم عنه",
+    "benar": "وأن يجعلنا من أهل الفهم عنه",
+    "alasan": "partikel nafi 'la' tertukar tempat ke klausa doa kebaikan, terbukti jelas dari penjelasan asy-Syarqawi sesudahnya"
+  },
+  {
+    "id": "mk4",
+    "f": "sy",
+    "salah": "وأن يجعلنا من الغافلين",
+    "benar": "وأن لا يجعلنا من الغافلين",
+    "alasan": "partikel nafi 'la' hilang dari klausa berlindung dari golongan orang lalai, terbukti dari penjelasan asy-Syarqawi sesudahnya"
+  }
+]

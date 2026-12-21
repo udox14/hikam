@@ -1,0 +1,21 @@
+{
+  "agen": "j1-p3",
+  "paket": 3,
+  "selesai": [
+    "h16a",
+    "h16b",
+    "h62",
+    "h124",
+    "h125",
+    "h128",
+    "h129",
+    "h152",
+    "h167",
+    "h168",
+    "h174",
+    "h186",
+    "mj11",
+    "mj27"
+  ],
+  "catatan": "Seluruh 14/14 unit Paket 3 Jilid 1 selesai (h16a-h16b acuan emas tidak disentuh; 12 unit sisanya ditulis lengkap dan lulus cek_mutu --paket 1 3 --lengkap = 0). 5 koreksi salah cetak di sumber/koreksi/j1-p3.json (h124, h125, h129, h186 mt+sy). 2 SVG dibuat (h125 cermin, mj11 radial). Tidak ada tokoh baru di luar syarah/tokoh.json."
+}

@@ -1,0 +1,20 @@
+{
+  "agen": "j1-p7",
+  "paket": 7,
+  "selesai": [
+    "h19",
+    "h71",
+    "h110",
+    "h134",
+    "h176",
+    "h199",
+    "h202",
+    "h215",
+    "h228",
+    "h250",
+    "mj20",
+    "mj25",
+    "mj41"
+  ],
+  "catatan": "Seluruh 13 bahasan induk paket 7 Jilid 1 selesai dan lulus cek_mutu --paket 1 7 --lengkap & tokoh = 0. Menambahkan 3 tokoh baru (al-Hallaj, Abu Bakr al-Warraq, Ahmad al-Badawi), 7 koreksi salah cetak (h19, h202, h228 x2, h250, mj20, mj25), dan 2 SVG (h202 cermin, h250 tangga). Catatan sumber h228: kata 'زهدتك' jatuh pada teks matan cetakan Dar al-Fikr (data.json) melebihi batas 4 huruf koreksi otomatis sehingga dijaga utuh di pm dan dijelaskan tuntas di kr."
+}

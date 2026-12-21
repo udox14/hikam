@@ -1,0 +1,37 @@
+[
+  {
+    "id": "h124",
+    "f": "sy",
+    "salah": "أحوالك ما يجب",
+    "benar": "أحوالك ما يحب",
+    "alasan": "titik jim pada يجب adalah salah cetak dari ح pada يُحَبُّ (yang dicintai), sejajar dengan ما يُستحسَن sebelumnya dan selaras dengan konteks أحوال (keadaan batin)"
+  },
+  {
+    "id": "h125",
+    "f": "sy",
+    "salah": "حقيقة هو أصدادها، وهي",
+    "benar": "حقيقة هو أضدادها، وهي",
+    "alasan": "huruf shad tanpa titik pada أصدادها adalah salah cetak yang jelas dari huruf dhad pada أضدادها (lawan-lawannya), merujuk kepada الفقر والعجز والذل والضعف sebagai lawan الغنى والقدرة والعزة والقوة"
+  },
+  {
+    "id": "h129",
+    "f": "sy",
+    "salah": "فذلتهم لوجبت لهم عزتهم",
+    "benar": "فذلتهم أوجبت لهم عزتهم",
+    "alasan": "huruf lam pada لوجبت adalah salah cetak dari alif hamzah pada أوجبت (mendatangkan/mewajibkan), karena berfungsi sebagai khabar dari mubtada' فذلتهم tanpa adanya شرط لو sebelumnya"
+  },
+  {
+    "id": "h186",
+    "f": "mt",
+    "salah": "عباراتهم أما لفيضان",
+    "benar": "عباراتهم إما لفيضان",
+    "alasan": "hamzah di atas alif pada أما adalah salah cetak dari إما (berpasangan dengan أو لقصد هداية مريد), sesuai kaidah bahasa Arab dan naskah Ibnu 'Abbad"
+  },
+  {
+    "id": "h186",
+    "f": "sy",
+    "salah": "(أما لفيضان وجد)",
+    "benar": "(إما لفيضان وجد)",
+    "alasan": "hamzah di atas alif pada أما adalah salah cetak dari إما yang berpasangan dengan أو لقصد هداية مريد, selaras dengan koreksi matannya"
+  }
+]
