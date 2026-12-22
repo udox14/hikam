@@ -1,0 +1,20 @@
+{
+  "agen": "j1-p2",
+  "paket": 2,
+  "selesai": [
+    "h46",
+    "h68",
+    "h81",
+    "h140",
+    "h149",
+    "h151",
+    "h182",
+    "h246",
+    "mk2a",
+    "mk2b",
+    "mj1",
+    "mj18",
+    "p1"
+  ],
+  "catatan": "13/13 unit Paket 2 selesai (TOTAL ISSUES: 0); 3 SVG (h46, h149, mk2a); +1 tokoh (Sa'id bin al-Musayyib); 2 koreksi cetak (h182, h246). Sisa unit mk2b, mj1, mj18 tuntas dan lulus cek_mutu.py --paket 1 2 --lengkap."
+}
