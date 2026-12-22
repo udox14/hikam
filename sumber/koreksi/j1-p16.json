@@ -1,0 +1,16 @@
+[
+  {
+    "id": "h171",
+    "f": "mt",
+    "salah": "ولاتستند",
+    "benar": "ولا تستند",
+    "alasan": "dua kata tergabung tanpa spasi; seharusnya wa la tastanidu"
+  },
+  {
+    "id": "h171",
+    "f": "sy",
+    "salah": "لا يقرب فقير لأجل",
+    "benar": "لا يقرب فقيرا لأجل",
+    "alasan": "alif tanwin nashab hilang; maf'ul bih dari yuqarribu sebagaimana lafaz ghaniyyan sesudahnya"
+  }
+]
