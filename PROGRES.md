@@ -1,7 +1,7 @@
 # PROGRES Syarah al-Hikam
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-22 19:19 WIB · sumber: syarqawi_
+_Diperbarui build.py, 2026-12-22 19:24 WIB · sumber: syarqawi_
 
 - **Total: 316 / 316 unit** · buku.json: ✓ · tokoh: 109
 - Bab 0 (muqaddimah): 1 / 1 unit · bab.json ✓
@@ -51,6 +51,7 @@ Status per agen:
 <!-- OTOMATIS:SELESAI -->
 
 ## Posisi Terakhir
+- **2026-12-22** — **PROYEK TUNTAS (Tahap 1 & 2).** Seluruh 24 paket (316/316 unit, 264 hikmah + Muqaddimah, 4 Mukatabat, 41 Munajat, Penutup) selesai, tiap paket lulus `cek_mutu.py --paket 1 N --lengkap` = 0. `gabung.py` → 109 tokoh; `cek_mutu.py --semua` = 0; `build.py` bersih, `dist/Syarah-al-Hikam.html` 7,16 MB (< 10 MB). Statistik: 264 hikmah, 316 unit, 45 SVG (lolos `cek_svg.py jilid-1 --foto` = 0, 46 diuji), 109 tokoh, 139 entri koreksi salah cetak. Audit SVG: `h20`, `h56`, `mj11` diperbaiki (teks luber), SVG `h250` dihapus (panah menembus label). Audit isi independen oleh sub-agen terhenti karena kuota; yang tercatat baru pemeriksaan otomatis dan sampel di `audit/jilid-1.md` — disarankan audit isi lanjutan oleh Claude/Udox.
 - **2026-12-10** — **Sampel disetujui Udox; `PANDUAN.md` dikunci v1.0 & pengerjaan penuh dimulai (`PROMPT-PENUH.md`).** Memasuki Tahap 0 (penuntasan bahan bersama: `bab.json` Bab 2–17, Penutup `p1`, tokoh inti) diikuti fan-out paralel seluruh 310 unit tersisa dan audit akhir.
 - **2026-12-09** — **Sumber selesai (`94c4b77`) & sampel kalibrasi selesai.** Transkripsi lengkap Syarah asy-Syarqawi (cetakan Dar al-Fikr, 190 halaman isi, 51.137 kata, 0 hikmah tanpa syarah) dan rujukan Ibnu 'Abbad & Ibnu 'Ajibah rampung. Seluruh bahan sampel (`buku.json`, `Bab 0`, `Bab 1`, `tokoh.json` 24 tokoh, `m1`, `h1` + SVG `cermin`, `h12` + koreksi salah cetak, `h16a`–`h16b` multi-bagian) telah lulus `cek_mutu.py` = 0, `cek_svg.py h1 --foto` = 0, inspeksi visual pembaca terang/gelap (desktop & HP 390px), dan **audit silang independen** (seluruh 5 temuan kritis & 5 penyempurnaan sudah diperbaiki).
 
@@ -99,6 +100,8 @@ Setiap agen wajib membaca acuan emas ini sebelum menulis untuk menyelaraskan mut
   - `zarruq.txt`: belum ada teks digital bersih (scan OCR sangat rusak); merujuk pandangan Ahmad Zarruq dengan parafrase ilmiah tanpa mengutip lafaz harfiah.
 - **Perkiraan ukuran awal (dari jumlah kata sumber)**: 51.137 kata × ~80 byte ≈ 4,1 MB (di bawah batas 9,5 MB; diperhalus ulang setelah sampel kalibrasi selesai dibangun).
 - **Tokoh**: `sumber/tokoh-warisan.json` = 342 entri lengkap dari proyek Mughtarrin.
+
+- **Catatan pemecahan/teks sumber (Tahap 1)**: `h45` ekor syarah memuat pembuka syarah `h46` (dipertahankan, dijelaskan di `kr`); `h263` akhir matan/syarah memuat jembatan `الفكرة…` dari `h262` (kr); `h33` redaksi `مما تقدم` dibiarkan (kr); `mk4` `﴿وبذكري فليتنعموا﴾` dibungkus `qw` padahal bukan ayat (kr); `h228.mt` cetakan Dar al-Fikr `إن رغبتك البدايات النهايات` kehilangan `زهدتك` (dipertahankan persis, diberi kurung di terjemah, kr); `h256` syarah di data.json memuat syarah `h257` dan terpotong di `فقوله`.
 
 ## Koreksi Naskah
 - Salah cetak yang jelas **dikoreksi** lewat `sumber/koreksi/*.json` (`f`: `mt` matan / `sy` syarah); `data.json` tetap sama dengan sumber.

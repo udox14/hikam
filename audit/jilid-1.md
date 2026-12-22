@@ -1,0 +1,238 @@
+# Audit 
+
+## 1. Unit yang belum lulus cek_mutu (0)
+
+## 2. Sampel acak pemeriksaan isi (terjemah matan & syarah setia dan utuh, penjelasan dalam, dalil sahih, catatan kritis tepat, tidak ada teks terlewat)
+- Paket 1: mk1c, mj2, mk1d
+- Paket 2: h68, mj1, h151
+- Paket 3: h62, h16a, h174
+- Paket 4: h105, h177, h94
+- Paket 5: h157, h64, h22
+- Paket 6: h178, h190, mj5
+- Paket 7: h199, h250, h228
+- Paket 8: h224, h144, h142
+- Paket 9: h198, h40, h132
+- Paket 10: h264, h120, h92
+- Paket 11: h57, h67, h118
+- Paket 12: h187, h80, h226
+- Paket 13: h158, h29, h39
+- Paket 14: h258, h217, h204
+- Paket 15: h240, h42, h63
+- Paket 16: h171, h201, h121
+- Paket 17: mj32, h197, h82
+- Paket 18: h31, h143, h156
+- Paket 19: h36, h52, h32
+- Paket 20: h239, h99, h225
+- Paket 21: h165, h21, h93
+- Paket 22: h114, h72, mj38
+- Paket 23: h219, h205, h11
+- Paket 24: mj19, h4, h50
+
+## 3. SVG (uji render: python3 cek_svg.py jilid-1 --foto, lalu LIHAT fotonya)
+- h1.ex: cermin
+- h8.ex: timbangan
+- h10.ex: tangga
+- h20.ex: sungai
+- h21.ex: radial
+- h29.ex: cermin
+- h36.ex: tangga
+- h42.ex: cermin
+- h46.ex: tangga
+- h47.ex: tangga
+- h48.ex: cermin
+- h56.ex: cermin
+- h59.ex: cermin
+- h60.ex: cermin
+- h64.ex: venn
+- h67.ex: cermin
+- h80.ex: spektrum
+- h85.ex: cermin
+- h92.ex: tangga
+- h96.ex: timbangan
+- h111.ex: timbangan
+- h112.ex: timbangan
+- h116.ex: cermin
+- h125.ex: cermin
+- h133.ex: cermin
+- h146.ex: cermin
+- h149.ex: timbangan
+- h159.ex: cermin
+- h163.ex: tangga
+- h188.ex: tangga
+- h192.ex: timbangan
+- h193.ex: timbangan
+- h202.ex: cermin
+- h203.ex: cermin
+- h208.ex: lingkaran
+- h232.ex: timbangan
+- h245.ex: radial
+- h247.ex: radial
+- h250.ex: tangga
+- h254.ex: spektrum
+- h258.ex: tangga
+- mk1d.ex: sungai
+- mk2a.ex: spektrum
+- mk3.ex: cermin
+- mk4.ex: tangga
+- mj3.ex: timbangan
+- mj11.ex: radial
+
+## 4. Penilaian hadits yang perlu dicek ulang (kr menyebut shahih/hasan)
+- h3
+- h6
+- h7
+- h9
+- h10
+- h11
+- h12
+- h16b
+- h17
+- h18
+- h20
+- h21
+- h24
+- h25
+- h26
+- h27
+- h28
+- h37
+- h39
+- h40
+- h42
+- h44
+- h45
+- h46
+- h47
+- h48
+- h49
+- h60
+- h61
+- h63
+- h69
+- h70
+- h71
+- h72
+- h73
+- h76
+- h77
+- h78
+- h79
+- h80
+- h82
+- h85
+- h86
+- h87
+- h88
+- h92
+- h94
+- h95
+- h96
+- h99
+- h100
+- h102
+- h105
+- h106
+- h113
+- h116
+- h117
+- h118
+- h119
+- h120
+- h124
+- h126
+- h130
+- h131
+- h132
+- h133
+- h134
+- h136
+- h137
+- h138
+- h139
+- h142
+- h143
+- h145
+- h146
+- h147
+- h148
+- h149
+- h150
+- h151
+- h152
+- h156
+- h158
+- h162
+- h164
+- h165
+- h166
+- h167
+- h169
+- h172
+- h173
+- h174
+- h175
+- h176
+- h177
+- h183
+- h185
+- h190
+- h191
+- h192
+- h194
+- h195
+- h196
+- h197
+- h198
+- h200
+- h202
+- h208
+- h209
+- h210
+- h213
+- h215
+- h216
+- h219
+- h222
+- h224
+- h225
+- h227
+- h228
+- h229
+- h230
+- h233
+- h235
+- h236
+- h237
+- h238
+- h239
+- h244
+- h245
+- h246
+- h249
+- h250
+- h251
+- h253
+- h258
+- h260
+- h262
+- h263
+- h264
+- mk1c
+- mk1d
+- mk2a
+- mk2b
+- mk3
+- mk4
+- mj2
+- mj7
+- mj8
+- mj14
+- mj16
+- mj17
+- mj19
+- mj20
+- mj22
+- mj25
+- mj28
+- mj29
+- mj32
