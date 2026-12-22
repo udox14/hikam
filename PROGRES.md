@@ -1,30 +1,53 @@
 # PROGRES Syarah al-Hikam
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-10 05:25 WIB · sumber: syarqawi_
+_Diperbarui build.py, 2026-12-22 19:19 WIB · sumber: syarqawi_
 
-- **Total: 5 / 316 unit** · buku.json: ✓ · tokoh: 24
+- **Total: 316 / 316 unit** · buku.json: ✓ · tokoh: 109
 - Bab 0 (muqaddimah): 1 / 1 unit · bab.json ✓
-- Bab 1 (hikmah): 4 / 21 unit · bab.json ✓
-- Bab 2 (hikmah): 0 / 20 unit
-- Bab 3 (hikmah): 0 / 20 unit
-- Bab 4 (hikmah): 0 / 20 unit
-- Bab 5 (hikmah): 0 / 20 unit
-- Bab 6 (hikmah): 0 / 20 unit
-- Bab 7 (hikmah): 0 / 20 unit
-- Bab 8 (hikmah): 0 / 20 unit
-- Bab 9 (hikmah): 0 / 20 unit
-- Bab 10 (hikmah): 0 / 20 unit
-- Bab 11 (hikmah): 0 / 20 unit
-- Bab 12 (hikmah): 0 / 20 unit
-- Bab 13 (hikmah): 0 / 20 unit
-- Bab 14 (hikmah): 0 / 4 unit
-- Bab 15 (mukatabat): 0 / 8 unit
-- Bab 16 (munajat): 0 / 41 unit
-- Bab 17 (penutup): 0 / 1 unit
+- Bab 1 (hikmah): 21 / 21 unit · bab.json ✓
+- Bab 2 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 3 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 4 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 5 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 6 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 7 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 8 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 9 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 10 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 11 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 12 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 13 (hikmah): 20 / 20 unit · bab.json ✓
+- Bab 14 (hikmah): 4 / 4 unit · bab.json ✓
+- Bab 15 (mukatabat): 8 / 8 unit · bab.json ✓
+- Bab 16 (munajat): 41 / 41 unit · bab.json ✓
+- Bab 17 (penutup): 1 / 1 unit · bab.json ✓
 
 Status per agen:
-- (belum ada)
+- `j1-p1`: 11 unit selesai · catatan: Seluruh 11/11 unit Paket 1 (termasuk mk1a-mk1d + mj2 + mj30) selesai dan lulus cek_mutu (TOTAL ISSUES: 0).
+- `j1-p10`: 13 unit selesai · catatan: Seluruh 13/13 unit Paket 10 selesai dan lulus cek_mutu.py --paket 1 10 --lengkap (TOTAL ISSUES: 0). 2 SVG ditambahkan (h92 tangga, h247 radial). 1 koreksi cetak
+- `j1-p11`: 13 unit selesai · catatan: Seluruh 13/13 unit Paket 11 Jilid 1 selesai dan lulus cek_mutu.py --paket 1 11 --lengkap = 0. Termasuk 1 SVG cermin pada h67 dan 9 entri koreksi cetak di sumber
+- `j1-p12`: 12 unit selesai · catatan: 12/14 unit lulus cek_mutu.py (0 issues). Lanjut dua unit terakhir: h245 dan mj6.
+- `j1-p13`: 14 unit selesai · catatan: 14/14 unit paket 13 selesai dan lulus cek_mutu.py --paket 1 13 --lengkap = 0. Perbaikan unit lama: pecah ps[0] h158 (<=70 kata) dan perbaikan escape kutip JSON 
+- `j1-p14`: 13 unit selesai · catatan: Seluruh 13/13 unit paket 14 Jilid 1 selesai dan lulus cek_mutu.py --paket 1 14 --lengkap (TOTAL ISSUES: 0). Memuat 2 SVG (h116 cermin, h258 tangga) dan 5 koreks
+- `j1-p15`: 8 unit selesai · catatan: h23, h42 (SVG cermin), h63, h90, h123, h148, h155 selesai dengan TOTAL ISSUES: 0. Koreksi cetak h123 & h155 di sumber/koreksi/j1-p15.json.
+- `j1-p16`: 13 unit selesai · catatan: 13/13 selesai dengan TOTAL ISSUES: 0 (h8 dengan SVG timbangan; h163 dengan SVG tangga; h136 diperbaiki; h171 dengan 2 koreksi cetak di sumber/koreksi/j1-p16.jso
+- `j1-p17`: 13 unit selesai · catatan: Seluruh 13 unit Paket 17 Jilid 1 tuntas (h1 dan h70 tidak disentuh; 11 unit tersisa ditulis lengkap, ditambah 1 tokoh tambahan Abu 'Ali ad-Daqqaq, 4 entri korek
+- `j1-p18`: 13 unit selesai · catatan: Seluruh 13 unit paket 18 selesai dan lolos cek_mutu.py --paket 1 18 --lengkap & tokoh = 0. Menambahkan 5 tokoh baru di tokoh-tambahan/j1-p18.json, 3 koreksi sal
+- `j1-p19`: 13 unit selesai · catatan: Seluruh 13/13 unit paket 19 selesai (2 SVG: h36 tangga, mj3 timbangan; 6 koreksi salah cetak di sumber/koreksi/j1-p19.json; 4 tokoh tambahan di syarah/tokoh-tam
+- `j1-p2`: 13 unit selesai · catatan: 13/13 unit Paket 2 selesai (TOTAL ISSUES: 0); 3 SVG (h46, h149, mk2a); +1 tokoh (Sa'id bin al-Musayyib); 2 koreksi cetak (h182, h246). Sisa unit mk2b, mj1, mj18
+- `j1-p20`: 13 unit selesai · catatan: Seluruh 13/13 unit paket 20 jilid 1 selesai dan lulus cek_mutu.py --paket 1 20 --lengkap (TOTAL ISSUES: 0); 3 koreksi cetak di sumber/koreksi/j1-p20.json; 2 SVG
+- `j1-p21`: 14 unit selesai · catatan: Seluruh 14 unit paket 1 21 selesai dan lolos cek_mutu.py --paket 1 21 --lengkap dengan TOTAL ISSUES: 0. 2 SVG dibuat (h21 radial, h232 timbangan); 7 koreksi sal
+- `j1-p22`: 13 unit selesai · catatan: Seluruh 13/13 unit paket 22 Jilid 1 selesai; 8 koreksi cetak di sumber/koreksi/j1-p22.json; 4 tokoh tambahan di syarah/tokoh-tambahan/j1-p22.json; 2 SVG (h60 ce
+- `j1-p23`: 14 unit selesai · catatan: Seluruh 14 unit paket 23 (Jilid 1) selesai dan lulus cek_mutu.py --paket 1 23 --lengkap (TOTAL ISSUES: 0). Koreksi cetak di sumber/koreksi/j1-p23.json (h169 mt/
+- `j1-p24`: 13 unit selesai · catatan: Semua 13/13 unit paket 24 Jilid 1 selesai (h12 acuan emas dipertahankan utuh; 12 unit baru ditulis lengkap, 2 SVG opsional di h47 tangga dan h254 spektrum, 7 ko
+- `j1-p3`: 14 unit selesai · catatan: Seluruh 14/14 unit Paket 3 Jilid 1 selesai (h16a-h16b acuan emas tidak disentuh; 12 unit sisanya ditulis lengkap dan lulus cek_mutu --paket 1 3 --lengkap = 0). 
+- `j1-p4`: 13 unit selesai · catatan: 13/13 induk selesai dan lulus cek_mutu.py --paket 1 4 --lengkap & tokoh (TOTAL ISSUES: 0). Tokoh baru: 1 ('Utbah al-Ghulam). Koreksi cetak: 12 entri (h45: 2, mk
+- `j1-p5`: 13 unit selesai · catatan: Seluruh 13 bahasan induk paket 5 (h17, h20, h22, h54, h64, h119, h122, h157, h172, h209, h212, mk3, mj14) selesai dan lulus cek_mutu --paket 1 5 --lengkap (TOTA
+- `j1-p6`: 13 unit selesai · catatan: Seluruh 13/13 bahasan induk paket 6 selesai dan lulus cek_mutu.py --paket 1 6 --lengkap TOTAL ISSUES: 0. Tokoh baru: 1 (Abu Hafsh al-Haddad di syarah/tokoh-tamb
+- `j1-p7`: 13 unit selesai · catatan: Seluruh 13 bahasan induk paket 7 Jilid 1 selesai dan lulus cek_mutu --paket 1 7 --lengkap & tokoh = 0. Menambahkan 3 tokoh baru (al-Hallaj, Abu Bakr al-Warraq, 
+- `j1-p8`: 14 unit selesai · catatan: Seluruh 14 bahasan induk paket 8 Jilid 1 selesai dan lulus cek_mutu.py --paket 1 8 --lengkap (TOTAL ISSUES: 0). Termasuk 2 SVG (h111 timbangan, h159 cermin) dan
+- `j1-p9`: 13 unit selesai · catatan: Seluruh 13/13 unit Paket 9 selesai dan lulus cek_mutu.py --paket 1 9 --lengkap = 0. Koreksi cetak di sumber/koreksi/j1-p9.json: h40 (mt & sy: متنا->مننا), h244 
 <!-- OTOMATIS:SELESAI -->
 
 ## Posisi Terakhir

@@ -1,0 +1,18 @@
+{
+  "selesai": [
+    "h4",
+    "h12",
+    "h47",
+    "h50",
+    "h58",
+    "h65",
+    "h104",
+    "h145",
+    "h222",
+    "h254",
+    "mj4",
+    "mj19",
+    "mj37"
+  ],
+  "catatan": "Semua 13/13 unit paket 24 Jilid 1 selesai (h12 acuan emas dipertahankan utuh; 12 unit baru ditulis lengkap, 2 SVG opsional di h47 tangga dan h254 spektrum, 7 koreksi cetak di sumber/koreksi/j1-p24.json). Hasil python3 cek_mutu.py --paket 1 24 --lengkap: TOTAL ISSUES: 0."
+}

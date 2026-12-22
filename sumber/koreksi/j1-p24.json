@@ -1,0 +1,51 @@
+[
+  {
+    "id": "h4",
+    "f": "sy",
+    "salah": "إما تدبير أمور معاشه",
+    "benar": "أما تدبير أمور معاشه",
+    "alasan": "hamzah tercetak di bawah alif (imma); susunan kalimat yang dijawab huruf fa' pada 'fala ba'sa bihi' menuntut huruf tafshil amma ('adapun pengaturan urusan penghidupannya')"
+  },
+  {
+    "id": "h50",
+    "f": "mt",
+    "salah": "إذا وجهك فضله",
+    "benar": "إذا واجهك فضله",
+    "alasan": "alif setelah wawu hilang pada cetakan Dar al-Fikr; lafaz baku pada naskah matan standar serta syarah Ibnu 'Abbad dan Ibnu 'Ajibah adalah wajaha-ka (sejajar wazan dengan qabalaka)"
+  },
+  {
+    "id": "h50",
+    "f": "sy",
+    "salah": "إذا وجهك فضله",
+    "benar": "إذا واجهك فضله",
+    "alasan": "alif setelah wawu hilang pada kutipan matan di syarah cetakan Dar al-Fikr; lafaz yang tepat adalah wajaha-ka"
+  },
+  {
+    "id": "h58",
+    "f": "mt",
+    "salah": "إليك ) قل",
+    "benar": "إليك (قل",
+    "alasan": "tanda kurung buka pengapit ayat terbalik tercetak ')' pada naskah sumber"
+  },
+  {
+    "id": "h65",
+    "f": "mt",
+    "salah": ")سنستدرجهم من حيث لا يعلمون(",
+    "benar": "(سنستدرجهم من حيث لا يعلمون)",
+    "alasan": "sepasang tanda kurung pengapit ayat tercetak terbalik ')...(' pada naskah sumber"
+  },
+  {
+    "id": "h104",
+    "f": "sy",
+    "salah": "أي تحليها على قلوبهم",
+    "benar": "أي تجليها على قلوبهم",
+    "alasan": "titik huruf jim hilang sehingga tercetak ha'; sebelumnya asy-Syarqawi sendiri menggunakan istilah 'tajalli aushafihi 'ala qulubil-'arifin'"
+  },
+  {
+    "id": "h104",
+    "f": "sy",
+    "salah": "ويفرح بحصوها",
+    "benar": "ويفرح بحصولها",
+    "alasan": "huruf lam hilang dari kata bi-hushuliha ('bergembira atas tercapainya perkara yang kekal tersebut')"
+  }
+]
