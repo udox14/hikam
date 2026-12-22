@@ -1,0 +1,44 @@
+[
+  {
+    "id": "h76",
+    "f": "sy",
+    "salah": "وهو آمن مكر الله الخفي",
+    "benar": "وهو من مكر الله الخفي",
+    "alasan": "alif mamdudah berlebih sebelum 'min' pada cetakan Dar al-Fikr; dalam rujukan Ibnu 'Abbad tertulis 'wa huwa min makrillahi al-khafiyy' (hal itu termasuk makar Allah yang samar)"
+  },
+  {
+    "id": "h77",
+    "f": "sy",
+    "salah": "بل هو ملاحظة في حال إشارته",
+    "benar": "بل هو ملاحظه في حال إشارته",
+    "alasan": "ta' marbuthah salah cetak dari ha' dhamir (mulahizhuhu) yang merujuk kepada Allah"
+  },
+  {
+    "id": "h77",
+    "f": "sy",
+    "salah": "لأنه حينئذ ملاحظا أن هناك",
+    "benar": "لأنه حينئذ ملاحظ أن هناك",
+    "alasan": "alif tanwin nashab berlebih pada khabar 'anna' yang seharusnya marfu' (mulahizhun)"
+  },
+  {
+    "id": "h109",
+    "f": "sy",
+    "salah": "اعتقادك أنه لم يستحب لك",
+    "benar": "اعتقادك أنه لم يستجب لك",
+    "alasan": "titik huruf jim hilang sehingga tercetak ha'; dalam konteks pengabulan doa dan syarah Ibnu 'Abbad tertulis 'lam yastajib laka' (tidak mengabulkan untukmu)"
+  },
+  {
+    "id": "h213",
+    "f": "sy",
+    "salah": "في مقام الهيبة والإنس",
+    "benar": "في مقام الهيبة والأنس",
+    "alasan": "hamzah qatha' di bawah alif (al-ins, manusia) salah cetak dari hamzah di atas alif (al-uns, keakraban batin), pasangan baku al-haibah dalam kutipan 'Awarif al-Ma'arif dan Ibnu 'Abbad"
+  },
+  {
+    "id": "h213",
+    "f": "sy",
+    "salah": "لا ينقطع أبدا الآباد",
+    "benar": "لا ينقطع أبد الآباد",
+    "alasan": "alif tanwin berlebih pada kata 'abad' yang menjadi mudhaf bagi 'al-abad', sebagaimana tertulis benar pada kutipan 'Awarif al-Ma'arif dalam Ibnu 'Abbad"
+  }
+]

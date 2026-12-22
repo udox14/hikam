@@ -1,0 +1,7 @@
+{
+  "agen": "j1-p19",
+  "paket": 19,
+  "jilid": 1,
+  "selesai": ["h32", "h36", "h52", "h76", "h77", "h109", "h183", "h194", "h213", "h227", "h236", "h255", "mj3"],
+  "catatan": "Seluruh 13/13 unit paket 19 selesai (2 SVG: h36 tangga, mj3 timbangan; 6 koreksi salah cetak di sumber/koreksi/j1-p19.json; 4 tokoh tambahan di syarah/tokoh-tambahan/j1-p19.json) dan lulus cek_mutu.py --paket 1 19 --lengkap & tokoh = 0."
+}
