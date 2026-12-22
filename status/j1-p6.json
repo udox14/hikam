@@ -1,0 +1,6 @@
+{
+  "agen": "j1-p6",
+  "paket": 6,
+  "selesai": ["h18", "h25", "h53", "h56", "h101", "h141", "h178", "h180", "h188", "h190", "h242", "mj5", "mj7"],
+  "catatan": "Seluruh 13/13 bahasan induk paket 6 selesai dan lulus cek_mutu.py --paket 1 6 --lengkap TOTAL ISSUES: 0. Tokoh baru: 1 (Abu Hafsh al-Haddad di syarah/tokoh-tambahan/j1-p6.json). Koreksi salah cetak: 8 entri pada 5 unit (h18, h141, h178, h190, mj7) di sumber/koreksi/j1-p6.json. SVG: 2 (h56 cermin, h188 tangga)."
+}

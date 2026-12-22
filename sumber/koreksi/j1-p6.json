@@ -1,0 +1,58 @@
+[
+  {
+    "id": "h18",
+    "f": "mt",
+    "salah": "أحالتك",
+    "benar": "إحالتك",
+    "alasan": "mashdar dari ahala adalah ihalah dengan hamzah qath'i kasrah di bawah alif (إحالتك), bukan hamzah fathah (أحالتك)"
+  },
+  {
+    "id": "h18",
+    "f": "sy",
+    "salah": "أحالتك",
+    "benar": "إحالتك",
+    "alasan": "mashdar dari ahala adalah ihalah dengan hamzah qath'i kasrah di bawah alif (إحالتك), bukan hamzah fathah (أحالتك)"
+  },
+  {
+    "id": "h141",
+    "f": "sy",
+    "salah": "بإنباته",
+    "benar": "بإثباته",
+    "alasan": "titik tsa tertukar menjadi nun pada kutipan matan; matan dan penjelasan asy-Syarqawi tepat sesudahnya berbunyi بإثبات الله لها"
+  },
+  {
+    "id": "h178",
+    "f": "sy",
+    "salah": "فتقصير",
+    "benar": "فتصير",
+    "alasan": "huruf qaf berlebih sebelum shad; maknanya fatashiru (maka engkau menjadi mampu), sejajar dengan فتصير عزيزا dan فتصير قويا tepat sebelum dan sesudahnya"
+  },
+  {
+    "id": "h190",
+    "f": "sy",
+    "salah": "الرية",
+    "benar": "الرؤية",
+    "alasan": "huruf wawu berhamzah hilang pada kata ar-ru'yah (الرؤية); merujuk langsung pada lafaz إلا أن ترى sebelumnya dan tertulis الرؤية dalam syarah Ibnu 'Abbad"
+  },
+  {
+    "id": "mj7",
+    "f": "mt",
+    "salah": "الحفي به",
+    "benar": "الحفي بي",
+    "alasan": "ya' mutakallim tercetak ha'; konteks munajat adalah kata ganti orang pertama (لي، لي، بي) sebagaimana naskah standar Munajat al-Hikam"
+  },
+  {
+    "id": "mj7",
+    "f": "sy",
+    "salah": "الحفي به",
+    "benar": "الحفي بي",
+    "alasan": "ya' mutakallim tercetak ha' pada kutipan matan munajat; konteksnya kata ganti orang pertama (لي، لي، بي)"
+  },
+  {
+    "id": "mj7",
+    "f": "sy",
+    "salah": "حزائننا",
+    "benar": "خزائننا",
+    "alasan": "titik kha' hilang menjadi ha'; maknanya khaza'inuna (perbendaharaan Kami penuh dengan ibadah/khidmat)"
+  }
+]

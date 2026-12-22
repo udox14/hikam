@@ -1,0 +1,65 @@
+[
+  {
+    "id": "h137",
+    "f": "sy",
+    "salah": "في مان",
+    "benar": "في مكان",
+    "alasan": "huruf kaf hilang; maknanya tempat (makan), sesuai konteks dan redaksi asal Latha'if al-Minan yang dikutip Ibnu 'Abbad"
+  },
+  {
+    "id": "h173",
+    "f": "sy",
+    "salah": "عند هؤلاء دبا",
+    "benar": "عند هؤلاء أدبا",
+    "alasan": "huruf alif di awal kata hilang; maknanya adab (adaban), sesuai konteks dan redaksi paralel dalam syarah Ibnu 'Abbad"
+  },
+  {
+    "id": "h181",
+    "f": "sy",
+    "salah": "لما يغتريه",
+    "benar": "لما يعتريه",
+    "alasan": "titik berlebih pada huruf ain sehingga tercetak ghain; maknanya ya'tarihi (menimpanya), sesuai kaidah bahasa dan redaksi paralel dalam syarah Ibnu 'Abbad"
+  },
+  {
+    "id": "h185",
+    "f": "sy",
+    "salah": "مسكوف الأنوار",
+    "benar": "مكسوف الأنوار",
+    "alasan": "posisi huruf kaf dan sin tertukar; maknanya maksuf (tertutup/gerhana cahayanya), sesuai matan dan kutipan Latha'if al-Minan di syarah Ibnu 'Abbad"
+  },
+  {
+    "id": "mk1a",
+    "f": "mt",
+    "salah": "ينصرني وينصرني ولا ينصر علي",
+    "benar": "ينصرني وينصر بي ولا ينصر علي",
+    "alasan": "huruf ba' tertukar dengan nun lalu tersambung; maknanya menolongku dan menolong orang lain melaluiku, dibuktikan tegas oleh penutup syarah asy-Syarqawi di mk1d (nasyarahumullahu ta'ala wa nashara bihim wa lam yanshur 'alaihim)"
+  },
+  {
+    "id": "mk1a",
+    "f": "sy",
+    "salah": "نجمع مجلة",
+    "benar": "جمع مجلة",
+    "alasan": "kelebihan huruf nun di awal kata jam'u; maknanya bentuk jamak dari majallah"
+  },
+  {
+    "id": "mk1b",
+    "f": "sy",
+    "salah": "ثمرة ذلك الطالب",
+    "benar": "ثمرة ذلك الطلب",
+    "alasan": "kelebihan huruf alif; konteks kalimat membicarakan buah dari pencarian (ath-thalab) yang kembali kepada hamba"
+  },
+  {
+    "id": "mk1d",
+    "f": "sy",
+    "salah": "(وينصرني) أحبابي",
+    "benar": "(وينصر بي) أحبابي",
+    "alasan": "huruf ba' tertukar dengan nun lalu tersambung; sesuai kaidah bahasa Arab dan kalimat penutup asy-Syarqawi sendiri (wa nashara bihim)"
+  },
+  {
+    "id": "mk1d",
+    "f": "sy",
+    "salah": "لا أشد لها فعلا",
+    "benar": "لا أشهد لها فعلا",
+    "alasan": "huruf ha' hilang; maknanya tidak menyaksikan perbuatan bagi nafsu (la asyhadu), selaras dengan kalimat sebelumnya (syuhud nafsi) dan sesudahnya (bal usyahidu)"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "h20",
+    "f": "sy",
+    "salah": "ابتلاء واختيار",
+    "benar": "ابتلاء واختبار",
+    "alasan": "fitnah bermakna ibtila' wa ikhtibar (ujian dan cobaan), bukan ikhtiyar (pilihan); titik satu ba' (ب) salah cetak menjadi titik dua ya' (ي)"
+  },
+  {
+    "id": "h54",
+    "f": "sy",
+    "salah": "مقبلا عليك بالاشتغال",
+    "benar": "مقبلا عليه بالاشتغال",
+    "alasan": "menjelaskan frasa 'عليه واردا' (menghadap kepada Allah); huruf ha' (ه) salah cetak menjadi kaf (ك) akibat pengaruh kata 'عليك' sebelumnya"
+  },
+  {
+    "id": "h64",
+    "f": "sy",
+    "salah": "﴿أما بنعمة ربك فحدث﴾",
+    "benar": "﴿وأما بنعمة ربك فحدث﴾",
+    "alasan": "huruf wawu (و) di awal ayat QS. adh-Dhuha: 11 terlewat pada cetakan"
+  }
+]

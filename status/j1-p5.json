@@ -1,0 +1,20 @@
+{
+  "agen": "j1-p5",
+  "paket": 5,
+  "selesai": [
+    "h17",
+    "h20",
+    "h22",
+    "h54",
+    "h64",
+    "h119",
+    "h122",
+    "h157",
+    "h172",
+    "h209",
+    "h212",
+    "mk3",
+    "mj14"
+  ],
+  "catatan": "Seluruh 13 bahasan induk paket 5 (h17, h20, h22, h54, h64, h119, h122, h157, h172, h209, h212, mk3, mj14) selesai dan lulus cek_mutu --paket 1 5 --lengkap (TOTAL ISSUES: 0). 3 SVG (h20 sungai, h64 venn, mk3 cermin), 3 koreksi salah cetak (h20, h54, h64), 2 tokoh baru (Abu 'Utsman al-Hiri, Abu al-Qasim an-Nashrabadzi)."
+}
