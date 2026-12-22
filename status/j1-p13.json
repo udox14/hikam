@@ -1,0 +1,4 @@
+{
+  "selesai": ["h24", "h27", "h29", "h39", "h41", "h87", "h96", "h130", "h158", "h210", "h220", "h221", "h238", "mj36"],
+  "catatan": "14/14 unit paket 13 selesai dan lulus cek_mutu.py --paket 1 13 --lengkap = 0. Perbaikan unit lama: pecah ps[0] h158 (<=70 kata) dan perbaikan escape kutip JSON h210. Koreksi cetak di sumber/koreksi/j1-p13.json (h29, h87, h96, h210, mj36). Catatan pemecahan sumber: akhir syarah h87 di data.json memuat awal syarah h88 ('(العطاء من الخلق)... وإن شئت قلت'); sudah diterjemahkan utuh dan dijelaskan transparan di kr h87. 2 SVG selesai (cermin di h29, timbangan di h96)."
+}

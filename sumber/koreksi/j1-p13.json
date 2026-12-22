@@ -1,0 +1,37 @@
+[
+  {
+    "id": "h29",
+    "f": "sy",
+    "salah": "وإن شئت قلت محذوفين وهم أهل الشهود",
+    "benar": "وإن شئت قلت مجذوبين وهم أهل الشهود",
+    "alasan": "salah cetak jelas (huruf jim menjadi ha' dan ba' menjadi fa'); seluruh konteks sebelum dan sesudahnya membagi ahli Allah menjadi majdzubin (أهل الجذب / المرادون المجذوبون) dan salikin (المريدون السالكون)"
+  },
+  {
+    "id": "h87",
+    "f": "sy",
+    "salah": "(إحسان) حيت لم يغب قلبك",
+    "benar": "(إحسان) حيث لم يغب قلبك",
+    "alasan": "salah cetak jelas (huruf tsa' tercetak ta' bertitik dua); maknanya haitsu (sekiranya/manakala hatimu tidak lalai)"
+  },
+  {
+    "id": "h96",
+    "f": "sy",
+    "salah": "انكسار العاصي خبر من صولة المطيع",
+    "benar": "انكسار العاصي خير من صولة المطيع",
+    "alasan": "salah cetak jelas (huruf ya' tercetak ba'); ucapan masyhur Abu Madyan adalah khairun (lebih baik), selaras dengan rujukan syarah Ibnu 'Ajibah"
+  },
+  {
+    "id": "h210",
+    "f": "sy",
+    "salah": "على الحقيقة له عبد أو شيء مما دونه",
+    "benar": "على الحقيقة له عبدا وشيء مما دونه",
+    "alasan": "salah cetak jelas (spasi bergeser antara alif tanwin dan wawu al-hal sehingga 'عبدا وشيء' tercetak 'عبد أو شيء'); maknanya engkau tidak akan menjadi hamba-Nya secara hakiki sementara masih ada sesuatu selain-Nya yang memperbudakmu"
+  },
+  {
+    "id": "mj36",
+    "f": "sy",
+    "salah": "وعدم ظفر بالطلوب",
+    "benar": "وعدم ظفر بالمطلوب",
+    "alasan": "salah cetak jelas (huruf mim hilang pada al-mathlub); maknanya tidak memperoleh apa yang dicari atau diharapkan"
+  }
+]
