@@ -1,0 +1,51 @@
+[
+  {
+    "id": "h13",
+    "f": "sy",
+    "salah": "لنشط المريد",
+    "benar": "لينشط المريد",
+    "alasan": "huruf ya' mudhara'ah hilang sehingga tercetak لنشط; yang benar لينشط المريد (untuk membangkitkan semangat murid)"
+  },
+  {
+    "id": "h75",
+    "f": "mt",
+    "salah": "خير ماتطلبه منه",
+    "benar": "خير ما تطلبه منه",
+    "alasan": "kata ma dan tathlubuhu tercetak menyatu tanpa spasi; pada syarah asy-Syarqawi dan naskah standar tertulis terpisah ما تطلبه"
+  },
+  {
+    "id": "h165",
+    "f": "mt",
+    "salah": "وخفى عن الأبصار",
+    "benar": "وخفي عن الأبصار",
+    "alasan": "titik huruf ya' pada fi'il madhi khafiya hilang sehingga tercetak alif maqshurah; di syarah asy-Syarqawi sendiri tertulis خفي"
+  },
+  {
+    "id": "h214",
+    "f": "sy",
+    "salah": "بآداب الحصرة",
+    "benar": "بآداب الحضرة",
+    "alasan": "titik huruf dhad hilang sehingga tercetak shad (الحصرة); yang benar الحضرة (adab-adab hadirat Allah)"
+  },
+  {
+    "id": "h214",
+    "f": "sy",
+    "salah": "بل أزدنا القرب",
+    "benar": "بل أردنا القرب",
+    "alasan": "titik berlebih pada huruf ra' sehingga tercetak zay (أزدنا); yang benar أردنا القرب (melainkan jika kita memaksudkan kedekatan fisik)"
+  },
+  {
+    "id": "h216",
+    "f": "sy",
+    "salah": "التي كانت معتادا لها",
+    "benar": "التي كنت معتادا لها",
+    "alasan": "tambahan alif pada fi'il kunta sehingga tercetak كانت padahal khabarnya mudzakkar manshub (معتادا); yang benar كنت معتادا لها"
+  },
+  {
+    "id": "mj21",
+    "f": "sy",
+    "salah": ") مسكوا (",
+    "benar": ") مكسوا (",
+    "alasan": "huruf sin dan kaf tertukar sehingga tercetak مسكوا; yang benar مكسوا (diselimuti/berpakaian), sebagaimana tertulis مكسوا بكسوة الأنوار di paragraf kedua syarah ini"
+  }
+]

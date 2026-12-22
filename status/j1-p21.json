@@ -1,0 +1,19 @@
+{
+  "selesai": [
+    "h13",
+    "h21",
+    "h75",
+    "h93",
+    "h165",
+    "h196",
+    "h214",
+    "h216",
+    "h231",
+    "h232",
+    "h243",
+    "mj15",
+    "mj21",
+    "mj34"
+  ],
+  "catatan": "Seluruh 14 unit paket 1 21 selesai dan lolos cek_mutu.py --paket 1 21 --lengkap dengan TOTAL ISSUES: 0. 2 SVG dibuat (h21 radial, h232 timbangan); 7 koreksi salah cetak jelas dicatat di sumber/koreksi/j1-p21.json (h13, h75, h165, h214 x2, h216, mj21). Tidak ada tokoh tambahan yang diperlukan."
+}
