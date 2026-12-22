@@ -1,0 +1,23 @@
+[
+  {
+    "id": "h40",
+    "f": "mt",
+    "salah": "إلا متنا",
+    "benar": "إلا مننا",
+    "alasan": "tashhif titik ta' pada huruf nun; maknanya 'minanan' (karunia dan nikmat), dibuktikan oleh tafsir syarah asy-Syarqawi sendiri ('أي نعما') serta naskah standar al-Hikam dan syarah Ibnu 'Abbad dan Ibnu 'Ajibah"
+  },
+  {
+    "id": "h40",
+    "f": "sy",
+    "salah": "إلا متنا)",
+    "benar": "إلا مننا)",
+    "alasan": "tashhif titik ta' pada huruf nun dalam kutipan matan di syarah; seharusnya 'minanan' (karunia dan nikmat) sebagaimana langsung ditafsirkan pensyarah sesudahnya dengan 'أي نعما'"
+  },
+  {
+    "id": "h244",
+    "f": "sy",
+    "salah": "الحسية تكون إلا",
+    "benar": "الحسية لا تكون إلا",
+    "alasan": "huruf nafyi 'la' sebelum 'takunu' terlewat pada cetakan; kalimat 'takunu illa' rusak maknanya tanpa penafian, dan persis di klausa paralel sesudahnya tertulis 'لا يكونان إلا بين متضادين'"
+  }
+]

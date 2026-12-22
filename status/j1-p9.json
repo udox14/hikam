@@ -1,0 +1,20 @@
+{
+  "agen": "j1-p9",
+  "paket": "jilid 1 paket 9",
+  "selesai": [
+    "h7",
+    "h9",
+    "h10",
+    "h40",
+    "h106",
+    "h132",
+    "h146",
+    "h164",
+    "h198",
+    "h206",
+    "h244",
+    "h251",
+    "mj28"
+  ],
+  "catatan": "Seluruh 13/13 unit Paket 9 selesai dan lulus cek_mutu.py --paket 1 9 --lengkap = 0. Koreksi cetak di sumber/koreksi/j1-p9.json: h40 (mt & sy: متنا->مننا), h244 (sy: الحسية تكون إلا->الحسية لا تكون إلا). Catatan Sumber untuk orkestrator (PROGRES.md): (1) h106 paragraf ke-2 syarah di data.json memuat paruh awal syarah h107 (terpotong di 'ويحتمل أن المعنى'); (2) h198 terjadi perbedaan urutan antara matan IAC (waradatil-anwar) dan syarah Syarqawi (waradatizh-zhulam; syarah waradatil-anwar ada di h205); (3) h164 di cetakan Syarqawi menggabungkan penggalan awal matan h165 (إنما احتجب لشدة ظهوره) di dalam syarah h164. SVG: 1 SVG cermin di h146. Tokoh baru: 0 (seluruh tokoh sudah ada di syarah/tokoh.json)."
+}

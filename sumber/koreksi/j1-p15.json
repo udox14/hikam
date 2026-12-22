@@ -1,0 +1,51 @@
+[
+  {
+    "id": "h123",
+    "f": "sy",
+    "salah": "يا عبدي أنا وقفت وأنا أعنت",
+    "benar": "يا عبدي أنا وفقت وأنا أعنت",
+    "alasan": "huruf fa tertukar dengan qaf; maksudnya waffaqt (Aku yang memberi taufik), sesuai nukilan perkataan Sahl at-Tustari di syarah Ibnu 'Abbad dan Ibnu 'Ajibah"
+  },
+  {
+    "id": "h155",
+    "f": "mt",
+    "salah": "أن تبتدل بوجود",
+    "benar": "أن تبتذل بوجود",
+    "alasan": "titik huruf dzal hilang sehingga tercetak dal; maknanya tubtadzal (dihinakan/direndahkan), sesuai kata al-ibtidzal di syarahnya serta naskah Ibnu 'Abbad dan Ibnu 'Ajibah"
+  },
+  {
+    "id": "h155",
+    "f": "sy",
+    "salah": "أن تبتدل بوجود",
+    "benar": "أن تبتذل بوجود",
+    "alasan": "titik huruf dzal hilang sehingga tercetak dal; maknanya tubtadzal (dihinakan/direndahkan), sesuai kata al-ibtidzal dua baris setelahnya"
+  },
+  {
+    "id": "h208",
+    "f": "mt",
+    "salah": "إذا ما من وقت يرد",
+    "benar": "إذ ما من وقت يرد",
+    "alasan": "kelebihan alif pada kata idz (karena); naskah matan standar serta syarah Ibnu 'Abbad dan Ibnu 'Ajibah memakai idz ta'liliyyah"
+  },
+  {
+    "id": "h208",
+    "f": "sy",
+    "salah": "(إذا ما من وقت)",
+    "benar": "(إذ ما من وقت)",
+    "alasan": "kelebihan alif pada kata idz (karena); secara nahwu dan sesuai naskah matan standar adalah idz ta'liliyyah"
+  },
+  {
+    "id": "h240",
+    "f": "mt",
+    "salah": "وتجلي ضفته",
+    "benar": "وتجلي صفته",
+    "alasan": "huruf shad kelebihan titik sehingga tercetak dhad; maknanya shifatihi (sifat-Nya), sesuai kata shifatihi di syarahnya serta naskah Ibnu 'Abbad dan Ibnu 'Ajibah"
+  },
+  {
+    "id": "h240",
+    "f": "sy",
+    "salah": "(وتجلي ضفته)",
+    "benar": "(وتجلي صفته)",
+    "alasan": "huruf shad kelebihan titik sehingga tercetak dhad; maknanya shifatihi (sifat-Nya), sesuai kata wa tajalli shifatihi tepat sesudahnya"
+  }
+]
