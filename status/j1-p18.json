@@ -1,0 +1,20 @@
+{
+  "agen": "j1-p18",
+  "paket": "1-18",
+  "selesai": [
+    "h31",
+    "h59",
+    "h100",
+    "h107",
+    "h135",
+    "h143",
+    "h154",
+    "h156",
+    "h203",
+    "h234",
+    "h248",
+    "h249",
+    "mj8"
+  ],
+  "catatan": "Seluruh 13 unit paket 18 selesai dan lolos cek_mutu.py --paket 1 18 --lengkap & tokoh = 0. Menambahkan 5 tokoh baru di tokoh-tambahan/j1-p18.json, 3 koreksi salah cetak jelas di sumber/koreksi/j1-p18.json (h156, h203, h249), dan 2 SVG cermin (h59, h203)."
+}
