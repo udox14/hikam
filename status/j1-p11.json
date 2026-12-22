@@ -1,0 +1,18 @@
+{
+  "selesai": [
+    "h3",
+    "h14",
+    "h28",
+    "h57",
+    "h67",
+    "h91",
+    "h118",
+    "h138",
+    "h211",
+    "h260",
+    "mj12",
+    "mj24",
+    "mj40"
+  ],
+  "catatan": "Seluruh 13/13 unit Paket 11 Jilid 1 selesai dan lulus cek_mutu.py --paket 1 11 --lengkap = 0. Termasuk 1 SVG cermin pada h67 dan 9 entri koreksi cetak di sumber/koreksi/j1-p11.json (h3, h67, h118, h138, mj24, mj40)."
+}

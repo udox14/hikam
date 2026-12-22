@@ -1,0 +1,37 @@
+[
+  {
+    "id": "h38",
+    "f": "sy",
+    "salah": "(لا تتعدنيه همتك)",
+    "benar": "(لا تتعد نية همتك)",
+    "alasan": "kata تتعد dan نية tercetak tergabung dan ta marbutah tercetak ha; pada matan dan seluruh naskah tertulis لا تتعد نية همتك"
+  },
+  {
+    "id": "h147",
+    "f": "sy",
+    "salah": "أي يطفلك على",
+    "benar": "أي تطفلك على",
+    "alasan": "titik huruf ta di awal mashdar تطفلك (tindakan menyusup tanpa diundang) tertukar menjadi ya (يطفلك)"
+  },
+  {
+    "id": "h195",
+    "f": "sy",
+    "salah": "يؤدبه ويصر به على",
+    "benar": "يؤدبه ويضربه على",
+    "alasan": "titik huruf dhad hilang dan spasi menyisip di tengah kata ويضربه; bandingkan redaksi asalnya di syarah Ibnu 'Abbad (يؤدب ويضرب على استرساله)"
+  },
+  {
+    "id": "h195",
+    "f": "sy",
+    "salah": "وقيل: الراد بالتعجب",
+    "benar": "وقيل: المراد بالتعجب",
+    "alasan": "huruf mim hilang pada kata المراد (yang dimaksud)"
+  },
+  {
+    "id": "h217",
+    "f": "mt",
+    "salah": "بل تقذف بالحق",
+    "benar": "بل نقذف بالحق",
+    "alasan": "titik huruf nun pada kutipan ayat QS. al-Anbiya': 18 (بل نقذف بالحق) keliru tercetak ta (تقذف); di syarah asy-Syarqawi sendiri dan naskah Ibnu 'Abbad tertulis benar نقذف"
+  }
+]

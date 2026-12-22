@@ -1,0 +1,65 @@
+[
+  {
+    "id": "h44",
+    "f": "sy",
+    "salah": "ثم علم أن",
+    "benar": "ثم اعلم أن",
+    "alasan": "alif washal pada fi'il amr 'اعلم' (ketahuilah) tertinggal saat cetak"
+  },
+  {
+    "id": "h44",
+    "f": "sy",
+    "salah": "أن صحبته العارفين",
+    "benar": "أن صحبة العارفين",
+    "alasan": "huruf ha' berlebih pada 'صحبة' yang ber-idhafah kepada 'العارفين'"
+  },
+  {
+    "id": "h44",
+    "f": "sy",
+    "salah": "العارفين في على قسمين",
+    "benar": "العارفين على قسمين",
+    "alasan": "kata 'في' berlebih sebelum 'على قسمين' akibat salah cetak"
+  },
+  {
+    "id": "h66",
+    "f": "mt",
+    "salah": "لقطع الأمداد وأوجب الأبعاد",
+    "benar": "لقطع الإمداد وأوجب الإبعاد",
+    "alasan": "hamzah kasrah pada mashdar 'الإمداد' (pasokan karunia) dan 'الإبعاد' (penjauhan) tercetak hamzah atas; selaras dengan naskah baku al-Hikam dan sifat mufrad 'الوارد' di syarah"
+  },
+  {
+    "id": "h66",
+    "f": "sy",
+    "salah": "لقطع الأمداد) الوارد",
+    "benar": "لقطع الإمداد) الوارد",
+    "alasan": "hamzah kasrah pada mashdar 'الإمداد' tercetak hamzah atas, padahal sifatnya mufrad 'الوارد'"
+  },
+  {
+    "id": "h66",
+    "f": "sy",
+    "salah": "(وأوجب الأبعاد)",
+    "benar": "(وأوجب الإبعاد)",
+    "alasan": "hamzah kasrah pada mashdar 'الإبعاد' (penjauhan) tercetak hamzah atas, sesuai tafsir pensyarah 'أي بعدي عنه'"
+  },
+  {
+    "id": "h66",
+    "f": "sy",
+    "salah": "في قطع الأمداد،",
+    "benar": "في قطع الإمداد،",
+    "alasan": "hamzah kasrah pada mashdar 'الإمداد' tercetak hamzah atas"
+  },
+  {
+    "id": "h66",
+    "f": "sy",
+    "salah": "وتبدل الإنس بالوحشة",
+    "benar": "وتبدل الأنس بالوحشة",
+    "alasan": "hamzah dhammah pada 'الأنس' (ketenangan/keakraban hati, lawan 'الوحشة') salah cetak menjadi hamzah kasrah 'الإنس' (manusia)"
+  },
+  {
+    "id": "mj22",
+    "f": "sy",
+    "salah": "يحجبه على ذل نفسه",
+    "benar": "يحجبه عن ذل نفسه",
+    "alasan": "kata kerja 'حجب' (menghijab/menghalangi) dalam bahasa Arab berta'addi dengan 'عن', bukan 'على', selaras dengan teks masyhur ucapan Dzun Nun al-Mishri"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "agen": "j1-p14",
+  "selesai": [
+    "h34",
+    "h38",
+    "h51",
+    "h69",
+    "h116",
+    "h147",
+    "h150",
+    "h189",
+    "h195",
+    "h204",
+    "h217",
+    "h258",
+    "mj31"
+  ],
+  "catatan": "Seluruh 13/13 unit paket 14 Jilid 1 selesai dan lulus cek_mutu.py --paket 1 14 --lengkap (TOTAL ISSUES: 0). Memuat 2 SVG (h116 cermin, h258 tangga) dan 5 koreksi salah cetak di sumber/koreksi/j1-p14.json (h38, h147, h195 x2, h217)."
+}

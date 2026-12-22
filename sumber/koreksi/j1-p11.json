@@ -1,0 +1,65 @@
+[
+  {
+    "id": "h3",
+    "f": "sy",
+    "salah": "تريد نار الحرص",
+    "benar": "تبريد نار الحرص",
+    "alasan": "huruf ba' setelah ta' hilang sehingga tercetak 'turidu'; maknanya 'tabridu naril-hirsh' (mendinginkan api ketamakan yang menyala di dalam hatinya), selaras dengan susunan mubtada' mu'akhkhar setelah 'fa-fi hadza'"
+  },
+  {
+    "id": "h67",
+    "f": "mt",
+    "salah": "رأيت عبد أقامه",
+    "benar": "رأيت عبدا أقامه",
+    "alasan": "alif tanwin mansub hilang sehingga tercetak 'abd' padahal berposisi maf'ul bih nakirah ('abdan), sesuai naskah OpenITI IAC serta syarah Ibnu 'Abbad dan Ibnu 'Ajibah"
+  },
+  {
+    "id": "h67",
+    "f": "sy",
+    "salah": "رأيت عبد أقامه",
+    "benar": "رأيت عبدا أقامه",
+    "alasan": "alif tanwin mansub pada kutipan matan hilang sehingga tercetak 'abd', padahal maf'ul bih nakirah ('abdan)"
+  },
+  {
+    "id": "h118",
+    "f": "mt",
+    "salah": "ليكن همك",
+    "benar": "ليكون همك",
+    "alasan": "huruf waw pada 'liyakuna' hilang di cetakan Dar al-Fikr, padahal syarah asy-Syarqawi secara tegas mensyarahnya dengan bacaan nashab ('bi-nashbi yakuna ba'da lami kai') lalu baru menyebut 'liyakun' sebagai variasi naskah lain, sejalan dengan OpenITI IAC dan Ibnu 'Abbad"
+  },
+  {
+    "id": "h118",
+    "f": "sy",
+    "salah": "ليكن همك",
+    "benar": "ليكون همك",
+    "alasan": "huruf waw pada kutipan matan 'liyakuna' hilang di cetakan Dar al-Fikr, padahal kalimat persis sesudahnya berbunyi 'bi-nashbi yakuna ba'da lami kai' sebelum menyebut variasi 'wa fi ba'dhin-nusakh liyakun bil-jazm'"
+  },
+  {
+    "id": "h138",
+    "f": "sy",
+    "salah": "عدم مخض",
+    "benar": "عدم محض",
+    "alasan": "kelebihan titik pada huruf ha' sehingga tercetak 'makhdh'; maknanya 'adamun mahdh (ketiadaan murni), sama seperti ungkapan asy-Syarqawi sendiri pada hikmah ke-14"
+  },
+  {
+    "id": "mj24",
+    "f": "mt",
+    "salah": "أهل للقرب",
+    "benar": "أهل القرب",
+    "alasan": "kelebihan satu huruf lam pada mudhaf ilaih sehingga tercetak 'li-l-qurb'; seharusnya 'ahlil-qurb' sebagaimana penafsiran asy-Syarqawi tepat sesudahnya ('maqamat ahlil-qurb minka')"
+  },
+  {
+    "id": "mj24",
+    "f": "sy",
+    "salah": "أهل للقرب",
+    "benar": "أهل القرب",
+    "alasan": "kelebihan satu huruf lam pada kutipan matan sehingga tercetak 'li-l-qurb'; seharusnya 'ahlil-qurb' sesuai kalimat syarah sesudahnya ('maqamat ahlil-qurb minka')"
+  },
+  {
+    "id": "mj40",
+    "f": "sy",
+    "salah": "لا يرتقي إليه",
+    "benar": "لا يرتقى إليه",
+    "alasan": "titik berlebih pada alif maqshurah sehingga tercetak dengan ya' bertitik; posisinya fi'il majhul 'la yurtaqa ilaih' (tidak sanggup didaki), sejajar dengan 'la yushalu ilaih' tepat sebelumnya"
+  }
+]
