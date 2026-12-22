@@ -1,0 +1,30 @@
+[
+  {
+    "id": "h82",
+    "f": "mt",
+    "salah": "تأخذ النفس منها حظها",
+    "benar": "تأخذ النفس منه حظها",
+    "alasan": "dhamir kembali kepada 'al-basth' (mudzakkar), bukan mu'annats; tertulis 'minhu' dalam matan standar, syarah Ibnu 'Abbad, Ibnu 'Ajibah, dan kalimat syarah asy-Syarqawi sendiri beberapa kata sesudahnya"
+  },
+  {
+    "id": "h82",
+    "f": "sy",
+    "salah": "(البسط تأخذ النفس منها حظها",
+    "benar": "(البسط تأخذ النفس منه حظها",
+    "alasan": "salah cetak kutipan matan pada cetakan Dar al-Fikr (tertulis 'minha' padahal dhamir kembali kepada 'al-basth' yang mudzakkar; asy-Syarqawi sendiri menulis 'li-annan-nafsa ta'khudzu minhu hazhzhaha' dalam penjelasannya)"
+  },
+  {
+    "id": "h197",
+    "f": "sy",
+    "salah": "المعنى بالحكات التي",
+    "benar": "المعنى بالحكايات التي",
+    "alasan": "huruf ya' dan alif hilang sehingga tercetak 'bil-hakat'; maknanya 'dengan kisah-kisah' (bil-hikayat), selaras dengan konteks kalimat dan teks Ibnu 'Abbad yang menjadi sumber ungkapan ini"
+  },
+  {
+    "id": "mj32",
+    "f": "sy",
+    "salah": "لذكره إذ لا لولاه ما ذكروه",
+    "benar": "لذكره إذ لولاه ما ذكروه",
+    "alasan": "kelebihan kata 'la' (dittografi) persis sebelum 'laulahu'; maknanya 'karena sekiranya bukan karena-Nya, niscaya mereka tidak mengingat-Nya'"
+  }
+]
