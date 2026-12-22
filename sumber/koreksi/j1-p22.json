@@ -1,0 +1,58 @@
+[
+  {
+    "id": "h60",
+    "f": "sy",
+    "salah": "بسقت النحلة بسوقا",
+    "benar": "بسقت النخلة بسوقا",
+    "alasan": "titik kha pada النخلة (pohon kurma) hilang sehingga tercetak النحلة (lebah); kata kerja بسق dalam kamus dan QS. Qaf: 10 khusus merujuk pohon kurma yang menjulang tinggi"
+  },
+  {
+    "id": "h60",
+    "f": "sy",
+    "salah": "أغصان ذل الأعلى بذر طمع",
+    "benar": "أغصان ذل الا على بذر طمع",
+    "alasan": "huruf istitsna' إلا dan huruf jar على tergabung salah cetak menjadi الأعلى; tidak sesuai dengan lafaz matan hikmah ke-60"
+  },
+  {
+    "id": "h60",
+    "f": "sy",
+    "salah": "والأغصان تحييل باق",
+    "benar": "والأغصان تخييل باق",
+    "alasan": "titik kha pada تخييل hilang sehingga tercetak تحييل; istilah baku ilmu balaghah untuk pelengkap isti'arah bil-kinayah adalah takhyil"
+  },
+  {
+    "id": "h60",
+    "f": "sy",
+    "salah": "فوجد القصاص يقضون",
+    "benar": "فوجد القصاص يقصون",
+    "alasan": "huruf shad pada يقصون (berkisah/berceramah) kelebihan titik menjadi يقضون; redaksi kisah di at-Tanwir dan syarah Ibnu 'Ajibah adalah يقصون"
+  },
+  {
+    "id": "h114",
+    "f": "sy",
+    "salah": "دوام التجائه وهدف افتقاره",
+    "benar": "دوام التجائه وصدق افتقاره",
+    "alasan": "huruf shad dan qaf pada صدق salah cetak menjadi ha dan fa (هدف); redaksi asli di syarah Ibnu 'Abbad adalah وصدق افتقاره (ketulusan rasa fakirnya)"
+  },
+  {
+    "id": "h153",
+    "f": "sy",
+    "salah": "عن الصفات في مختلف فيه",
+    "benar": "عن الصفات مختلف فيه",
+    "alasan": "kata في berlebih tercetak sebelum مختلف فيه sehingga merusak susunan khabar أن"
+  },
+  {
+    "id": "h218",
+    "f": "sy",
+    "salah": "هل ذلك الأمن عمى البصائر",
+    "benar": "هل ذلك الا من عمى البصائر",
+    "alasan": "huruf istitsna' إلا dan huruf jar من tergabung salah cetak menjadi الأمن (keamanan); maknanya tidak lain hanyalah akibat butanya mata hati"
+  },
+  {
+    "id": "h235",
+    "f": "sy",
+    "salah": "إليك إيها المريد",
+    "benar": "إليك أيها المريد",
+    "alasan": "hamzah kata seru أيها salah cetak dengan hamzah bawah menjadi إيها"
+  }
+]

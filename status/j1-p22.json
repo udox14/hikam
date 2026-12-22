@@ -1,0 +1,4 @@
+{
+  "selesai": ["h60", "h72", "h89", "h95", "h112", "h114", "h153", "h218", "h223", "h235", "mj23", "mj29", "mj38"],
+  "catatan": "Seluruh 13/13 unit paket 22 Jilid 1 selesai; 8 koreksi cetak di sumber/koreksi/j1-p22.json; 4 tokoh tambahan di syarah/tokoh-tambahan/j1-p22.json; 2 SVG (h60 cermin, h112 timbangan); cek_mutu.py --paket 1 22 --lengkap & tokoh = TOTAL ISSUES: 0."
+}
