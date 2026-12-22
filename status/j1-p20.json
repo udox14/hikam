@@ -1,0 +1,18 @@
+{
+  "selesai": [
+    "h2",
+    "h5",
+    "h55",
+    "h85",
+    "h86",
+    "h99",
+    "h131",
+    "h166",
+    "h184",
+    "h192",
+    "h225",
+    "h239",
+    "mj39"
+  ],
+  "catatan": "Seluruh 13/13 unit paket 20 jilid 1 selesai dan lulus cek_mutu.py --paket 1 20 --lengkap (TOTAL ISSUES: 0); 3 koreksi cetak di sumber/koreksi/j1-p20.json; 2 SVG (h85 cermin, h192 timbangan)."
+}

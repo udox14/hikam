@@ -1,0 +1,23 @@
+[
+  {
+    "id": "h99",
+    "f": "sy",
+    "salah": "والغني لبث أربعمائة",
+    "benar": "والغنى لبث أربعمائة",
+    "alasan": "alif maqshurah tercetak ya' bertitik; maknanya al-ghina (kekayaan), ma'thuf pada al-'afiyah, selaras dengan naskah Ibnu 'Abbad"
+  },
+  {
+    "id": "h166",
+    "f": "sy",
+    "salah": "أي فلا نفهم السر",
+    "benar": "أي فلا تفهم السر",
+    "alasan": "titik ta' tercetak nun; seluruh rangkaian kalimat sebelumnya memakai kata ganti mukhathab (la taqshid, wa ta'taqid, fa-la tafham)"
+  },
+  {
+    "id": "h225",
+    "f": "sy",
+    "salah": "ولا نقصان ويمنعك ما يطغيك)",
+    "benar": "ولا نقصان (ويمنعك ما يطغيك)",
+    "alasan": "tanda kurung buka pengapit lafaz matan hilang pada cetakan sebelum kata wa yamna'uka"
+  }
+]
